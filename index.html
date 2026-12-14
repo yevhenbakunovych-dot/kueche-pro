@@ -845,7 +845,7 @@ function makeDb(token){
       toApp: r => ({ date: r.date, ts: Date.parse(r.created_at), meal: r.meal, cat: r.cat, name: r.name || '', g: r.grams, note: r.note || '', by: r.created_by }),
       toSrv: d => ({ date: d.date, meal: d.meal, cat: d.cat, name: d.name, grams: d.g, note: d.note }) }
   };
-  const KEYS = { 'config/products': 'products', 'config/portionen': 'portionen', 'settings/main': 'waste_settings' };
+  const KEYS = { 'config/portionen': 'portionen', 'settings/main': 'waste_settings' };
   const notFound = () => { const e = new Error('not_found'); e.code = 'not_found'; return e; };
 
   // --- Tabellen (Bestand Tiefkühler, Abfall-Einträge)
@@ -853,7 +853,7 @@ function makeDb(token){
   function tbl(name){
     if (tables[name]) return tables[name];
     const m = MAP[name];
-    const st = { m, map: new Map(), since: null, loaded: false, ls: new Set(), busy: null };
+    const st = { m, map: new Map(), gone: new Set(), since: null, loaded: false, ls: new Set(), busy: null };
     st.snap = filters => {
       const docs = [];
       for (const [id, r] of st.map) {
@@ -871,7 +871,7 @@ function makeDb(token){
           const rows = await call('kp_list', { p_table: m.table, p_since: st.since });
           let changed = !st.loaded;
           for (const r of rows || []) {
-            if (r.deleted_at) { if (st.map.delete(r.id)) changed = true; }
+            if (r.deleted_at) { st.gone.add(r.id); if (st.map.delete(r.id)) changed = true; }
             else { st.map.set(r.id, r); changed = true; }
             if (!st.since || r.updated_at > st.since) st.since = r.updated_at;
           }
@@ -929,6 +929,7 @@ function makeDb(token){
     return sets.busy;
   };
   function docRef(path){
+    if (path === 'config/products') return productsDoc;
     const key = KEYS[path];
     if (!key) throw new Error('unknown doc ' + path);
     return {
@@ -942,6 +943,64 @@ function makeDb(token){
       async get(){ await sets.refresh(); return docSnap(key); }
     };
   }
+
+  // --- Produktliste (Etiketten): jedes Produkt einzeln auf dem Server, dazu die Standardfristen.
+  //     Das Handy schickt nur Produkte, die es selbst geändert, neu angelegt oder gelöscht hat (Audit Nr. 16/17).
+  MAP.products = { table: 'products', toApp: r => r, toSrv: d => d };
+  const PD = { ls: new Set(), base: new Map(), defaults: null, hooked: false };
+  const num = v => (v === '' || v == null) ? null : +v;
+  const pView = r => ({ id: r.id, n: r.name || '', fr: r.fridge_days == null ? '' : +r.fridge_days, fz: r.freezer_months == null ? '' : +r.freezer_months, g: r.group_id || '' });
+  const pSame = (a, b) => a && b && a.n === b.n && num(a.fr) === num(b.fr) && num(a.fz) === num(b.fz) && (a.g || '') === (b.g || '');
+  function pdValue(){
+    const st = tbl('products'), def = (sets.values.label_defaults || {}).value || {};
+    const rows = [...st.map.values()].sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)) || String(a.id).localeCompare(String(b.id)));
+    return { exists: rows.length > 0 || !!sets.values.label_defaults,
+             v: { fridgeDays: def.fridgeDays ?? null, freezerMonths: def.freezerMonths ?? null, products: rows.map(pView) } };
+  }
+  function pdEmit(){
+    const st = tbl('products'); if (!st.loaded || !sets.loaded) return;
+    const { exists, v } = pdValue();
+    // accept(): Etiketten hat diesen Stand übernommen → das ist die Basis für «was habe ich geändert»
+    const accept = () => { PD.base = new Map(v.products.map(p => [p.id, p])); };
+    for (const L of PD.ls) { try { L.cb({ exists, accept, data: () => JSON.parse(JSON.stringify(v)), metadata: { hasPendingWrites: false, fromCache: false } }); } catch (e) { console.error(e); } }
+  }
+  function pdHook(){
+    if (PD.hooked) return; PD.hooked = true;
+    tbl('products').ls.add({ cb: pdEmit, filters: [] });
+    sets.ls.add({ key: 'label_defaults', cb: pdEmit });
+    startPolling();
+    Promise.all([tbl('products').refresh(), sets.refresh()]).then(pdEmit).catch(() => {});
+  }
+  const productsDoc = {
+    onSnapshot(cb, err){ const L = { cb }; PD.ls.add(L); pdHook(); return () => PD.ls.delete(L); },
+    async set(d){
+      const st = tbl('products');
+      if (!st.loaded) await st.refresh();
+      if (!sets.loaded) await sets.refresh();
+      const def = (sets.values.label_defaults || {}).value || {};
+      if (def.fridgeDays !== d.fridgeDays || def.freezerMonths !== d.freezerMonths) {
+        const val = { fridgeDays: d.fridgeDays, freezerMonths: d.freezerMonths };
+        const r = await call('kp_settings_set', { p_key: 'label_defaults', p_value: val });
+        if (r && r.error) { const e = new Error(r.error); e.code = r.error; throw e; }
+        sets.values.label_defaults = { value: val, updated_at: 'local' };
+      }
+      const mine = new Set();
+      for (const p of d.products || []) {
+        if (!p.id) continue; mine.add(p.id);
+        if (st.gone.has(p.id)) continue;                  // auf einem anderen Handy gelöscht → nicht wiederbeleben
+        const was = PD.base.get(p.id);
+        if (was && pSame(was, p)) continue;               // nicht geändert → nicht schicken
+        const r = await call('kp_save', { p_table: 'products', p_row: { id: p.id, name: p.n || '', group_id: p.g || null, fridge_days: num(p.fr), freezer_months: num(p.fz) } });
+        st.map.set(r.id, r); PD.base.set(p.id, pView(r));
+      }
+      for (const id of [...PD.base.keys()]) {               // nur löschen, was dieses Handy gekannt und entfernt hat
+        if (mine.has(id)) continue;
+        await call('kp_delete', { p_table: 'products', p_id: id });
+        st.map.delete(id); PD.base.delete(id);
+      }
+    },
+    async get(){ await Promise.all([tbl('products').refresh(), sets.refresh()]); const { exists, v } = pdValue(); return { exists, data: () => v }; }
+  };
 
   // --- regelmässig nachladen, was andere Handys geändert haben
   let timer = null;
@@ -1526,17 +1585,18 @@ function renderTable(){
   const t = T();
   $("dfr").value = data.fridgeDays; $("dfz").value = data.freezerMonths;
   $("tb").innerHTML = data.products.map((p,i)=>{ const gg=G(p.g); return `<div class="pi" style="--gc:${gg?gg.c:"#e7e9ec"}">
-    <input data-i="${i}" data-k="n" value="${esc(p.n)}" placeholder="${esc(t.hP)}">
+    <input data-id="${esc(p.id||"")}" data-k="n" value="${esc(p.n)}" placeholder="${esc(t.hP)}">
     <div class="r2">
-      <label><small>${esc(t.pG)}</small><select data-i="${i}" data-k="g"><option value="">—</option>${GROUPS.map(g=>`<option value="${g.id}"${p.g===g.id?" selected":""}>${esc(g.n)}</option>`).join("")}</select></label>
-      <label><small>${esc(t.pFr)}</small><input data-i="${i}" data-k="fr" type="number" inputmode="numeric" min="0" value="${esc(p.fr??"")}"></label>
-      <label><small>${esc(t.pFz)}</small><input data-i="${i}" data-k="fz" type="number" inputmode="numeric" min="0" value="${esc(p.fz??"")}"></label>
-      <button class="del" data-del="${i}" aria-label="x">×</button>
+      <label><small>${esc(t.pG)}</small><select data-id="${esc(p.id||"")}" data-k="g"><option value="">—</option>${GROUPS.map(g=>`<option value="${g.id}"${p.g===g.id?" selected":""}>${esc(g.n)}</option>`).join("")}</select></label>
+      <label><small>${esc(t.pFr)}</small><input data-id="${esc(p.id||"")}" data-k="fr" type="number" inputmode="numeric" min="0" value="${esc(p.fr??"")}"></label>
+      <label><small>${esc(t.pFz)}</small><input data-id="${esc(p.id||"")}" data-k="fz" type="number" inputmode="numeric" min="0" value="${esc(p.fz??"")}"></label>
+      <button class="del" data-del="${esc(p.id||"")}" aria-label="x">×</button>
     </div></div>`; }).join("");
 }
 let saveT, pDirty=false, pBusy=0; const pSent=new Set();
 const pCanon=v=>Array.isArray(v)?"["+v.map(pCanon).join(",")+"]":(v&&typeof v==="object")?"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+pCanon(v[k])).join(",")+"}":JSON.stringify(v);
 const save = () => {
+  data.products.forEach(p=>{ if(!p.id) p.id=newId(); });
   store.set("data", data); KA.setProducts(data.products);
   if (db) { pDirty=true; clearTimeout(saveT); saveT = setTimeout(()=>{
     const d=JSON.parse(JSON.stringify(data)); pSent.add(pCanon(d)); if(pSent.size>50) pSent.delete(pSent.values().next().value);
@@ -1651,13 +1711,16 @@ $("csv").addEventListener("click", async ()=>{
   try { await navigator.clipboard.writeText(csv); toast(T().csvDone); } catch(e){}
 });
 const onEdit = e=>{
-  const i=e.target.dataset.i, k=e.target.dataset.k; if(i===undefined) return;
-  data.products[i][k] = (k==="n"||k==="g") ? e.target.value : (e.target.value===""?"":+e.target.value); save();
+  const id=e.target.dataset.id, k=e.target.dataset.k; if(id===undefined) return;
+  const p=data.products.find(x=>x.id===id); if(!p) return;
+  p[k] = (k==="n"||k==="g") ? e.target.value : (e.target.value===""?"":+e.target.value); save();
   if (k==="g") e.target.closest(".pi").style.setProperty("--gc", G(e.target.value)?G(e.target.value).c:"#e7e9ec");
 };
 $("tb").addEventListener("input", onEdit); $("tb").addEventListener("change", e=>{ if(e.target.tagName==="SELECT") onEdit(e); });
-$("tb").addEventListener("click", e=>{ const i=e.target.dataset.del; if(i===undefined) return; data.products.splice(+i,1); save(); renderTable(); });
-$("add").addEventListener("click", ()=>{ data.products.push({n:"",fr:"",fz:"",g:curGroup||""}); save(); renderTable();
+$("tb").addEventListener("click", e=>{ const id=e.target.dataset.del; if(id===undefined) return; data.products=data.products.filter(x=>x.id!==id); save(); renderTable(); });
+let tbStale=false;  // Liste hat sich auf einem anderen Handy geändert, während hier getippt wurde
+$("tb").addEventListener("focusout", ()=>{ setTimeout(()=>{ if (tbStale && !$("tb").contains(root.activeElement)) { tbStale=false; renderTable(); } }, 0); });
+$("add").addEventListener("click", ()=>{ data.products.push({id:newId(),n:"",fr:"",fz:"",g:curGroup||""}); save(); renderTable();
   const ins=$("tb").querySelectorAll('input[data-k="n"]'); ins[ins.length-1].focus(); });
 let armed=false;
 $("reset").addEventListener("click", ()=>{
@@ -1744,11 +1807,13 @@ calcExp(); applyUI(); KA.setProducts(data.products);
   db.doc("config/products").onSnapshot(x=>{
     if (!x.exists || (x.metadata && x.metadata.hasPendingWrites)) return;
     const v = x.data();
-    if (pDirty || pBusy>0 || pSent.has(pCanon(v))) return;
+    if (pDirty || pBusy>0) return;
     data = {fridgeDays: v.fridgeDays ?? DEFAULTS.fridgeDays, freezerMonths: v.freezerMonths ?? DEFAULTS.freezerMonths,
-            products: Array.isArray(v.products) ? v.products.map(p=>({n:String(p.n??""), fr:p.fr??"", fz:p.fz??"", g:String(p.g??"")})) : []};
-    store.set("data", data); KA.setProducts(data.products);
+            products: Array.isArray(v.products) ? v.products.map(p=>({id:p.id, n:String(p.n??""), fr:p.fr??"", fz:p.fz??"", g:String(p.g??"")})) : []};
+    store.set("data", data); KA.setProducts(data.products); if (x.accept) x.accept();
     if ($("vSet").hidden) refresh();
+    else if ($("tb").contains(root.activeElement)) tbStale = true;
+    else renderTable();
   }, ()=>{});
 })();
 }
