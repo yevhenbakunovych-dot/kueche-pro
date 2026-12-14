@@ -268,6 +268,14 @@ input[type=date]::-webkit-date-and-time-value{text-align:center}
 .pi .r2{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px 44px;gap:6px;align-items:end}
 .pi small{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
 .pi input,.pi select{min-height:42px;font-size:15px;padding:6px 8px}
+.pq{position:fixed;inset:0;z-index:20;background:rgba(20,22,26,.55);display:grid;place-items:center;padding:16px}
+.pqd{background:#fff;border-radius:18px;padding:22px;width:min(380px,100%);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.pqd h2{margin:0 0 6px;font-size:24px}
+.pqd p{margin:0 0 18px;font-size:17px;color:var(--mut)}
+.pqb{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pqb button{min-height:72px;border-radius:14px;font:inherit;font-size:21px;font-weight:800;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.pqb .yes{background:var(--fz);border-color:var(--fz);color:#fff}
+@media print{.pq{display:none!important}}
 .toast{position:fixed;left:50%;bottom:calc(96px + var(--navh,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:9;max-width:90vw}
 /* этикетка */
 .lbl{box-sizing:border-box;background:#fff;color:#000;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:1.6mm 2.2mm;font-family:Arial,Helvetica,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25)}
@@ -1273,7 +1281,7 @@ const UI = {
       wt:"Gewicht / Menge (pro Etikette)",wq:"Gewicht: für alle gleich oder jede Etikette einzeln?",wmSame:"Alle gleich",wmEach:"Jede einzeln",needWm:"Bitte wählen: Gewicht alle gleich oder jede einzeln.",lblN:"Etikette",tabMain:"Etiketten",tabStock:"Tiefkühler-Bestand",sum:"Im Tiefkühler",fIn:"Im Lager",fOut:"Entnommen",
       csv:"CSV exportieren",stockh:"Jede gedruckte Tiefkühler-Etikette wird automatisch erfasst. Beim Herausnehmen «Raus» tippen. Der Bestand ist auf diesem Gerät gespeichert.",stockhCloud:"Jede gedruckte Tiefkühler-Etikette wird automatisch erfasst. Beim Herausnehmen «Raus» tippen. ☁ Bestand und Produktliste sind auf dem Küchen-Server gespeichert und auf allen Geräten gleich.",syncLoad:"Daten werden geladen…",syncSlow:"Daten noch nicht erreichbar – Anzeige evtl. nicht aktuell.",syncErr:"Verbindung zum Server unterbrochen. Seite neu öffnen.",
       take:"Raus",undo:"Zurück",del:"Löschen",delQ:"Sicher?",empty:"Nichts im Tiefkühler.",sq:"Produkt suchen… (oder 🎤 diktieren)",noHit:"Keine Treffer für",emptyOut:"Noch nichts entnommen.",
-      pcs:"Stk.",wL:"Gewicht",frL:"Eingefroren",outL:"Entnommen",logged:"Im Bestand erfasst",takenOn:"entnommen",frozenOn:"eingefroren",total:"Total",csvDone:"CSV kopiert",outQ:"Sicher?",usedShort:"verw.",pickOut:"Welche Portion nehmen Sie heraus?",allOut:"Alle raus",rm:"Entfernen",clearUsed:"Verwendete entfernen",clearQ:"Wirklich alle verwendeten entfernen? Nochmals tippen",grp:"Produktegruppe",all:"Alle",needGrp:"Bitte Produktegruppe wählen.",invh:"Inventarliste Tiefkühler",hP:"Produkt",hM:"Menge",hE:"Eingefroren am",hH:"Haltbarkeit TK",hV:"Visum",hU:"Datum Verwendung",noGrp:"Ohne Gruppe",pFr:"Kühl. Tage",pFz:"TK Mon.",pG:"Gruppe",fAll:"Alle (mit verwendet)"},
+      pqT:"Etiketten gedruckt?",pqY:"Ja, erfassen",pqN:"Nein",pqNo:"Nicht erfasst – nichts im Bestand.",pcs:"Stk.",wL:"Gewicht",frL:"Eingefroren",outL:"Entnommen",logged:"Im Bestand erfasst",takenOn:"entnommen",frozenOn:"eingefroren",total:"Total",csvDone:"CSV kopiert",outQ:"Sicher?",usedShort:"verw.",pickOut:"Welche Portion nehmen Sie heraus?",allOut:"Alle raus",rm:"Entfernen",clearUsed:"Verwendete entfernen",clearQ:"Wirklich alle verwendeten entfernen? Nochmals tippen",grp:"Produktegruppe",all:"Alle",needGrp:"Bitte Produktegruppe wählen.",invh:"Inventarliste Tiefkühler",hP:"Produkt",hM:"Menge",hE:"Eingefroren am",hH:"Haltbarkeit TK",hV:"Visum",hU:"Datum Verwendung",noGrp:"Ohne Gruppe",pFr:"Kühl. Tage",pFz:"TK Mon.",pG:"Gruppe",fAll:"Alle (mit verwendet)"},
   ru:{title:"Этикетки",prod:"Продукт",ph:"например, Rindsbouillon",fr:"Холодильник",fz:"Морозилка",made:"Изготовлено",frozen:"Заморожено",exp:"Годен до",qty:"Количество",vis:"Кто сделал",note:"Примечание (необязательно)",notePh:"напр. Allergene: Milch",
       print:"Печать",d1:"день",d2:"дня",dN:"дней",m1:"месяц",m2:"месяца",mN:"месяцев",auto:"от даты изготовления",manual:"Дата изменена вручную.",until:"Годен до:",
       needProd:"Сначала выбери продукт.",uil:"Язык приложения",lbll:"Язык этикетки",size:"Размер этикетки",list:"Продукты и сроки",
@@ -1284,7 +1292,7 @@ const UI = {
       wt:"Вес / количество (на одну этикетку)",wq:"Вес: одинаковый для всех или у каждой этикетки свой?",wmSame:"Все одинаковые",wmEach:"Каждая отдельно",needWm:"Выбери: вес одинаковый для всех или у каждой свой.",lblN:"Этикетка",tabMain:"Этикетки",tabStock:"Морозилка: остаток",sum:"Сейчас в морозилке",fIn:"В морозилке",fOut:"Достали",
       csv:"Экспорт CSV",stockh:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». Остаток хранится на этом устройстве.",stockhCloud:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». ☁ Остаток и список продуктов хранятся на сервере кухни и одинаковы на всех устройствах.",syncLoad:"Загружаю данные…",syncSlow:"Данные пока недоступны — показ может быть неактуален.",syncErr:"Связь с сервером прервалась. Открой страницу заново.",
       take:"Достал",undo:"Вернуть",del:"Удалить",delQ:"Точно?",empty:"В морозилке пусто.",sq:"Найти продукт… (или 🎤 голосом)",noHit:"Ничего не найдено по запросу",emptyOut:"Пока ничего не доставали.",
-      pcs:"шт.",wL:"Вес",frL:"Заморожено",outL:"Достали",logged:"Записано в остаток",takenOn:"достали",frozenOn:"заморожено",total:"Итого",csvDone:"CSV скопирован",outQ:"Точно?",usedShort:"исп.",pickOut:"Какую порцию достаёшь?",allOut:"Достать все",rm:"Убрать",clearUsed:"Убрать использованные",clearQ:"Точно убрать все использованные? Нажми ещё раз",grp:"Группа продуктов",all:"Все",needGrp:"Выбери группу продуктов.",invh:"Inventarliste Tiefkühler",hP:"Продукт",hM:"Кол-во",hE:"Заморожено",hH:"Годен до",hV:"Кто",hU:"Использовано",noGrp:"Без группы",pFr:"Холод., дн.",pFz:"Мороз., мес.",pG:"Группа",fAll:"Все (с использованными)"}
+      pqT:"Этикетки напечатаны?",pqY:"Да, записать",pqN:"Нет",pqNo:"Не записано — в остатке ничего нет.",pcs:"шт.",wL:"Вес",frL:"Заморожено",outL:"Достали",logged:"Записано в остаток",takenOn:"достали",frozenOn:"заморожено",total:"Итого",csvDone:"CSV скопирован",outQ:"Точно?",usedShort:"исп.",pickOut:"Какую порцию достаёшь?",allOut:"Достать все",rm:"Убрать",clearUsed:"Убрать использованные",clearQ:"Точно убрать все использованные? Нажми ещё раз",grp:"Группа продуктов",all:"Все",needGrp:"Выбери группу продуктов.",invh:"Inventarliste Tiefkühler",hP:"Продукт",hM:"Кол-во",hE:"Заморожено",hH:"Годен до",hV:"Кто",hU:"Использовано",noGrp:"Без группы",pFr:"Холод., дн.",pFz:"Мороз., мес.",pG:"Группа",fAll:"Все (с использованными)"}
 };
 
 const $ = id => root.getElementById(id);
@@ -1672,28 +1680,38 @@ $("go").addEventListener("click", ()=>{
   recent = [name, ...recent.filter(n=>n!==name)].slice(0,6); store.set("recent", recent);
   // jede Etikette mit eigenem Gewicht einzeln einpassen
   const fitted = i => { $("preview").innerHTML = labelHTML(undefined, weightAt(i)); fitLabel($("preview").firstElementChild); return $("preview").innerHTML; };
-  const labels = [];
+  const labels = [], recs = [];
   if (st.storage==="fz"){
-    // каждая этикетка морозилки = отдельная порция в журнале со своим номером
+    // каждая этикетка морозилки = отдельная порция; в остаток — только после «Gedruckt? Ja»
     for (let i=0;i<qty;i++){
       const wo = weightAt(i);
-      const rec = {n:name, g:prodG, v:$("visum").value.trim(), w:wo?wo.w:null, u:wo?wo.u:"", made:$("made").value||todayIso, exp:$("exp").value, out:null, at:new Date().toISOString()};
-      const id = newId();
-      if (db) db.collection("stock").doc(id).set(rec).catch(dbErr);
-      else stock.push({id, ...rec});
+      recs.push({n:name, g:prodG, v:$("visum").value.trim(), w:wo?wo.w:null, u:wo?wo.u:"", made:$("made").value||todayIso, exp:$("exp").value, out:null, at:new Date().toISOString()});
       labels.push(fitted(i));
     }
-    saveStock(); renderStock();
   } else {
     for (let i=0;i<qty;i++) labels.push(fitted(i));
   }
   $("print").innerHTML = labels.join("");
   try { window.print(); } catch(e) { $("inapp").hidden=false; }
   setTimeout(()=>{ printing = false; $("go").disabled = false; }, 3000);
-  if (st.storage==="fz") toast(T().logged+": "+qty+" "+T().pcs);
+  if (st.storage==="fz") askPrinted(recs, name);
   wMode=null; wList=[];   // beim nächsten Mal wieder fragen
   render();
 });
+// Frage nach dem Drucken: nur bei «Ja» kommen die Portionen in den Tiefkühler-Bestand
+function askPrinted(recs, name){
+  const t = T(), ov = document.createElement("div"); let done = false;
+  ov.className = "pq";
+  ov.innerHTML = `<div class="pqd" role="dialog" aria-modal="true"><h2>${esc(t.pqT)}</h2><p>${recs.length} ${esc(t.pcs)} · ${esc(name)}</p>
+    <div class="pqb"><button type="button" class="yes">${esc(t.pqY)}</button><button type="button" class="no">${esc(t.pqN)}</button></div></div>`;
+  root.appendChild(ov);
+  ov.querySelector(".yes").onclick = ()=>{ if (done) return; done = true; ov.remove();
+    for (const rec of recs){ const id = newId();
+      if (db) db.collection("stock").doc(id).set(rec).catch(dbErr);
+      else stock.push({id, ...rec}); }
+    saveStock(); renderStock(); toast(t.logged+": "+recs.length+" "+t.pcs); };
+  ov.querySelector(".no").onclick = ()=>{ if (done) return; done = true; ov.remove(); toast(t.pqNo); };
+}
 
 // Подсказка, если открыто внутри WhatsApp / другого встроенного браузера
 if (/WhatsApp|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent)) $("inapp").hidden = false;
