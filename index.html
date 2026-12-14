@@ -1505,8 +1505,7 @@ function renderStock(){
       ${b.inS.length>1?`<div class="row"><button type="button" class="btn2" data-allout="${key}">${esc(t.allOut)} (${b.inS.length} ${esc(t.pcs)}${tot(b.inS)?" · "+esc(tot(b.inS)):""})</button></div>`:""}</td></tr>`;
   });
   const usedN = list.filter(s=>s.out).length;
-  $("items").innerHTML = html + "</tbody></table>" +
-    (filt==="all" && usedN ? `<div class="row" style="margin-top:12px"><button type="button" class="btn2" id="clearUsed" style="color:var(--acc)">${esc(t.clearUsed)} (${usedN})</button></div>` : "");
+  $("items").innerHTML = html + "</tbody></table>";
 }
 let toastT;
 function toast(msg){ let el=$("toastEl"); if(!el){ el=document.createElement("div"); el.id="toastEl"; el.className="toast"; root.appendChild(el); }
