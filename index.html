@@ -632,6 +632,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.sum td{font-weight:600;border-top:2px solid var(--line)}
 .up{color:var(--red);font-weight:600}.dn{color:var(--grn);font-weight:600}
 .x{min-height:36px;padding:4px 10px;font-size:13px}
+.x.arm{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;white-space:nowrap}
 .ins{margin:0;padding-left:20px}.ins li{margin:6px 0}
 .empty{color:var(--mute);padding:20px 0}
 .scroll{overflow-x:auto}
@@ -2105,7 +2106,7 @@ KA.mount('ab',root=>{
 
 {
 const I18N={
-ru:{title:'Журнал списаний',sub:'Сколько выбрасывается на обеде и ужине, в граммах. Анализ по дням, месяцам и в франках.',photo:'Фото листа — записать всё сразу',lunch:'Обед',dinner:'Ужин',lunchL:'обед',dinnerL:'ужин',whatTh:'Что выбрасываем',nameL:'Название — необязательно',namePh:'Суп из тыквы',weightL:'Вес',badG:'В граммах — без запятой. Или выберите кг.',badKg:'Только число, например 1,4',tooBig:'Не больше 100 кг за одну запись.',future:'Дата в будущем — выберите сегодня или раньше.',bigT:'Точно {0}?',bigP:'Проверьте вес — это очень много.',bigY:'Да, записать',bigN:'Исправить',reset:'Сброс',date:'Дата',note:'Комментарий',optional:'необязательно',save:'Записать',todayOut:'Сегодня выброшено',recent:'Последние записи',tday:'День',tlist:'Записи',tmonth:'Месяц',tstats:'Статистика',tprices:'Цены',undo:'Вернуть',
+ru:{title:'Журнал списаний',sub:'Сколько выбрасывается на обеде и ужине, в граммах. Анализ по дням, месяцам и в франках.',photo:'Фото листа — записать всё сразу',lunch:'Обед',dinner:'Ужин',lunchL:'обед',dinnerL:'ужин',whatTh:'Что выбрасываем',nameL:'Название — необязательно',namePh:'Суп из тыквы',weightL:'Вес',badG:'В граммах — без запятой. Или выберите кг.',badKg:'Только число, например 1,4',tooBig:'Не больше 100 кг за одну запись.',badRes:'Только целое число от 1 до 2000.',badPrice:'Цена не понятна — например 12.50 или 1\'234.50',delQ:'Удалить?',future:'Дата в будущем — выберите сегодня или раньше.',bigT:'Точно {0}?',bigP:'Проверьте вес — это очень много.',bigY:'Да, записать',bigN:'Исправить',reset:'Сброс',date:'Дата',note:'Комментарий',optional:'необязательно',save:'Записать',todayOut:'Сегодня выброшено',recent:'Последние записи',tday:'День',tlist:'Записи',tmonth:'Месяц',tstats:'Статистика',tprices:'Цены',undo:'Вернуть',
 g:'г',kg:'кг',
 soup:'Суп',bread:'Хлеб',plate:'Возврат с тарелок',main:'Основное меню',side:'Гарнир',salad:'Салат',dessert:'Десерт',raw:'Сырьё',other:'Другое',
 MON:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
@@ -2125,7 +2126,7 @@ nameH:'Название',rawChf:'CHF сырьё',copied:'Скопировано 
 reading:'Читаю лист',readingSub:'Разбираю почерк — обычно 20–60 секунд.',stop:'Остановить',eNotGranted:'Доступ к Claude не разрешён — фото недоступно.',eRate:'Слишком много запросов. Попробуй через пару минут.',eImage:'Фото не подошло. Сними ещё раз, ближе и при хорошем свете.',eJson:'Не получилось разобрать лист. Попробуй сфотографировать ещё раз ровнее.',eNoImg:'Фото здесь недоступно.',eOther:'Не получилось прочитать фото. Попробуй ещё раз.',scanFail:'Фото не прочитано',close:'Закрыть',nothing:'Ничего не нашёл',nothingSub:'На фото не видно заполненных строк. Сними лист целиком и ровно.',fromSheet:'С листа: {0} записей',checkSub:'Проверь граммы и сними галочки, где не нужно.',dupN:' {0} уже есть в журнале — они без галочки.',unsN:' {0} с сомнениями — рамка красная.',onSheet:'На листе',already:'уже есть',saveN:'Записать {0}',cancel:'Отмена',savingN:'Записываю {0} из {1}',fromPhoto:'с фото: {0}',savedSheet:'Записано с листа: {0}',savedPart:'Записано {0} из {1} — остальное не сохранилось',
 settings:'Настройки',language:'Язык',langNote:'Язык сохраняется на этом устройстве. Записи и цифры не меняются.',done:'Готово',pricesLink:'Цены за кг и число жителей →'},
 
-de:{title:'Abfall-Journal',sub:'Wie viel am Mittag und am Abend weggeworfen wird, in Gramm. Auswertung pro Tag, Monat und in Franken.',photo:'Foto vom Blatt – alles auf einmal erfassen',lunch:'Mittag',dinner:'Abend',lunchL:'Mittag',dinnerL:'Abend',whatTh:'Was wird weggeworfen',nameL:'Bezeichnung – optional',namePh:'Kürbissuppe',weightL:'Gewicht',badG:'Gramm ohne Komma – oder kg wählen.',badKg:'Nur eine Zahl, z. B. 1,4',tooBig:'Höchstens 100 kg pro Eintrag.',future:'Datum liegt in der Zukunft – heute oder früher wählen.',bigT:'Wirklich {0}?',bigP:'Bitte Gewicht prüfen – das ist sehr viel.',bigY:'Ja, erfassen',bigN:'Korrigieren',reset:'Löschen',date:'Datum',note:'Bemerkung',optional:'optional',save:'Erfassen',todayOut:'Heute weggeworfen',recent:'Letzte Einträge',tday:'Tag',tlist:'Einträge',tmonth:'Monat',tstats:'Statistik',tprices:'Preise',undo:'Rückgängig',
+de:{title:'Abfall-Journal',sub:'Wie viel am Mittag und am Abend weggeworfen wird, in Gramm. Auswertung pro Tag, Monat und in Franken.',photo:'Foto vom Blatt – alles auf einmal erfassen',lunch:'Mittag',dinner:'Abend',lunchL:'Mittag',dinnerL:'Abend',whatTh:'Was wird weggeworfen',nameL:'Bezeichnung – optional',namePh:'Kürbissuppe',weightL:'Gewicht',badG:'Gramm ohne Komma – oder kg wählen.',badKg:'Nur eine Zahl, z. B. 1,4',tooBig:'Höchstens 100 kg pro Eintrag.',badRes:'Nur ganze Zahl von 1 bis 2000.',badPrice:'Preis nicht erkannt – z. B. 12.50 oder 1\'234.50',delQ:'Löschen?',future:'Datum liegt in der Zukunft – heute oder früher wählen.',bigT:'Wirklich {0}?',bigP:'Bitte Gewicht prüfen – das ist sehr viel.',bigY:'Ja, erfassen',bigN:'Korrigieren',reset:'Löschen',date:'Datum',note:'Bemerkung',optional:'optional',save:'Erfassen',todayOut:'Heute weggeworfen',recent:'Letzte Einträge',tday:'Tag',tlist:'Einträge',tmonth:'Monat',tstats:'Statistik',tprices:'Preise',undo:'Rückgängig',
 g:'g',kg:'kg',
 soup:'Suppe',bread:'Brot',plate:'Teller\u00adrücklauf',main:'Haupt\u00adgericht',side:'Beilage',salad:'Salat',dessert:'Dessert',raw:'Rohware',other:'Anderes',
 MON:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
@@ -2145,7 +2146,7 @@ nameH:'Bezeichnung',rawChf:'CHF Ware',copied:'Kopiert – in Excel einfügen',co
 reading:'Blatt wird gelesen',readingSub:'Handschrift wird entziffert – meist 20–60 Sekunden.',stop:'Stopp',eNotGranted:'Zugriff auf Claude nicht erlaubt – Foto nicht verfügbar.',eRate:'Zu viele Anfragen. Versuche es in ein paar Minuten.',eImage:'Foto ungeeignet. Bitte näher und bei gutem Licht neu fotografieren.',eJson:'Blatt konnte nicht gelesen werden. Bitte gerader fotografieren.',eNoImg:'Foto ist hier nicht verfügbar.',eOther:'Foto konnte nicht gelesen werden. Bitte nochmals versuchen.',scanFail:'Foto nicht gelesen',close:'Schliessen',nothing:'Nichts gefunden',nothingSub:'Auf dem Foto sind keine ausgefüllten Zeilen zu sehen. Fotografiere das ganze Blatt gerade.',fromSheet:'Vom Blatt: {0} Einträge',checkSub:'Prüfe die Gramm und entferne Häkchen, wo nötig.',dupN:' {0} sind schon im Journal – ohne Häkchen.',unsN:' {0} unsicher – roter Rahmen.',onSheet:'Auf dem Blatt',already:'schon erfasst',saveN:'{0} erfassen',cancel:'Abbrechen',savingN:'Erfasse {0} von {1}',fromPhoto:'vom Foto: {0}',savedSheet:'Vom Blatt erfasst: {0}',savedPart:'{0} von {1} erfasst – der Rest wurde nicht gespeichert',
 settings:'Einstellungen',language:'Sprache',langNote:'Die Sprache wird auf diesem Gerät gespeichert. Einträge und Zahlen bleiben gleich.',done:'Fertig',pricesLink:'Preise pro kg und Anzahl Bewohner →'},
 
-fr:{title:'Journal des déchets',sub:'Ce qui est jeté à midi et le soir, en grammes. Analyse par jour, par mois et en francs.',photo:'Photo de la feuille – tout saisir d’un coup',lunch:'Midi',dinner:'Soir',lunchL:'midi',dinnerL:'soir',whatTh:'Qu’est-ce qu’on jette',nameL:'Nom – facultatif',namePh:'Soupe de courge',weightL:'Poids',badG:'Grammes sans virgule – ou choisir kg.',badKg:'Seulement un nombre, p. ex. 1,4',tooBig:'100 kg au maximum par saisie.',future:'Date dans le futur – choisir aujourd’hui ou avant.',bigT:'Vraiment {0} ?',bigP:'Vérifiez le poids – c’est beaucoup.',bigY:'Oui, enregistrer',bigN:'Corriger',reset:'Effacer',date:'Date',note:'Remarque',optional:'facultatif',save:'Enregistrer',todayOut:'Jeté aujourd’hui',recent:'Dernières saisies',tday:'Jour',tlist:'Saisies',tmonth:'Mois',tstats:'Stats',tprices:'Prix',undo:'Annuler',
+fr:{title:'Journal des déchets',sub:'Ce qui est jeté à midi et le soir, en grammes. Analyse par jour, par mois et en francs.',photo:'Photo de la feuille – tout saisir d’un coup',lunch:'Midi',dinner:'Soir',lunchL:'midi',dinnerL:'soir',whatTh:'Qu’est-ce qu’on jette',nameL:'Nom – facultatif',namePh:'Soupe de courge',weightL:'Poids',badG:'Grammes sans virgule – ou choisir kg.',badKg:'Seulement un nombre, p. ex. 1,4',tooBig:'100 kg au maximum par saisie.',badRes:'Seulement un nombre entier de 1 à 2000.',badPrice:'Prix non reconnu – p. ex. 12.50 ou 1\'234.50',delQ:'Supprimer ?',future:'Date dans le futur – choisir aujourd’hui ou avant.',bigT:'Vraiment {0} ?',bigP:'Vérifiez le poids – c’est beaucoup.',bigY:'Oui, enregistrer',bigN:'Corriger',reset:'Effacer',date:'Date',note:'Remarque',optional:'facultatif',save:'Enregistrer',todayOut:'Jeté aujourd’hui',recent:'Dernières saisies',tday:'Jour',tlist:'Saisies',tmonth:'Mois',tstats:'Stats',tprices:'Prix',undo:'Annuler',
 g:'g',kg:'kg',
 soup:'Soupe',bread:'Pain',plate:'Retour d’assiettes',main:'Plat principal',side:'Accompa\u00adgnement',salad:'Salade',dessert:'Dessert',raw:'Produits crus',other:'Autre',
 MON:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],
@@ -2168,6 +2169,12 @@ settings:'Réglages',language:'Langue',langNote:'La langue est enregistrée sur 
 
 const $=s=>root.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>{let r=String(v??'').trim().replace(/[\s'’ ]/g,'');if(!r)return null;
+  const c=r.lastIndexOf(','),d=r.lastIndexOf('.');
+  if(c>=0&&d>=0){const dec=c>d?',':'.',th=dec===','?'.':',';r=r.split(th).join('').replace(dec,'.')}
+  else if(c>=0)r=r.replace(',','.');
+  else if(d>=0&&(r.match(/\./g)||[]).length>1)r=r.split('.').join('');
+  if(!/^\d{1,6}(\.\d{1,2})?$/.test(r))return null;const n=+r;return n<=100000?n:null};
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.').replace(/[^\d.\-]/g,''));return isFinite(n)?n:0};
 const grams=v=>{let s=String(v??'').toLowerCase().replace(/\s/g,'');if(!s)return 0;if(s.endsWith('кг')||s.endsWith('kg'))return num(s)*1000;if(s.endsWith('г')||s.endsWith('g'))return num(s);if(/(л|l)$/.test(s))return num(s)*1000;return /[.,]/.test(s)?num(s)*1000:num(s)};
 const pad=n=>String(n).padStart(2,'0');
@@ -2308,7 +2315,7 @@ async function del(id){const e=S.entries.find(x=>x.id===id);if(!e)return;lastDel
 /* ---------- views ---------- */
 function renderToday(){
   const l=ofDay(TODAY);const rc=[...S.entries].sort((a,b)=>b.ts-a.ts).slice(0,3);
-  $('#recent').hidden=!rc.length||innerWidth<821;
+  $('#recent').hidden=!rc.length;
   $('#recentL').innerHTML=rc.map(e=>`<div><span>${label(e)}</span><span><em>${esc(dl(e.date,{day:'numeric',month:'short'}))} · ${t(mealOf(e)+'L')}</em></span><span>${w(e.g)}</span></div>`).join('');
   $('#todayL').innerHTML=CATS().filter(([c])=>l.some(e=>catOf(e)===c)).map(([c,n])=>{const lc=l.filter(e=>catOf(e)===c);const a=tot(lc.filter(e=>mealOf(e)==='lunch')),b=tot(lc)-a;return`<div><span>${esc(n)}</span><span><em>${t('lunchL')}</em> ${w(a)}</span><span><em>${t('dinnerL')}</em> ${w(b)}</span></div>`}).join('');
   $('#todayT').innerHTML=tiles([[t('lunch'),w(tot(l.filter(e=>mealOf(e)==='lunch'))),'','l'],[t('dinner'),w(tot(l.filter(e=>mealOf(e)==='dinner'))),'','d'],[t('total'),w(tot(l)),l.length?'≈ '+fr(cost(l)):'']]);
@@ -2367,7 +2374,7 @@ function renderMonth(){
   h+=`<h2>${t('avgCat')}</h2><div class="scroll"><table class="stack"><thead><tr><th>${t('category')}</th><th class="n">${t('lunch')}</th><th class="n">${t('dinner')}</th><th class="n">${t('total')}</th><th class="n">${t('prevMcol')}</th><th class="n">${t('chfMonth')}</th></tr></thead><tbody>`+used.map(([c,n])=>{const a=per(l,c);return`<tr><td>${esc(n)}</td><td class="n">${w(per(l,c,'lunch'))}</td><td class="n">${w(per(l,c,'dinner'))}</td><td class="n">${w(a)}</td><td class="n">${pnd?pm(a,per(pl,c)):'—'}</td><td class="n">${fr(cost(l.filter(e=>catOf(e)===c)))}</td></tr>`}).join('')+'</tbody></table></div>';
   const bc=used.map(([c,n])=>({n,g:tot(l.filter(e=>catOf(e)===c)),c:cost(l.filter(e=>catOf(e)===c))})).sort((a,b)=>b.g-a.g);
   const worst=[];for(const[c,n] of used)for(const me of ['lunch','dinner']){const g=tot(l.filter(e=>catOf(e)===c&&mealOf(e)===me));if(g)worst.push({n:t(me==='lunch'?'atLunch':'atDinner',n),g})}worst.sort((a,b)=>b.g-a.g);
-  const wd={};for(const e of l){const k=new Date(e.date+'T12:00').getDay();wd[k]=(wd[k]||0)+e.g}const wdTop=Object.entries(wd).sort((a,b)=>b[1]-a[1])[0];
+  const wd={},wdD={};for(const e of l){const k=new Date(e.date+'T12:00').getDay();wd[k]=(wd[k]||0)+e.g;(wdD[k]||(wdD[k]=new Set)).add(e.date)}const wdTop=Object.entries(wd).map(([k,g])=>[k,g/wdD[k].size]).sort((a,b)=>b[1]-a[1])[0];
   const topC=[...bc].sort((a,b)=>b.c-a.c)[0];
   h+=`<h2>${t('concl')}</h2><ul class="ins"><li>${t('i1',esc(bc[0].n),w(bc[0].g),Math.round(bc[0].g/s*100))}</li><li>${t('i2',esc(topC.n),fr(topC.c))}</li><li>${t('i3',esc(worst[0].n),w(worst[0].g/nd))}</li><li>${t(lu>=di?'i4L':'i4D',w(Math.max(lu,di)),w(Math.min(lu,di)))}</li><li>${t('i5',D().WD[wdTop[0]])}</li></ul>`;
   h+=`<div class="nav" style="margin-top:20px"><button id="csv">${t('copyX')}</button><button data-go="stats">${t('cmpMonths')}</button></div>`;
@@ -2385,8 +2392,9 @@ function renderStats(){
   h+='<div class="mch" style="margin-top:12px">'+ms.map(s=>`<button class="mc${s.ym===cur?' cur':''}" data-mon="${s.ym}" title="${mon(mi(s))}: ${t('lunchL')} ${w(s.lu/s.nd)}${t('perDayS')}, ${t('dinnerL')} ${w(s.di/s.nd)}${t('perDayS')}"><span class="mv">${w(s.avg)}</span><span class="mb"><i class="id" style="height:${s.di/s.nd/mx*100}%"></i><i class="il" style="height:${s.lu/s.nd/mx*100}%"></i></span></button>`).join('')+'</div>';
   h+='<div class="mlab">'+ms.map(s=>`<span>${D().MS[mi(s)]}${s.ym.slice(0,4)!==cur.slice(0,4)?' '+s.ym.slice(2,4):''}</span>`).join('')+'</div>';
   h+=`<div class="key"><span><i class="sw" style="background:var(--lun)"></i>${t('lunch')}</span><span><i class="sw" style="background:var(--din)"></i>${t('dinner')}</span><span>${t('tapMonth')}</span></div>`;
-  if(ms.length>=2){
-    const A=ms[ms.length-1],B=ms[ms.length-2];
+  const A0=ms[ms.length-1],B0=ms.length>=2?ms[ms.length-2]:null;
+  if(B0&&B0.ym===shiftMonth(A0.ym,-1)){
+    const A=A0,B=B0;
     const rows=[];for(const[c,n] of CATS())for(const me of ['lunch','dinner']){const f=s=>tot(s.l.filter(e=>catOf(e)===c&&mealOf(e)===me))/s.nd;const a=f(A),b=f(B);if(a||b)rows.push({n:n+' · '+t(me+'L'),d:a-b})}
     rows.sort((x,y)=>y.d-x.d);const dm=Math.max(...rows.map(r=>Math.abs(r.d)))||1;
     const ch=Math.round((A.avg-B.avg)/B.avg*100);
@@ -2399,7 +2407,7 @@ function renderStats(){
   }
   const T=ms.reduce((a,s)=>a+s.t,0),C=ms.reduce((a,s)=>a+s.c,0),ND=ms.reduce((a,s)=>a+s.nd,0);
   h+=`<div class="money">${t('statMoney',ms.length,w(T),fr(C),fr(C/T*1000),fr(S.full),fr(C/ND),fr(C/ND*30),fr(T/ND*30/1000*S.full))}</div>`;
-  h+=`<h2>${t('tblM')}</h2><div class="scroll"><table class="stack"><thead><tr><th>${t('cMonth')}</th><th class="n">${t('cDays')}</th><th class="n">${t('total')}</th><th class="n">${t('cPerDay')}</th><th class="n">${t('cLunchDay')}</th><th class="n">${t('cDinnerDay')}</th><th class="n">${t('cRawChf')}</th><th class="n">${t('cPrev')}</th></tr></thead><tbody>`+[...ms].reverse().map((s,i,arr)=>{const p=arr[i+1];return`<tr><td>${mon(mi(s))} ${s.ym.slice(0,4)}</td><td class="n">${s.nd}</td><td class="n">${w(s.t)}</td><td class="n">${w(s.avg)}</td><td class="n">${w(s.lu/s.nd)}</td><td class="n">${w(s.di/s.nd)}</td><td class="n">${fr(s.c)}</td><td class="n">${p?pm(s.avg,p.avg):'—'}</td></tr>`}).join('')+'</tbody></table></div>';
+  h+=`<h2>${t('tblM')}</h2><div class="scroll"><table class="stack"><thead><tr><th>${t('cMonth')}</th><th class="n">${t('cDays')}</th><th class="n">${t('total')}</th><th class="n">${t('cPerDay')}</th><th class="n">${t('cLunchDay')}</th><th class="n">${t('cDinnerDay')}</th><th class="n">${t('cRawChf')}</th><th class="n">${t('cPrev')}</th></tr></thead><tbody>`+[...ms].reverse().map((s,i,arr)=>{const p=arr[i+1]&&arr[i+1].ym===shiftMonth(s.ym,-1)?arr[i+1]:null;return`<tr><td>${mon(mi(s))} ${s.ym.slice(0,4)}</td><td class="n">${s.nd}</td><td class="n">${w(s.t)}</td><td class="n">${w(s.avg)}</td><td class="n">${w(s.lu/s.nd)}</td><td class="n">${w(s.di/s.nd)}</td><td class="n">${fr(s.c)}</td><td class="n">${p?pm(s.avg,p.avg):'—'}</td></tr>`}).join('')+'</tbody></table></div>';
   $('#v-stats').innerHTML=h;
 }
 
@@ -2448,7 +2456,7 @@ root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b
   if(b.dataset.go)goTab(b.dataset.go);
   if(b.dataset.lm!==undefined){lf.meal=b.dataset.lm;renderList()}
   if(b.dataset.lc!==undefined){lf.cat=b.dataset.lc;renderList()}
-  if(b.dataset.del)del(b.dataset.del);
+  if(b.dataset.del){if(b.dataset.arm){clearTimeout(+b.dataset.arm);del(b.dataset.del)}else{b.textContent=t('delQ');b.classList.add('arm');b.dataset.arm=setTimeout(()=>{if(b.isConnected){b.textContent='✕';b.classList.remove('arm');delete b.dataset.arm}},3000)}}
   if(b.id==='resetP'){S.prices={...PRICE0};S.full=FULL0;await saveSettings();render()}
   if(b.id==='csv'){const rows=[[t('date'),t('meal'),t('category'),t('nameH'),t('grams'),t('rawChf'),t('note')],...ofMonth(view.month).sort((a,b)=>a.date.localeCompare(b.date)||a.ts-b.ts).map(x=>[x.date,MEAL(mealOf(x)),CN(catOf(x)),x.name&&!ALLCAT.has(x.name)?x.name:'',x.g,(x.g/1000*price(catOf(x))).toFixed(2),x.note||''])];
     try{await navigator.clipboard.writeText(rows.map(r=>r.map(v=>String(v).replace(/[\t\n]/g,' ').replace(/\u00ad/g,'')).join('\t')).join('\n'));toast(t('copied'))}catch(er){toast(t('copyFail'))}}
@@ -2456,9 +2464,9 @@ root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b
 let qT;root.addEventListener('input',e=>{if(e.target.id==='lq'){lf.q=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{renderList();const i=$('#lq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},300)}});
 root.addEventListener('change',async e=>{const x=e.target;
   if(x.id==='dpick'&&x.value){view.day=x.value;setMonth(x.value.slice(0,7));render()}
-  if(x.id==='res'){S.residents=Math.max(1,Math.round(num(x.value)))||80;await saveSettings();render()}
-  if(x.id==='full'){S.full=Math.max(0,num(x.value));await saveSettings();render()}
-  if(x.dataset.pc){S.prices={...S.prices,[x.dataset.pc]:Math.max(0,num(x.value))};await saveSettings();renderToday()}
+  if(x.id==='res'){const v=x.value.trim().replace(/[\s'’]/g,'');if(!/^\d{1,4}$/.test(v)||+v<1||+v>2000){toast(t('badRes'));x.value=S.residents;return}S.residents=+v;await saveSettings();render()}
+  if(x.id==='full'){const v=money(x.value);if(v===null){toast(t('badPrice'));x.value=S.full;return}S.full=v;await saveSettings();render()}
+  if(x.dataset.pc){const v=money(x.value);if(v===null){toast(t('badPrice'));x.value=price(x.dataset.pc).toFixed(2);return}S.prices={...S.prices,[x.dataset.pc]:v};x.value=v.toFixed(2);await saveSettings();renderToday()}
   if(x.dataset.eg){const id=x.dataset.eg,raw=x.value.trim(),g=/^\d{1,6}$/.test(raw)?+raw:0;const en=S.entries.find(y=>y.id===id);if(g>MAXG){toast(t('tooBig'));renderList();return}if(!en||!(g>0)){if(raw)toast(t('badG'));renderList();return}
     if(mode==='db'){try{await db.collection('entries').doc(id).update({g})}catch(er){toast(t('notSaved'));return}}else{en.g=g;saveLocal();render()}
     toast(t('fixed',w(g)))}
