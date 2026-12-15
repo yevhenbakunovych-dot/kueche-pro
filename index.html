@@ -268,6 +268,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:center}
 .pi .r2{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px 44px;gap:6px;align-items:end}
 .pi small{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
 .pi input,.pi select{min-height:42px;font-size:15px;padding:6px 8px}
+input.bad{border:2px solid var(--acc)!important;background:#fff4f2!important}
 .pq{position:fixed;inset:0;z-index:20;background:rgba(20,22,26,.55);display:grid;place-items:center;padding:16px}
 .pqd{background:#fff;border-radius:18px;padding:22px;width:min(380px,100%);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .pqd h2{margin:0 0 6px;font-size:24px}
@@ -398,8 +399,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:center}
     <p class="lab" id="t_list">Produkte und Haltbarkeit</p>
     <p class="hint" id="t_listh"></p>
     <div class="two" style="margin-top:10px">
-      <div><p class="lab" id="t_dfr">Kühlschrank Standard, Tage</p><input id="dfr" type="number" inputmode="numeric" min="0"></div>
-      <div><p class="lab" id="t_dfz">Tiefkühler Standard, Monate</p><input id="dfz" type="number" inputmode="numeric" min="0"></div>
+      <div><p class="lab" id="t_dfr">Kühlschrank Standard, Tage</p><input id="dfr" type="text" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+      <div><p class="lab" id="t_dfz">Tiefkühler Standard, Monate</p><input id="dfz" type="text" inputmode="numeric" maxlength="2" autocomplete="off"></div>
     </div>
     <div class="pl" id="tb"></div>
     <div class="row">
@@ -1340,7 +1341,7 @@ const UI = {
       wt:"Gewicht / Menge (pro Etikette)",wq:"Gewicht: für alle gleich oder jede Etikette einzeln?",wmSame:"Alle gleich",wmEach:"Jede einzeln",needWm:"Bitte wählen: Gewicht alle gleich oder jede einzeln.",lblN:"Etikette",tabMain:"Etiketten",tabStock:"Tiefkühler-Bestand",sum:"Im Tiefkühler",fIn:"Im Lager",fOut:"Entnommen",
       csv:"CSV exportieren",stockh:"Jede gedruckte Tiefkühler-Etikette wird automatisch erfasst. Beim Herausnehmen «Raus» tippen. Der Bestand ist auf diesem Gerät gespeichert.",stockhCloud:"Jede gedruckte Tiefkühler-Etikette wird automatisch erfasst. Beim Herausnehmen «Raus» tippen. ☁ Bestand und Produktliste sind auf dem Küchen-Server gespeichert und auf allen Geräten gleich.",syncLoad:"Daten werden geladen…",syncSlow:"Daten noch nicht erreichbar – Anzeige evtl. nicht aktuell.",syncErr:"Verbindung zum Server unterbrochen. Seite neu öffnen.",
       take:"Raus",undo:"Zurück",del:"Löschen",delQ:"Sicher?",empty:"Nichts im Tiefkühler.",sq:"Produkt suchen… (oder 🎤 diktieren)",noHit:"Keine Treffer für",emptyOut:"Noch nichts entnommen.",
-      pqT:"Etiketten gedruckt?",pqY:"Ja, erfassen",pqN:"Nein",pqNo:"Nicht erfasst – nichts im Bestand.",pcs:"Stk.",wL:"Gewicht",frL:"Eingefroren",outL:"Entnommen",logged:"Im Bestand erfasst",takenOn:"entnommen",frozenOn:"eingefroren",total:"Total",csvDone:"CSV kopiert",outQ:"Sicher?",usedShort:"verw.",pickOut:"Welche Portion nehmen Sie heraus?",allOut:"Alle raus",rm:"Entfernen",clearUsed:"Verwendete entfernen",clearQ:"Wirklich alle verwendeten entfernen? Nochmals tippen",grp:"Produktegruppe",all:"Alle",needGrp:"Bitte Produktegruppe wählen.",invh:"Inventarliste Tiefkühler",hP:"Produkt",hM:"Menge",hE:"Eingefroren am",hH:"Haltbarkeit TK",hV:"Visum",hU:"Datum Verwendung",noGrp:"Ohne Gruppe",pFr:"Kühl. Tage",pFz:"TK Mon.",pG:"Gruppe",fAll:"Alle (mit verwendet)"},
+      limFr:"Kühlschrank: nur ganze Tage von 0 bis 30.",limFz:"Tiefkühler: nur ganze Monate von 1 bis 24.",limDfr:"Kühlschrank Standard: ganze Tage von 1 bis 30.",limDfz:"Tiefkühler Standard: ganze Monate von 1 bis 24.",pqT:"Etiketten gedruckt?",pqY:"Ja, erfassen",pqN:"Nein",pqNo:"Nicht erfasst – nichts im Bestand.",pcs:"Stk.",wL:"Gewicht",frL:"Eingefroren",outL:"Entnommen",logged:"Im Bestand erfasst",takenOn:"entnommen",frozenOn:"eingefroren",total:"Total",csvDone:"CSV kopiert",outQ:"Sicher?",usedShort:"verw.",pickOut:"Welche Portion nehmen Sie heraus?",allOut:"Alle raus",rm:"Entfernen",clearUsed:"Verwendete entfernen",clearQ:"Wirklich alle verwendeten entfernen? Nochmals tippen",grp:"Produktegruppe",all:"Alle",needGrp:"Bitte Produktegruppe wählen.",invh:"Inventarliste Tiefkühler",hP:"Produkt",hM:"Menge",hE:"Eingefroren am",hH:"Haltbarkeit TK",hV:"Visum",hU:"Datum Verwendung",noGrp:"Ohne Gruppe",pFr:"Kühl. Tage",pFz:"TK Mon.",pG:"Gruppe",fAll:"Alle (mit verwendet)"},
   ru:{title:"Этикетки",prod:"Продукт",ph:"например, Rindsbouillon",fr:"Холодильник",fz:"Морозилка",made:"Изготовлено",frozen:"Заморожено",exp:"Годен до",qty:"Количество",vis:"Кто сделал",note:"Примечание (необязательно)",notePh:"напр. Allergene: Milch",
       print:"Печать",d1:"день",d2:"дня",dN:"дней",m1:"месяц",m2:"месяца",mN:"месяцев",auto:"от даты изготовления",manual:"Дата изменена вручную.",until:"Годен до:",
       needProd:"Сначала выбери продукт.",uil:"Язык приложения",lbll:"Язык этикетки",size:"Размер этикетки",list:"Продукты и сроки",
@@ -1351,7 +1352,7 @@ const UI = {
       wt:"Вес / количество (на одну этикетку)",wq:"Вес: одинаковый для всех или у каждой этикетки свой?",wmSame:"Все одинаковые",wmEach:"Каждая отдельно",needWm:"Выбери: вес одинаковый для всех или у каждой свой.",lblN:"Этикетка",tabMain:"Этикетки",tabStock:"Морозилка: остаток",sum:"Сейчас в морозилке",fIn:"В морозилке",fOut:"Достали",
       csv:"Экспорт CSV",stockh:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». Остаток хранится на этом устройстве.",stockhCloud:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». ☁ Остаток и список продуктов хранятся на сервере кухни и одинаковы на всех устройствах.",syncLoad:"Загружаю данные…",syncSlow:"Данные пока недоступны — показ может быть неактуален.",syncErr:"Связь с сервером прервалась. Открой страницу заново.",
       take:"Достал",undo:"Вернуть",del:"Удалить",delQ:"Точно?",empty:"В морозилке пусто.",sq:"Найти продукт… (или 🎤 голосом)",noHit:"Ничего не найдено по запросу",emptyOut:"Пока ничего не доставали.",
-      pqT:"Этикетки напечатаны?",pqY:"Да, записать",pqN:"Нет",pqNo:"Не записано — в остатке ничего нет.",pcs:"шт.",wL:"Вес",frL:"Заморожено",outL:"Достали",logged:"Записано в остаток",takenOn:"достали",frozenOn:"заморожено",total:"Итого",csvDone:"CSV скопирован",outQ:"Точно?",usedShort:"исп.",pickOut:"Какую порцию достаёшь?",allOut:"Достать все",rm:"Убрать",clearUsed:"Убрать использованные",clearQ:"Точно убрать все использованные? Нажми ещё раз",grp:"Группа продуктов",all:"Все",needGrp:"Выбери группу продуктов.",invh:"Inventarliste Tiefkühler",hP:"Продукт",hM:"Кол-во",hE:"Заморожено",hH:"Годен до",hV:"Кто",hU:"Использовано",noGrp:"Без группы",pFr:"Холод., дн.",pFz:"Мороз., мес.",pG:"Группа",fAll:"Все (с использованными)"}
+      limFr:"Холодильник: только целые дни от 0 до 30.",limFz:"Морозилка: только целые месяцы от 1 до 24.",limDfr:"Холодильник по умолчанию: целые дни от 1 до 30.",limDfz:"Морозилка по умолчанию: целые месяцы от 1 до 24.",pqT:"Этикетки напечатаны?",pqY:"Да, записать",pqN:"Нет",pqNo:"Не записано — в остатке ничего нет.",pcs:"шт.",wL:"Вес",frL:"Заморожено",outL:"Достали",logged:"Записано в остаток",takenOn:"достали",frozenOn:"заморожено",total:"Итого",csvDone:"CSV скопирован",outQ:"Точно?",usedShort:"исп.",pickOut:"Какую порцию достаёшь?",allOut:"Достать все",rm:"Убрать",clearUsed:"Убрать использованные",clearQ:"Точно убрать все использованные? Нажми ещё раз",grp:"Группа продуктов",all:"Все",needGrp:"Выбери группу продуктов.",invh:"Inventarliste Tiefkühler",hP:"Продукт",hM:"Кол-во",hE:"Заморожено",hH:"Годен до",hV:"Кто",hU:"Использовано",noGrp:"Без группы",pFr:"Холод., дн.",pFz:"Мороз., мес.",pG:"Группа",fAll:"Все (с использованными)"}
 };
 
 const $ = id => root.getElementById(id);
@@ -1588,8 +1589,8 @@ function renderTable(){
     <input data-id="${esc(p.id||"")}" data-k="n" value="${esc(p.n)}" placeholder="${esc(t.hP)}">
     <div class="r2">
       <label><small>${esc(t.pG)}</small><select data-id="${esc(p.id||"")}" data-k="g"><option value="">—</option>${GROUPS.map(g=>`<option value="${g.id}"${p.g===g.id?" selected":""}>${esc(g.n)}</option>`).join("")}</select></label>
-      <label><small>${esc(t.pFr)}</small><input data-id="${esc(p.id||"")}" data-k="fr" type="number" inputmode="numeric" min="0" value="${esc(p.fr??"")}"></label>
-      <label><small>${esc(t.pFz)}</small><input data-id="${esc(p.id||"")}" data-k="fz" type="number" inputmode="numeric" min="0" value="${esc(p.fz??"")}"></label>
+      <label><small>${esc(t.pFr)}</small><input data-id="${esc(p.id||"")}" data-k="fr" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="${esc(p.fr??"")}"></label>
+      <label><small>${esc(t.pFz)}</small><input data-id="${esc(p.id||"")}" data-k="fz" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="${esc(p.fz??"")}"></label>
       <button class="del" data-del="${esc(p.id||"")}" aria-label="x">×</button>
     </div></div>`; }).join("");
 }
@@ -1713,11 +1714,21 @@ $("csv").addEventListener("click", async ()=>{
 const onEdit = e=>{
   const id=e.target.dataset.id, k=e.target.dataset.k; if(id===undefined) return;
   const p=data.products.find(x=>x.id===id); if(!p) return;
+  if (k==="fr"||k==="fz"){                       // Haltbarkeit: leer = Standard, sonst ganze Zahl im Bereich
+    const raw=e.target.value.trim(), n=raw===""?"":limNum(raw, k==="fr"?0:1, k==="fr"?30:24);
+    if (n===null){ e.target.classList.add("bad"); return; }
+    e.target.classList.remove("bad"); if (p[k]===n) return; p[k]=n; save(); return;
+  }
   p[k] = (k==="n"||k==="g") ? e.target.value : (e.target.value===""?"":+e.target.value); save();
   if (k==="g") e.target.closest(".pi").style.setProperty("--gc", G(e.target.value)?G(e.target.value).c:"#e7e9ec");
 };
 $("tb").addEventListener("input", onEdit); $("tb").addEventListener("change", e=>{ if(e.target.tagName==="SELECT") onEdit(e); });
 $("tb").addEventListener("click", e=>{ const id=e.target.dataset.del; if(id===undefined) return; data.products=data.products.filter(x=>x.id!==id); save(); renderTable(); });
+const limNum=(raw,min,max)=>{ raw=String(raw).trim(); if(!/^[0-9]{1,2}$/.test(raw)) return null; const n=+raw; return n>=min&&n<=max?n:null; };
+// Feld mit Fehler verlassen → wieder den gespeicherten Wert zeigen
+$("tb").addEventListener("focusout", e=>{ const el=e.target; if(!el.classList||!el.classList.contains("bad")) return;
+  const p=data.products.find(x=>x.id===el.dataset.id); el.classList.remove("bad"); if(p) el.value=p[el.dataset.k]??"";
+  toast(el.dataset.k==="fr"?T().limFr:T().limFz); });
 let tbStale=false;  // Liste hat sich auf einem anderen Handy geändert, während hier getippt wurde
 $("tb").addEventListener("focusout", ()=>{ setTimeout(()=>{ if (tbStale && !$("tb").contains(root.activeElement)) { tbStale=false; renderTable(); } }, 0); });
 $("add").addEventListener("click", ()=>{ data.products.push({id:newId(),n:"",fr:"",fz:"",g:curGroup||""}); save(); renderTable();
@@ -1727,8 +1738,14 @@ $("reset").addEventListener("click", ()=>{
   if(!armed){ armed=true; $("reset").textContent=T().resetQ; setTimeout(()=>{armed=false;$("reset").textContent=T().reset;},3000); return; }
   data = JSON.parse(JSON.stringify(DEFAULTS)); save(); renderTable(); armed=false; $("reset").textContent=T().reset;
 });
-$("dfr").addEventListener("input", ()=>{ data.fridgeDays=+$("dfr").value||0; save(); });
-$("dfz").addEventListener("input", ()=>{ data.freezerMonths=+$("dfz").value||0; save(); });
+// Standardfristen: dürfen nicht leer sein, nur ganze Zahl im Bereich (Audit Nr. 11/12)
+[["dfr","fridgeDays",1,30,"limDfr"],["dfz","freezerMonths",1,24,"limDfz"]].forEach(([id,key,min,max,msg])=>{
+  const el=$(id);
+  el.addEventListener("input", ()=>{ const n=limNum(el.value,min,max);
+    if (n===null){ el.classList.add("bad"); return; }
+    el.classList.remove("bad"); if (data[key]!==n){ data[key]=n; save(); } });
+  el.addEventListener("blur", ()=>{ if (el.classList.contains("bad")){ el.classList.remove("bad"); el.value=data[key]; toast(T()[msg]); } });
+});
 
 let printing = false;   // Schutz gegen Doppeltippen auf «Drucken»
 $("go").addEventListener("click", ()=>{
