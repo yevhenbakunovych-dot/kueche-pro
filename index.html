@@ -592,6 +592,14 @@ button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:8p
 .seg.unit button.on{background:var(--steel);border-color:var(--steel);color:#fff}
 #g.bad{border-color:var(--red);background:#fff4f2}
 .gerr{color:var(--red);font-weight:700;font-size:14px;margin:6px 0 0;min-height:0}
+#date.bad{border-color:var(--red);background:#fff4f2}
+.bq{position:fixed;inset:0;z-index:20;background:rgba(20,22,26,.55);display:grid;place-items:center;padding:16px}
+.bqd{background:#fff;border-radius:18px;padding:22px;width:min(380px,100%);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.bqd h2{margin:0 0 6px;font-size:26px}
+.bqd p{margin:0 0 18px;font-size:17px;color:var(--mute)}
+.bqb{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bqb button{min-height:72px;border-radius:14px;font-size:20px;font-weight:800}
+.bqb .fix{background:var(--steel);border-color:var(--steel);color:#fff}
 .go{width:100%;margin-top:16px;background:var(--steel);color:var(--on);border-color:var(--steel);font-weight:600;font-size:17px;min-height:52px}
 .live{display:flex;flex-direction:column;gap:18px}
 .fig-n{font-size:clamp(48px,9vw,80px);white-space:nowrap}
@@ -747,7 +755,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
       </div>
       <div class="chips" id="quick" style="margin-top:8px"></div>
       <div class="row">
-        <div><label for="date" data-t="date"></label><input id="date" type="date"></div>
+        <div><label for="date" data-t="date"></label><input id="date" type="date"><p class="gerr" id="derr" hidden></p></div>
         <div><label for="note" data-t="note"></label><input id="note" data-tp="optional"></div>
       </div>
       <button class="go" type="submit" data-t="save"></button>
@@ -2097,7 +2105,7 @@ KA.mount('ab',root=>{
 
 {
 const I18N={
-ru:{title:'Журнал списаний',sub:'Сколько выбрасывается на обеде и ужине, в граммах. Анализ по дням, месяцам и в франках.',photo:'Фото листа — записать всё сразу',lunch:'Обед',dinner:'Ужин',lunchL:'обед',dinnerL:'ужин',whatTh:'Что выбрасываем',nameL:'Название — необязательно',namePh:'Суп из тыквы',weightL:'Вес',badG:'В граммах — без запятой. Или выберите кг.',badKg:'Только число, например 1,4',reset:'Сброс',date:'Дата',note:'Комментарий',optional:'необязательно',save:'Записать',todayOut:'Сегодня выброшено',recent:'Последние записи',tday:'День',tlist:'Записи',tmonth:'Месяц',tstats:'Статистика',tprices:'Цены',undo:'Вернуть',
+ru:{title:'Журнал списаний',sub:'Сколько выбрасывается на обеде и ужине, в граммах. Анализ по дням, месяцам и в франках.',photo:'Фото листа — записать всё сразу',lunch:'Обед',dinner:'Ужин',lunchL:'обед',dinnerL:'ужин',whatTh:'Что выбрасываем',nameL:'Название — необязательно',namePh:'Суп из тыквы',weightL:'Вес',badG:'В граммах — без запятой. Или выберите кг.',badKg:'Только число, например 1,4',tooBig:'Не больше 100 кг за одну запись.',future:'Дата в будущем — выберите сегодня или раньше.',bigT:'Точно {0}?',bigP:'Проверьте вес — это очень много.',bigY:'Да, записать',bigN:'Исправить',reset:'Сброс',date:'Дата',note:'Комментарий',optional:'необязательно',save:'Записать',todayOut:'Сегодня выброшено',recent:'Последние записи',tday:'День',tlist:'Записи',tmonth:'Месяц',tstats:'Статистика',tprices:'Цены',undo:'Вернуть',
 g:'г',kg:'кг',
 soup:'Суп',bread:'Хлеб',plate:'Возврат с тарелок',main:'Основное меню',side:'Гарнир',salad:'Салат',dessert:'Десерт',raw:'Сырьё',other:'Другое',
 MON:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
@@ -2117,7 +2125,7 @@ nameH:'Название',rawChf:'CHF сырьё',copied:'Скопировано 
 reading:'Читаю лист',readingSub:'Разбираю почерк — обычно 20–60 секунд.',stop:'Остановить',eNotGranted:'Доступ к Claude не разрешён — фото недоступно.',eRate:'Слишком много запросов. Попробуй через пару минут.',eImage:'Фото не подошло. Сними ещё раз, ближе и при хорошем свете.',eJson:'Не получилось разобрать лист. Попробуй сфотографировать ещё раз ровнее.',eNoImg:'Фото здесь недоступно.',eOther:'Не получилось прочитать фото. Попробуй ещё раз.',scanFail:'Фото не прочитано',close:'Закрыть',nothing:'Ничего не нашёл',nothingSub:'На фото не видно заполненных строк. Сними лист целиком и ровно.',fromSheet:'С листа: {0} записей',checkSub:'Проверь граммы и сними галочки, где не нужно.',dupN:' {0} уже есть в журнале — они без галочки.',unsN:' {0} с сомнениями — рамка красная.',onSheet:'На листе',already:'уже есть',saveN:'Записать {0}',cancel:'Отмена',savingN:'Записываю {0} из {1}',fromPhoto:'с фото: {0}',savedSheet:'Записано с листа: {0}',savedPart:'Записано {0} из {1} — остальное не сохранилось',
 settings:'Настройки',language:'Язык',langNote:'Язык сохраняется на этом устройстве. Записи и цифры не меняются.',done:'Готово',pricesLink:'Цены за кг и число жителей →'},
 
-de:{title:'Abfall-Journal',sub:'Wie viel am Mittag und am Abend weggeworfen wird, in Gramm. Auswertung pro Tag, Monat und in Franken.',photo:'Foto vom Blatt – alles auf einmal erfassen',lunch:'Mittag',dinner:'Abend',lunchL:'Mittag',dinnerL:'Abend',whatTh:'Was wird weggeworfen',nameL:'Bezeichnung – optional',namePh:'Kürbissuppe',weightL:'Gewicht',badG:'Gramm ohne Komma – oder kg wählen.',badKg:'Nur eine Zahl, z. B. 1,4',reset:'Löschen',date:'Datum',note:'Bemerkung',optional:'optional',save:'Erfassen',todayOut:'Heute weggeworfen',recent:'Letzte Einträge',tday:'Tag',tlist:'Einträge',tmonth:'Monat',tstats:'Statistik',tprices:'Preise',undo:'Rückgängig',
+de:{title:'Abfall-Journal',sub:'Wie viel am Mittag und am Abend weggeworfen wird, in Gramm. Auswertung pro Tag, Monat und in Franken.',photo:'Foto vom Blatt – alles auf einmal erfassen',lunch:'Mittag',dinner:'Abend',lunchL:'Mittag',dinnerL:'Abend',whatTh:'Was wird weggeworfen',nameL:'Bezeichnung – optional',namePh:'Kürbissuppe',weightL:'Gewicht',badG:'Gramm ohne Komma – oder kg wählen.',badKg:'Nur eine Zahl, z. B. 1,4',tooBig:'Höchstens 100 kg pro Eintrag.',future:'Datum liegt in der Zukunft – heute oder früher wählen.',bigT:'Wirklich {0}?',bigP:'Bitte Gewicht prüfen – das ist sehr viel.',bigY:'Ja, erfassen',bigN:'Korrigieren',reset:'Löschen',date:'Datum',note:'Bemerkung',optional:'optional',save:'Erfassen',todayOut:'Heute weggeworfen',recent:'Letzte Einträge',tday:'Tag',tlist:'Einträge',tmonth:'Monat',tstats:'Statistik',tprices:'Preise',undo:'Rückgängig',
 g:'g',kg:'kg',
 soup:'Suppe',bread:'Brot',plate:'Teller\u00adrücklauf',main:'Haupt\u00adgericht',side:'Beilage',salad:'Salat',dessert:'Dessert',raw:'Rohware',other:'Anderes',
 MON:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
@@ -2137,7 +2145,7 @@ nameH:'Bezeichnung',rawChf:'CHF Ware',copied:'Kopiert – in Excel einfügen',co
 reading:'Blatt wird gelesen',readingSub:'Handschrift wird entziffert – meist 20–60 Sekunden.',stop:'Stopp',eNotGranted:'Zugriff auf Claude nicht erlaubt – Foto nicht verfügbar.',eRate:'Zu viele Anfragen. Versuche es in ein paar Minuten.',eImage:'Foto ungeeignet. Bitte näher und bei gutem Licht neu fotografieren.',eJson:'Blatt konnte nicht gelesen werden. Bitte gerader fotografieren.',eNoImg:'Foto ist hier nicht verfügbar.',eOther:'Foto konnte nicht gelesen werden. Bitte nochmals versuchen.',scanFail:'Foto nicht gelesen',close:'Schliessen',nothing:'Nichts gefunden',nothingSub:'Auf dem Foto sind keine ausgefüllten Zeilen zu sehen. Fotografiere das ganze Blatt gerade.',fromSheet:'Vom Blatt: {0} Einträge',checkSub:'Prüfe die Gramm und entferne Häkchen, wo nötig.',dupN:' {0} sind schon im Journal – ohne Häkchen.',unsN:' {0} unsicher – roter Rahmen.',onSheet:'Auf dem Blatt',already:'schon erfasst',saveN:'{0} erfassen',cancel:'Abbrechen',savingN:'Erfasse {0} von {1}',fromPhoto:'vom Foto: {0}',savedSheet:'Vom Blatt erfasst: {0}',savedPart:'{0} von {1} erfasst – der Rest wurde nicht gespeichert',
 settings:'Einstellungen',language:'Sprache',langNote:'Die Sprache wird auf diesem Gerät gespeichert. Einträge und Zahlen bleiben gleich.',done:'Fertig',pricesLink:'Preise pro kg und Anzahl Bewohner →'},
 
-fr:{title:'Journal des déchets',sub:'Ce qui est jeté à midi et le soir, en grammes. Analyse par jour, par mois et en francs.',photo:'Photo de la feuille – tout saisir d’un coup',lunch:'Midi',dinner:'Soir',lunchL:'midi',dinnerL:'soir',whatTh:'Qu’est-ce qu’on jette',nameL:'Nom – facultatif',namePh:'Soupe de courge',weightL:'Poids',badG:'Grammes sans virgule – ou choisir kg.',badKg:'Seulement un nombre, p. ex. 1,4',reset:'Effacer',date:'Date',note:'Remarque',optional:'facultatif',save:'Enregistrer',todayOut:'Jeté aujourd’hui',recent:'Dernières saisies',tday:'Jour',tlist:'Saisies',tmonth:'Mois',tstats:'Stats',tprices:'Prix',undo:'Annuler',
+fr:{title:'Journal des déchets',sub:'Ce qui est jeté à midi et le soir, en grammes. Analyse par jour, par mois et en francs.',photo:'Photo de la feuille – tout saisir d’un coup',lunch:'Midi',dinner:'Soir',lunchL:'midi',dinnerL:'soir',whatTh:'Qu’est-ce qu’on jette',nameL:'Nom – facultatif',namePh:'Soupe de courge',weightL:'Poids',badG:'Grammes sans virgule – ou choisir kg.',badKg:'Seulement un nombre, p. ex. 1,4',tooBig:'100 kg au maximum par saisie.',future:'Date dans le futur – choisir aujourd’hui ou avant.',bigT:'Vraiment {0} ?',bigP:'Vérifiez le poids – c’est beaucoup.',bigY:'Oui, enregistrer',bigN:'Corriger',reset:'Effacer',date:'Date',note:'Remarque',optional:'facultatif',save:'Enregistrer',todayOut:'Jeté aujourd’hui',recent:'Dernières saisies',tday:'Jour',tlist:'Saisies',tmonth:'Mois',tstats:'Stats',tprices:'Prix',undo:'Annuler',
 g:'g',kg:'kg',
 soup:'Soupe',bread:'Pain',plate:'Retour d’assiettes',main:'Plat principal',side:'Accompa\u00adgnement',salad:'Salade',dessert:'Dessert',raw:'Produits crus',other:'Autre',
 MON:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],
@@ -2200,6 +2208,7 @@ let form={meal:'lunch',cat:'soup',unit:'g'};
 // Neuer Tag? Dann Formular-Datum, «Heute» und Tag-Ansicht nachziehen; von Hand gewähltes Datum bleibt (Audit Nr. 6)
 function checkDay(){const now=iso(new Date());if(now===TODAY)return false;const old=TODAY;TODAY=now;
   if($('#date').value===old)$('#date').value=now;
+  $('#date').max=now;showD();
   if(view.day===old){view.day=now;setMonth(now.slice(0,7))}
   render();return true}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkDay()});
@@ -2207,8 +2216,12 @@ setInterval(()=>{if(document.visibilityState==='visible')checkDay()},60000);
 function parseW(){const raw=$('#g').value.trim().replace(/\s/g,'');if(!raw)return 0;
   if(form.unit==='g')return /^\d{1,6}$/.test(raw)?+raw:null;
   if(!/^\d{1,3}([.,]\d{1,3})?$/.test(raw))return null;return Math.round(parseFloat(raw.replace(',','.'))*1000)}
-function showW(){const g=parseW(),bad=g===null;$('#g').classList.toggle('bad',bad);
-  $('#gerr').hidden=!bad;$('#gerr').textContent=bad?t(form.unit==='g'?'badG':'badKg'):'';$('#lw').textContent=bad?'—':w(g)}
+const MAXG=100000,ASKG=20000;  // Nr. 33: über 100 kg nie, über 20 kg nachfragen
+const wErr=g=>g===null?(form.unit==='g'?'badG':'badKg'):g>MAXG?'tooBig':'';
+const dErr=()=>{const d=$('#date').value;return d&&d>TODAY?'future':''};
+function showD(){const k=dErr();$('#date').classList.toggle('bad',!!k);$('#derr').hidden=!k;$('#derr').textContent=k?t(k):''}
+function showW(){const g=parseW(),k=wErr(g),bad=!!k;$('#g').classList.toggle('bad',bad);
+  $('#gerr').hidden=!bad;$('#gerr').textContent=bad?t(k):'';$('#lw').textContent=bad?'—':w(g)}
 
 try{const l=JSON.parse(localStorage.getItem('waste-log2')||'null');if(l)S=Object.assign(S,l)}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem('waste-log2',JSON.stringify(S))}catch(e){}};
@@ -2232,7 +2245,14 @@ function matrix(l,avgList){
 }
 
 /* ---------- form ---------- */
-$('#date').value=TODAY;
+$('#date').value=TODAY;$('#date').max=TODAY;
+$('#date').addEventListener('input',showD);$('#date').addEventListener('change',showD);
+let bigOk=false;
+function askBig(g){const ov=document.createElement('div');ov.className='bq';
+  ov.innerHTML=`<div class="bqd" role="dialog" aria-modal="true"><h2>${esc(t('bigT',w(g)))}</h2><p>${esc(t('bigP'))}</p><div class="bqb"><button type="button" class="yes">${esc(t('bigY'))}</button><button type="button" class="fix">${esc(t('bigN'))}</button></div></div>`;
+  root.appendChild(ov);let done=false;
+  ov.querySelector('.yes').onclick=()=>{if(done)return;done=true;ov.remove();bigOk=true;$('#f').requestSubmit()};
+  ov.querySelector('.fix').onclick=()=>{if(done)return;done=true;ov.remove();$('#g').focus();$('#g').select()}}
 function paintForm(){
   $('#cats').innerHTML=CATS().map(([k,n])=>`<button type="button" data-c="${k}" class="${form.cat===k?'on':''}">${esc(n)}</button>`).join('');
   $('#quick').innerHTML=[50,100,250,500].map(v=>`<button type="button" data-add="${v}">+${v} ${t('g')}</button>`).join('')+`<button type="button" data-add="1000">+1 ${t('kg')}</button><button type="button" data-add="0">${t('reset')}</button>`;
@@ -2256,8 +2276,11 @@ $('#f').onsubmit=async ev=>{
   if(saving)return;
   checkDay();
   const g=parseW();
-  if(g===null){toast(t(form.unit==='g'?'badG':'badKg'));$('#g').focus();return}
+  const ok=bigOk;bigOk=false;
+  const we=wErr(g);if(we){toast(t(we));$('#g').focus();return}
   if(!(g>0)){toast(t('enterG'));return}
+  if(dErr()){showD();toast(t('future'));$('#date').focus();return}
+  if(g>ASKG&&!ok){askBig(g);return}
   saving=true;const goBtn=$('#f .go');goBtn.disabled=true;
   try{
   const nm=$('#name').value.trim();
@@ -2436,7 +2459,7 @@ root.addEventListener('change',async e=>{const x=e.target;
   if(x.id==='res'){S.residents=Math.max(1,Math.round(num(x.value)))||80;await saveSettings();render()}
   if(x.id==='full'){S.full=Math.max(0,num(x.value));await saveSettings();render()}
   if(x.dataset.pc){S.prices={...S.prices,[x.dataset.pc]:Math.max(0,num(x.value))};await saveSettings();renderToday()}
-  if(x.dataset.eg){const id=x.dataset.eg,raw=x.value.trim(),g=/^\d{1,6}$/.test(raw)?+raw:0;const en=S.entries.find(y=>y.id===id);if(!en||!(g>0)){if(raw)toast(t('badG'));renderList();return}
+  if(x.dataset.eg){const id=x.dataset.eg,raw=x.value.trim(),g=/^\d{1,6}$/.test(raw)?+raw:0;const en=S.entries.find(y=>y.id===id);if(g>MAXG){toast(t('tooBig'));renderList();return}if(!en||!(g>0)){if(raw)toast(t('badG'));renderList();return}
     if(mode==='db'){try{await db.collection('entries').doc(id).update({g})}catch(er){toast(t('notSaved'));return}}else{en.g=g;saveLocal();render()}
     toast(t('fixed',w(g)))}
 });
