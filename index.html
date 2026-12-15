@@ -587,6 +587,11 @@ button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:8p
 .seg button{font-weight:600;font-size:17px;min-height:50px}
 .seg button.on[data-meal=lunch]{background:var(--lun);border-color:var(--lun);color:#17191b}
 .seg button.on[data-meal=dinner]{background:var(--din);border-color:var(--din);color:#fff}
+.seg.unit{margin-top:8px}
+.seg.unit button{min-height:52px;font-size:19px}
+.seg.unit button.on{background:var(--steel);border-color:var(--steel);color:#fff}
+#g.bad{border-color:var(--red);background:#fff4f2}
+.gerr{color:var(--red);font-weight:700;font-size:14px;margin:6px 0 0;min-height:0}
 .go{width:100%;margin-top:16px;background:var(--steel);color:var(--on);border-color:var(--steel);font-weight:600;font-size:17px;min-height:52px}
 .live{display:flex;flex-direction:column;gap:18px}
 .fig-n{font-size:clamp(48px,9vw,80px);white-space:nowrap}
@@ -738,7 +743,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
       <div class="chips" id="cats"></div>
       <div class="row">
         <div><label for="name" data-t="nameL"></label><input id="name" list="names" data-tp="namePh"><datalist id="names"></datalist></div>
-        <div><label for="g" data-t="weightL"></label><input id="g" inputmode="decimal" data-tp="weightPh"></div>
+        <div><label for="g" data-t="weightL"></label><input id="g" inputmode="decimal" autocomplete="off"><div class="seg unit" id="unit"><button type="button" data-u="g" class="on">g</button><button type="button" data-u="kg">kg</button></div><p class="gerr" id="gerr" hidden></p></div>
       </div>
       <div class="chips" id="quick" style="margin-top:8px"></div>
       <div class="row">
@@ -1863,7 +1868,7 @@ calcExp(); applyUI(); KA.setProducts(data.products);
     data = {fridgeDays: v.fridgeDays ?? DEFAULTS.fridgeDays, freezerMonths: v.freezerMonths ?? DEFAULTS.freezerMonths,
             products: Array.isArray(v.products) ? v.products.map(p=>({id:p.id, n:String(p.n??""), fr:p.fr??"", fz:p.fz??"", g:String(p.g??""), nf:!!p.nf})) : []};
     store.set("data", data); KA.setProducts(data.products); if (x.accept) x.accept();
-    if ($("vSet").hidden) refresh();
+    if ($("vSet").hidden){ renderChips(); if(!manualExp) calcExp(); render(); }   // von Hand gesetztes Datum bleibt
     else if ($("tb").contains(root.activeElement)) tbStale = true;
     else renderTable();
   }, ()=>{});
@@ -2092,7 +2097,7 @@ KA.mount('ab',root=>{
 
 {
 const I18N={
-ru:{title:'Журнал списаний',sub:'Сколько выбрасывается на обеде и ужине, в граммах. Анализ по дням, месяцам и в франках.',photo:'Фото листа — записать всё сразу',lunch:'Обед',dinner:'Ужин',lunchL:'обед',dinnerL:'ужин',whatTh:'Что выбрасываем',nameL:'Название — необязательно',namePh:'Суп из тыквы',weightL:'Вес: 400 г или 1,4 кг',weightPh:'400 или 1,4',reset:'Сброс',date:'Дата',note:'Комментарий',optional:'необязательно',save:'Записать',todayOut:'Сегодня выброшено',recent:'Последние записи',tday:'День',tlist:'Записи',tmonth:'Месяц',tstats:'Статистика',tprices:'Цены',undo:'Вернуть',
+ru:{title:'Журнал списаний',sub:'Сколько выбрасывается на обеде и ужине, в граммах. Анализ по дням, месяцам и в франках.',photo:'Фото листа — записать всё сразу',lunch:'Обед',dinner:'Ужин',lunchL:'обед',dinnerL:'ужин',whatTh:'Что выбрасываем',nameL:'Название — необязательно',namePh:'Суп из тыквы',weightL:'Вес',badG:'В граммах — без запятой. Или выберите кг.',badKg:'Только число, например 1,4',reset:'Сброс',date:'Дата',note:'Комментарий',optional:'необязательно',save:'Записать',todayOut:'Сегодня выброшено',recent:'Последние записи',tday:'День',tlist:'Записи',tmonth:'Месяц',tstats:'Статистика',tprices:'Цены',undo:'Вернуть',
 g:'г',kg:'кг',
 soup:'Суп',bread:'Хлеб',plate:'Возврат с тарелок',main:'Основное меню',side:'Гарнир',salad:'Салат',dessert:'Десерт',raw:'Сырьё',other:'Другое',
 MON:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
@@ -2112,7 +2117,7 @@ nameH:'Название',rawChf:'CHF сырьё',copied:'Скопировано 
 reading:'Читаю лист',readingSub:'Разбираю почерк — обычно 20–60 секунд.',stop:'Остановить',eNotGranted:'Доступ к Claude не разрешён — фото недоступно.',eRate:'Слишком много запросов. Попробуй через пару минут.',eImage:'Фото не подошло. Сними ещё раз, ближе и при хорошем свете.',eJson:'Не получилось разобрать лист. Попробуй сфотографировать ещё раз ровнее.',eNoImg:'Фото здесь недоступно.',eOther:'Не получилось прочитать фото. Попробуй ещё раз.',scanFail:'Фото не прочитано',close:'Закрыть',nothing:'Ничего не нашёл',nothingSub:'На фото не видно заполненных строк. Сними лист целиком и ровно.',fromSheet:'С листа: {0} записей',checkSub:'Проверь граммы и сними галочки, где не нужно.',dupN:' {0} уже есть в журнале — они без галочки.',unsN:' {0} с сомнениями — рамка красная.',onSheet:'На листе',already:'уже есть',saveN:'Записать {0}',cancel:'Отмена',savingN:'Записываю {0} из {1}',fromPhoto:'с фото: {0}',savedSheet:'Записано с листа: {0}',savedPart:'Записано {0} из {1} — остальное не сохранилось',
 settings:'Настройки',language:'Язык',langNote:'Язык сохраняется на этом устройстве. Записи и цифры не меняются.',done:'Готово',pricesLink:'Цены за кг и число жителей →'},
 
-de:{title:'Abfall-Journal',sub:'Wie viel am Mittag und am Abend weggeworfen wird, in Gramm. Auswertung pro Tag, Monat und in Franken.',photo:'Foto vom Blatt – alles auf einmal erfassen',lunch:'Mittag',dinner:'Abend',lunchL:'Mittag',dinnerL:'Abend',whatTh:'Was wird weggeworfen',nameL:'Bezeichnung – optional',namePh:'Kürbissuppe',weightL:'Gewicht: 400 g oder 1,4 kg',weightPh:'400 oder 1,4',reset:'Löschen',date:'Datum',note:'Bemerkung',optional:'optional',save:'Erfassen',todayOut:'Heute weggeworfen',recent:'Letzte Einträge',tday:'Tag',tlist:'Einträge',tmonth:'Monat',tstats:'Statistik',tprices:'Preise',undo:'Rückgängig',
+de:{title:'Abfall-Journal',sub:'Wie viel am Mittag und am Abend weggeworfen wird, in Gramm. Auswertung pro Tag, Monat und in Franken.',photo:'Foto vom Blatt – alles auf einmal erfassen',lunch:'Mittag',dinner:'Abend',lunchL:'Mittag',dinnerL:'Abend',whatTh:'Was wird weggeworfen',nameL:'Bezeichnung – optional',namePh:'Kürbissuppe',weightL:'Gewicht',badG:'Gramm ohne Komma – oder kg wählen.',badKg:'Nur eine Zahl, z. B. 1,4',reset:'Löschen',date:'Datum',note:'Bemerkung',optional:'optional',save:'Erfassen',todayOut:'Heute weggeworfen',recent:'Letzte Einträge',tday:'Tag',tlist:'Einträge',tmonth:'Monat',tstats:'Statistik',tprices:'Preise',undo:'Rückgängig',
 g:'g',kg:'kg',
 soup:'Suppe',bread:'Brot',plate:'Teller\u00adrücklauf',main:'Haupt\u00adgericht',side:'Beilage',salad:'Salat',dessert:'Dessert',raw:'Rohware',other:'Anderes',
 MON:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
@@ -2132,7 +2137,7 @@ nameH:'Bezeichnung',rawChf:'CHF Ware',copied:'Kopiert – in Excel einfügen',co
 reading:'Blatt wird gelesen',readingSub:'Handschrift wird entziffert – meist 20–60 Sekunden.',stop:'Stopp',eNotGranted:'Zugriff auf Claude nicht erlaubt – Foto nicht verfügbar.',eRate:'Zu viele Anfragen. Versuche es in ein paar Minuten.',eImage:'Foto ungeeignet. Bitte näher und bei gutem Licht neu fotografieren.',eJson:'Blatt konnte nicht gelesen werden. Bitte gerader fotografieren.',eNoImg:'Foto ist hier nicht verfügbar.',eOther:'Foto konnte nicht gelesen werden. Bitte nochmals versuchen.',scanFail:'Foto nicht gelesen',close:'Schliessen',nothing:'Nichts gefunden',nothingSub:'Auf dem Foto sind keine ausgefüllten Zeilen zu sehen. Fotografiere das ganze Blatt gerade.',fromSheet:'Vom Blatt: {0} Einträge',checkSub:'Prüfe die Gramm und entferne Häkchen, wo nötig.',dupN:' {0} sind schon im Journal – ohne Häkchen.',unsN:' {0} unsicher – roter Rahmen.',onSheet:'Auf dem Blatt',already:'schon erfasst',saveN:'{0} erfassen',cancel:'Abbrechen',savingN:'Erfasse {0} von {1}',fromPhoto:'vom Foto: {0}',savedSheet:'Vom Blatt erfasst: {0}',savedPart:'{0} von {1} erfasst – der Rest wurde nicht gespeichert',
 settings:'Einstellungen',language:'Sprache',langNote:'Die Sprache wird auf diesem Gerät gespeichert. Einträge und Zahlen bleiben gleich.',done:'Fertig',pricesLink:'Preise pro kg und Anzahl Bewohner →'},
 
-fr:{title:'Journal des déchets',sub:'Ce qui est jeté à midi et le soir, en grammes. Analyse par jour, par mois et en francs.',photo:'Photo de la feuille – tout saisir d’un coup',lunch:'Midi',dinner:'Soir',lunchL:'midi',dinnerL:'soir',whatTh:'Qu’est-ce qu’on jette',nameL:'Nom – facultatif',namePh:'Soupe de courge',weightL:'Poids : 400 g ou 1,4 kg',weightPh:'400 ou 1,4',reset:'Effacer',date:'Date',note:'Remarque',optional:'facultatif',save:'Enregistrer',todayOut:'Jeté aujourd’hui',recent:'Dernières saisies',tday:'Jour',tlist:'Saisies',tmonth:'Mois',tstats:'Stats',tprices:'Prix',undo:'Annuler',
+fr:{title:'Journal des déchets',sub:'Ce qui est jeté à midi et le soir, en grammes. Analyse par jour, par mois et en francs.',photo:'Photo de la feuille – tout saisir d’un coup',lunch:'Midi',dinner:'Soir',lunchL:'midi',dinnerL:'soir',whatTh:'Qu’est-ce qu’on jette',nameL:'Nom – facultatif',namePh:'Soupe de courge',weightL:'Poids',badG:'Grammes sans virgule – ou choisir kg.',badKg:'Seulement un nombre, p. ex. 1,4',reset:'Effacer',date:'Date',note:'Remarque',optional:'facultatif',save:'Enregistrer',todayOut:'Jeté aujourd’hui',recent:'Dernières saisies',tday:'Jour',tlist:'Saisies',tmonth:'Mois',tstats:'Stats',tprices:'Prix',undo:'Annuler',
 g:'g',kg:'kg',
 soup:'Soupe',bread:'Pain',plate:'Retour d’assiettes',main:'Plat principal',side:'Accompa\u00adgnement',salad:'Salade',dessert:'Dessert',raw:'Produits crus',other:'Autre',
 MON:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],
@@ -2190,7 +2195,13 @@ const openLink=k=>'';
 let winFrom='',winTo='';
 let mode='local',db=null,unsub=null,lastDel=null,statusKey='',statusArg='';
 let view={tab:'day',day:TODAY,month:TODAY.slice(0,7)};
-let form={meal:'lunch',cat:'soup'};
+let form={meal:'lunch',cat:'soup',unit:'g'};
+// Gewicht aus dem Feld: g = ganze Zahl, kg = Zahl mit Komma erlaubt. null = ungültig, 0 = leer (Audit Nr. 8/9)
+function parseW(){const raw=$('#g').value.trim().replace(/\s/g,'');if(!raw)return 0;
+  if(form.unit==='g')return /^\d{1,6}$/.test(raw)?+raw:null;
+  if(!/^\d{1,3}([.,]\d{1,3})?$/.test(raw))return null;return Math.round(parseFloat(raw.replace(',','.'))*1000)}
+function showW(){const g=parseW(),bad=g===null;$('#g').classList.toggle('bad',bad);
+  $('#gerr').hidden=!bad;$('#gerr').textContent=bad?t(form.unit==='g'?'badG':'badKg'):'';$('#lw').textContent=bad?'—':w(g)}
 
 try{const l=JSON.parse(localStorage.getItem('waste-log2')||'null');if(l)S=Object.assign(S,l)}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem('waste-log2',JSON.stringify(S))}catch(e){}};
@@ -2220,20 +2231,24 @@ function paintForm(){
   $('#quick').innerHTML=[50,100,250,500].map(v=>`<button type="button" data-add="${v}">+${v} ${t('g')}</button>`).join('')+`<button type="button" data-add="1000">+1 ${t('kg')}</button><button type="button" data-add="0">${t('reset')}</button>`;
   root.querySelectorAll('#meal button').forEach(b=>b.classList.toggle('on',b.dataset.meal===form.meal));
   $('#ll').textContent=MEAL(form.meal)+' · '+($('#name').value.trim()||CN(form.cat));
-  $('#lw').textContent=w(grams($('#g').value));
+  root.querySelectorAll('#unit button').forEach(b=>b.classList.toggle('on',b.dataset.u===form.unit));
+  $('#g').placeholder=form.unit==='g'?'400':'1,4';
+  showW();
 }
+$('#unit').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.u===form.unit)return;form.unit=b.dataset.u;paintForm();$('#g').focus()};
 function fillNames(){const set=new Set([...(KA.products||[]).map(p=>String(p.n||'').trim()),...S.entries.map(e=>e.name)].filter(n=>n&&!ALLCAT.has(n)));$('#names').innerHTML=[...set].map(n=>`<option value="${esc(n)}">`).join('')}
 $('#meal').onclick=e=>{const b=e.target.closest('button');if(b){form.meal=b.dataset.meal;paintForm()}};
 $('#cats').onclick=e=>{const b=e.target.closest('button');if(b){form.cat=b.dataset.c;paintForm()}};
-$('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=+b.dataset.add;$('#g').value=a?Math.round(grams($('#g').value)+a):'';paintForm()};
-['#g','#name'].forEach(s=>$(s).addEventListener('input',()=>{$('#ll').textContent=MEAL(form.meal)+' · '+($('#name').value.trim()||CN(form.cat));$('#lw').textContent=w(grams($('#g').value))}));
+$('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=+b.dataset.add;const cur=parseW()||0;form.unit='g';$('#g').value=a?Math.round(cur+a):'';paintForm()};
+['#g','#name'].forEach(s=>$(s).addEventListener('input',()=>{$('#ll').textContent=MEAL(form.meal)+' · '+($('#name').value.trim()||CN(form.cat));showW()}));
 $('#name').addEventListener('change',()=>{const n=$('#name').value.trim();const last=[...S.entries].reverse().find(e=>e.name===n);if(last&&last.cat){form.cat=catOf(last);paintForm()}});
 
 let saving=false;  // Schutz gegen Doppeltippen auf «Записать»
 $('#f').onsubmit=async ev=>{
   ev.preventDefault();
   if(saving)return;
-  const g=grams($('#g').value);
+  const g=parseW();
+  if(g===null){toast(t(form.unit==='g'?'badG':'badKg'));$('#g').focus();return}
   if(!(g>0)){toast(t('enterG'));return}
   saving=true;const goBtn=$('#f .go');goBtn.disabled=true;
   try{
@@ -2244,7 +2259,7 @@ $('#f').onsubmit=async ev=>{
     catch(err){toast(err&&err.code==='quota_exceeded'?t('dbFull'):t('notSaved')+' ('+(err&&err.code||'?')+')');return}
   }else{e.id='l'+Date.now()+Math.random().toString(36).slice(2,6);S.entries.push(e);saveLocal()}
   toast(t('saved',MEAL(e.meal)+' · '+(nm||CN(e.cat))+' — '+w(e.g)));
-  $('#name').value='';$('#g').value='';$('#note').value='';
+  $('#name').value='';$('#g').value='';$('#note').value='';form.unit='g';
   if(e.date!==view.day){view.day=e.date;setMonth(e.date.slice(0,7))}
   paintForm();fillNames();render();$('#g').focus();
   }finally{saving=false;goBtn.disabled=false}
@@ -2413,7 +2428,7 @@ root.addEventListener('change',async e=>{const x=e.target;
   if(x.id==='res'){S.residents=Math.max(1,Math.round(num(x.value)))||80;await saveSettings();render()}
   if(x.id==='full'){S.full=Math.max(0,num(x.value));await saveSettings();render()}
   if(x.dataset.pc){S.prices={...S.prices,[x.dataset.pc]:Math.max(0,num(x.value))};await saveSettings();renderToday()}
-  if(x.dataset.eg){const id=x.dataset.eg,g=Math.round(grams(x.value));const en=S.entries.find(y=>y.id===id);if(!en||!(g>0)){renderList();return}
+  if(x.dataset.eg){const id=x.dataset.eg,raw=x.value.trim(),g=/^\d{1,6}$/.test(raw)?+raw:0;const en=S.entries.find(y=>y.id===id);if(!en||!(g>0)){if(raw)toast(t('badG'));renderList();return}
     if(mode==='db'){try{await db.collection('entries').doc(id).update({g})}catch(er){toast(t('notSaved'));return}}else{en.g=g;saveLocal();render()}
     toast(t('fixed',w(g)))}
 });
