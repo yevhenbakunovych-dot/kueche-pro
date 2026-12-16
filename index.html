@@ -272,6 +272,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:center}
 .pi .nf{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
 .pi .nf input{width:24px;height:24px;min-height:24px;accent-color:var(--acc)}
 .pi input:disabled{background:#eceef1;color:#9aa1aa}
+.inv .nt{display:block;font-size:13px;font-style:italic;color:var(--mut);margin-top:2px}
 #expWarn,#wErr{color:var(--acc);font-weight:700;font-size:15px;margin:8px 0 0}
 input.bad{border:2px solid var(--acc)!important;background:#fff4f2!important}
 .pq{position:fixed;inset:0;z-index:20;background:rgba(20,22,26,.55);display:grid;place-items:center;padding:16px}
@@ -866,8 +867,8 @@ function makeDb(token){
   const MAP = {
     stock: { table: 'stock',
       toApp: r => ({ n: r.name, g: r.group_id || '', v: r.visum || '', w: r.weight == null ? null : +r.weight, u: r.unit || '',
-                     made: r.made, exp: r.exp, out: r.out_date || null, at: r.created_at, by: r.created_by }),
-      toSrv: d => ({ name: d.n, group_id: d.g, visum: d.v, weight: d.w, unit: d.u, made: d.made, exp: d.exp, out_date: d.out }) },
+                     made: r.made, exp: r.exp, out: r.out_date || null, nt: r.note || '', at: r.created_at, by: r.created_by }),
+      toSrv: d => ({ name: d.n, group_id: d.g, visum: d.v, weight: d.w, unit: d.u, made: d.made, exp: d.exp, out_date: d.out, note: d.nt || '' }) },
     entries: { table: 'waste_entries',
       toApp: r => ({ date: r.date, ts: Date.parse(r.created_at), meal: r.meal, cat: r.cat, name: r.name || '', g: r.grams, note: r.note || '', by: r.created_by }),
       toSrv: d => ({ date: d.date, meal: d.meal, cat: d.cat, name: d.name, grams: d.g, note: d.note }) }
@@ -1566,7 +1567,7 @@ function renderStock(){
     (cnt[""] ? `<button type="button" class="gc${stockGroup==="-"?" on":""}" data-g="-">${esc(t.noGrp)}<small>${cnt[""]}</small></button>` : "");
   // Suche: ohne Gross/Klein und ohne Umlaute (geflugel = Geflügel); bei Suche über alle Gruppen
   const q = norm($("sq").value);
-  const hit = s => !q || q.split(/\s+/).every(w => norm(s.n + " " + (G(s.g)?G(s.g).n:"")).includes(w));
+  const hit = s => !q || q.split(/\s+/).every(w => norm(s.n + " " + (G(s.g)?G(s.g).n:"") + " " + (s.nt||"")).includes(w));
   const inGrp = s => hit(s) && (q || !stockGroup || (stockGroup==="-" ? !s.g : s.g===stockGroup));
   // Total pro Produkt
   const by = {};
@@ -1582,8 +1583,8 @@ function renderStock(){
   csvList = list;
   if (!list.length){ $("items").innerHTML = `<p class="empty">${q ? esc(t.noHit)+" «"+esc($("sq").value.trim())+"»" : esc(t.empty)}</p>`; batches = {}; return; }
   batches = {};
-  list.forEach(s=>{ const k=[s.n.trim().toLowerCase(), s.g||"", s.made, s.exp].join("|");
-    (batches[k] = batches[k] || {k, n:s.n, g:s.g||"", made:s.made, exp:s.exp, items:[]}).items.push(s); });
+  list.forEach(s=>{ const k=[s.n.trim().toLowerCase(), s.g||"", s.made, s.exp, (s.nt||"").trim().toLowerCase()].join("|");
+    (batches[k] = batches[k] || {k, n:s.n, g:s.g||"", made:s.made, exp:s.exp, nt:s.nt||"", items:[]}).items.push(s); });
   const bl = Object.values(batches).map(b=>{ b.inS=b.items.filter(x=>!x.out); b.used=b.items.filter(x=>x.out); return b; });
   bl.sort((a,b)=> gi(a.g)-gi(b.g) || (!a.inS.length - !b.inS.length) || String(a.exp).localeCompare(String(b.exp)) || a.n.localeCompare(b.n));
   const tot = arr => { const o={}; arr.forEach(x=>{ if(x.w) o[x.u]=(o[x.u]||0)+x.w; }); return Object.keys(o).length ? wsum(o) : ""; };
@@ -1607,7 +1608,7 @@ function renderStock(){
     else vw = allUsed ? `${fmtS(lastOut)}<button type="button" class="rm" data-rmb="${key}">${esc(t.rm)}</button>`
                       : `<button type="button" class="raus" data-row="${key}">${esc(t.take)} ▾</button>`;
     html += `<tr class="${allUsed?"used":""}${openRow===b.k?" open":""}">
-      <td class="pn" data-row="${key}">${esc(b.n)}<span class="mg">${menge}</span>${extra}</td>
+      <td class="pn" data-row="${key}">${esc(b.n)}<span class="mg">${menge}</span>${extra}${b.nt?`<span class="nt">${esc(b.nt)}</span>`:""}</td>
       <td class="d">${fmtS(b.made)}</td>
       <td class="d ${cls}">${fmtS(b.exp)}</td>
       <td>${esc(vis)}</td>
@@ -1770,8 +1771,8 @@ const dlP = (async()=>{ try { return (window.claude&&typeof claude.use==="functi
 $("csv").addEventListener("click", async ()=>{
   if (!(csvList||stock).length){ toast(T().csvNone); return; }
   const q = v => '"'+String(v??"").replace(/"/g,'""')+'"';
-  const rows = [["Produktegruppe","Produkt","Menge","Einheit","Eingefroren am","Haltbarkeits-Datum TK","Visum","Datum Verwendung"]]
-    .concat((csvList||stock).map(s=>[G(s.g)?G(s.g).n:"",s.n,s.w??"",s.w?s.u:"",fmt(s.made),fmt(s.exp),s.v||"",s.out?fmt(s.out):""]));
+  const rows = [["Produktegruppe","Produkt","Menge","Einheit","Eingefroren am","Haltbarkeits-Datum TK","Visum","Datum Verwendung","Notiz"]]
+    .concat((csvList||stock).map(s=>[G(s.g)?G(s.g).n:"",s.n,s.w??"",s.w?s.u:"",fmt(s.made),fmt(s.exp),s.v||"",s.out?fmt(s.out):"",s.nt||""]));
   const csv = rows.map(r=>r.map(q).join(";")).join("\n");
   const dl = await dlP;
   let saved = false;
@@ -1847,7 +1848,7 @@ $("go").addEventListener("click", ()=>{
     // каждая этикетка морозилки = отдельная порция; в остаток — только после «Gedruckt? Ja»
     for (let i=0;i<qty;i++){
       const wo = weightAt(i);
-      recs.push({n:name, g:prodG, v:$("visum").value.trim(), w:wo?wo.w:null, u:wo?wo.u:"", made:$("made").value||todayIso, exp:$("exp").value, out:null, at:new Date().toISOString()});
+      recs.push({n:name, g:prodG, v:$("visum").value.trim(), w:wo?wo.w:null, u:wo?wo.u:"", nt:$("note").value.trim(), made:$("made").value||todayIso, exp:$("exp").value, out:null, at:new Date().toISOString()});
       labels.push(fitted(i));
     }
   } else {
