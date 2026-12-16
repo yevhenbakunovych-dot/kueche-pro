@@ -529,6 +529,7 @@ td small{display:block;color:var(--mut);font-size:12px}
     <div class="grp"><label for="nW" data-t="gW"></label><div class="row"><button data-s="W:-1" aria-label="−1">−</button><input class="cnt" id="nW" data-g="W" type="number" min="0" inputmode="numeric"><button data-s="W:1" aria-label="+1">+</button></div></div>
     <div class="grp"><label for="nR" data-t="gR"></label><div class="row"><button data-s="R:-1" aria-label="−1">−</button><input class="cnt" id="nR" data-g="R" type="number" min="0" inputmode="numeric"><button data-s="R:1" aria-label="+1">+</button></div></div>
   </div>
+  <p class="tip" id="dayNote" style="margin:8px 0 0;opacity:.9"></p>
   <div class="plan">
     <div class="blk"><h3 data-t="lunch"></h3><div class="chips" id="types"></div><h3 data-t="single" style="margin-top:14px"></h3><div class="chips" id="singles"></div><div class="sel" id="sels"></div></div>
     <div class="blk"><h3 data-t="extra"></h3><div class="chips" id="extras"></div></div>
@@ -1901,7 +1902,7 @@ const L={
   th:['Komponente','Bewohner','Wibrandis','Restaurant','Total fertig','Rohware'],
   foot:'Fertiggewicht laut Mengenliste. Rohware ist ein Richtwert nach Ausbeute – für die Bestellung ca. 5 % Reserve einrechnen.',
   copy:'Liste kopieren',copied:'Kopiert',copyFail:'Kopieren nicht möglich',fertig:'fertig',
-  back:'← Zum Rechner',normsH:'Mengenliste pro Person',normsTip:'Fertiggewicht pro Portion in g. Leeres Feld = für diese Gruppe nicht kochen. Änderungen werden in diesem Browser gespeichert.',
+  back:'← Zum Rechner',normsH:'Mengenliste pro Person',normsTip:'Fertiggewicht pro Portion in g. Leeres Feld = für diese Gruppe nicht kochen. Änderungen gelten für die ganze Küche.',
   reset:'Werte aus der Liste wiederherstellen',done:'Fertig – zum Rechner',
   note:'Restaurant: laut Liste Beilage, Gemüse und Fleisch je 120–160 g, 12 Portionen ≈ 1,6 kg fertig, daher 133 g. Für Sauce und Suppe im Restaurant gibt es keine Werte in der Liste – bei Bedarf eintragen. «Apfelmus + Gehacktes 50 g» ist handschriftlich nur für Bewohner notiert. Die Faktoren fertig → roh sind Richtwerte und lassen sich in den Auswahllisten ändern.',
   single:'Einzeln wählen',settings:'Einstellungen',language:'Sprache',close:'Schliessen',rawLab:{beil:'Beilage',fl:'Fleisch',gem:'Gemüse'},g:'g',kg:'kg'},
@@ -1913,7 +1914,7 @@ const L={
   th:['Компонент','Bewohner','Wibrandis','Restaurant','Итого готового','Сырьё'],
   foot:'Готовый вес — по Mengenliste. Сырьё — ориентир по выходу; в заказ можно добавить 5 % запаса.',
   copy:'Скопировать лист',copied:'Скопировано',copyFail:'Не удалось скопировать',fertig:'готового',
-  back:'← К калькулятору',normsH:'Mengenliste pro Person',normsTip:'Готовый вес на 1 порцию, г. Пустая ячейка — для группы не готовим. Правки сохраняются в этом браузере.',
+  back:'← К калькулятору',normsH:'Mengenliste pro Person',normsTip:'Готовый вес на 1 порцию, г. Пустая ячейка — для группы не готовим. Правки действуют для всей кухни.',
   reset:'Вернуть значения из листа',done:'Готово — к калькулятору',
   note:'Restaurant: по листу Beilage, Gemüse и Fleisch — 120–160 г, 12 порций ≈ 1,6 кг готового, поэтому стоит 133 г. Для соуса и супа в ресторане норм в листе нет — впиши свои, если нужно. «Apfelmus + Gehacktes 50 g» дописано от руки только для Bewohner. Коэффициенты «готовое → сырьё» — типовые ориентиры, их можно поменять в выпадающих списках.',
   single:'Отдельно',settings:'Настройки',language:'Язык',close:'Закрыть',rawLab:{beil:'Гарнир',fl:'Мясо',gem:'Овощи'},g:'г',kg:'кг'},
@@ -1925,7 +1926,7 @@ const L={
   th:['Composant','Résidents','Wibrandis','Restaurant','Total prêt','Matière première'],
   foot:'Poids cuit selon la liste des quantités. La matière première est une valeur indicative selon le rendement – prévoir env. 5 % de réserve pour la commande.',
   copy:'Copier la liste',copied:'Copié',copyFail:'Copie impossible',fertig:'prêt',
-  back:'← Retour au calculateur',normsH:'Quantités par personne',normsTip:'Poids cuit par portion en g. Case vide = pas de production pour ce groupe. Les modifications sont enregistrées dans ce navigateur.',
+  back:'← Retour au calculateur',normsH:'Quantités par personne',normsTip:'Poids cuit par portion en g. Case vide = pas de production pour ce groupe. Les modifications valent pour toute la cuisine.',
   reset:'Restaurer les valeurs de la liste',done:'Terminé – au calculateur',
   note:'Restaurant : selon la liste, accompagnement, légumes et viande 120–160 g chacun, 12 portions ≈ 1,6 kg prêt, donc 133 g. Pas de valeurs pour la sauce et la soupe au restaurant – à saisir si besoin. «Apfelmus + Gehacktes 50 g» est noté à la main uniquement pour les résidents. Les facteurs prêt → cru sont indicatifs et modifiables dans les listes déroulantes.',
   single:'Séparément',settings:'Paramètres',language:'Langue',close:'Fermer',rawLab:{beil:'Accompagnement',fl:'Viande',gem:'Légumes'},g:'g',kg:'kg'}};
@@ -1958,16 +1959,18 @@ const RAW={
 RAW.beilTS=RAW.beil;
 const $=s=>root.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let st={n:{B:80,W:0,R:12},t:'std',sel:null,x:['sup'],raw:{beil:0,fl:0,gem:0},nv:{},lang:'de'};
+let st={n:{B:0,W:0,R:0},t:'std',sel:null,x:['sup'],raw:{beil:0,fl:0,gem:0},nv:{},lang:'de',day:''};
 try{const s=JSON.parse(localStorage.getItem('rask2')||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const dayNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+if(st.day!==dayNow()){st.n={B:0,W:0,R:0};st.day=dayNow()}  // Nr. 23: neuer Tag = leerer Rechner
 if(!L[st.lang])st.lang='de';
 if(!Array.isArray(st.sel))st.sel=[...((T.find(x=>x[0]===st.t)||T[0])[2])];
 st.sel=one(st.sel);
 // Синхронизация: свои ещё не отправленные/отправленные состояния не перезаписываются «эхом» из облака
 const canon=v=>Array.isArray(v)?'['+v.map(canon).join(',')+']':(v&&typeof v==='object')?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}':JSON.stringify(v);
 let pdb=null,pT,busy=0,dirty=false;const sent=new Set();
-const pack=()=>JSON.parse(JSON.stringify({n:st.n,t:st.t,sel:st.sel,x:st.x,raw:st.raw,nv:st.nv}));
-const push=()=>{if(!pdb)return;const d=pack(),k=canon(d);sent.add(k);if(sent.size>50)sent.delete(sent.values().next().value);busy++;dirty=false;
+const pack=()=>JSON.parse(JSON.stringify({nv:st.nv}));  // Nr. 23: nur die Mengenliste ist gemeinsam
+let lastK='';const push=()=>{if(!pdb)return;const d=pack(),k=canon(d);if(k===lastK){dirty=false;return}lastK=k;sent.add(k);if(sent.size>50)sent.delete(sent.values().next().value);busy++;dirty=false;
   pdb.doc('config/portionen').set(d).catch(()=>{}).finally(()=>{busy--})};
 const save=()=>{try{localStorage.setItem('rask2',JSON.stringify(st))}catch(e){}if(pdb){dirty=true;clearTimeout(pT);pT=setTimeout(push,800)}};
 const t=()=>L[st.lang],li=()=>({de:0,ru:1,fr:2})[st.lang];
@@ -2000,8 +2003,9 @@ function renderStatic(){
 }
 function renderTop(){
   const d=t();
-  ['B','W','R'].forEach(g=>$('#n'+g).value=st.n[g]);
+  ['B','W','R'].forEach(g=>{const i=$('#n'+g);i.value=st.n[g]||'';i.placeholder='0'});
   $('#ttl').textContent=d.ttl(st.n.B+st.n.W+st.n.R);
+  $('#dayNote').textContent={de:'Die Personenzahl bleibt bis Ende des Tages auf diesem Handy. Die Mengenliste gilt für die ganze Küche.',ru:'Число людей сохраняется на этом телефоне до конца дня. Нормы (Mengenliste) общие для всей кухни.',fr:'Le nombre de personnes reste sur ce téléphone jusqu’à la fin de la journée. Les quantités valent pour toute la cuisine.'}[st.lang]||'';
   const same=a=>a.length===st.sel.length&&a.every(k=>st.sel.includes(k));
   $('#types').innerHTML=T.map(x=>`<button data-tp="${x[0]}" aria-pressed="${same(x[2])}">${esc(x[1][li()])}</button>`).join('');
   $('#singles').innerHTML=S.map(k=>`<button data-one="${k}" aria-pressed="${st.sel.includes(k)}">${esc(cName(k))}</button>`).join('');
@@ -2038,6 +2042,7 @@ function wasteBlock(rs){
 function renderSheet(){
   const d=t(),rs=rows();
   if(!rs.length){$('#sheet').innerHTML=`<p class="tip" style="padding:22px">${esc(d.empty)}</p>`;$('#sheet').dataset.txt='';return}
+  if(!(st.n.B+st.n.W+st.n.R)){$('#sheet').innerHTML=`<p class="tip" style="padding:22px;font-size:18px;font-weight:700">${esc({de:'Anzahl Personen eingeben.',ru:'Впишите число людей.',fr:'Saisir le nombre de personnes.'}[st.lang]||'')}</p>`;$('#sheet').dataset.txt='';return}
   const main=rs.find(r=>r.raw&&rawKey(r.k)==='beil')||rs.find(r=>r.raw)||rs[0];
   const fin=rs.reduce((s,r)=>s+r.tot,0);
   $('#sheet').innerHTML=`
@@ -2097,12 +2102,13 @@ root.addEventListener('change',e=>{
 let normsOn=false;const route=()=>{const n=normsOn;$('#normsView').hidden=!n;$('#calcView').hidden=n;if(n)renderNorms();window.scrollTo(0,0)};
 renderNorms();all();route();
 KA.on('waste',()=>renderSheet());
+// Nr. 23: App über Nacht offen? Am Morgen leerer Rechner
+const newDay=()=>{if(st.day===dayNow())return;st.day=dayNow();st.n={B:0,W:0,R:0};all()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')newDay()});setInterval(newDay,60000);
 (async()=>{pdb=await KA.db;if(!pdb)return;
   pdb.doc('config/portionen').onSnapshot(x=>{if(!x.exists||(x.metadata&&x.metadata.hasPendingWrites))return;const v=x.data()||{};
     if(dirty||busy>0||sent.has(canon(v)))return;
-    if(v.n&&typeof v.n==='object')st.n=Object.assign({B:0,W:0,R:0},v.n);if(typeof v.t==='string')st.t=v.t;
-    if(Array.isArray(v.sel))st.sel=one(v.sel.map(String));if(Array.isArray(v.x))st.x=v.x.map(String);
-    if(v.raw&&typeof v.raw==='object')st.raw=Object.assign({beil:0,fl:0,gem:0},v.raw);if(v.nv&&typeof v.nv==='object')st.nv=Object.assign({},v.nv);
+    if(v.nv&&typeof v.nv==='object')st.nv=Object.assign({},v.nv);
     try{localStorage.setItem('rask2',JSON.stringify(st))}catch(e){}
     renderStatic();renderTop();renderSheet();if(!$('#normsView').hidden)renderNorms()},()=>{});
 })();
