@@ -272,7 +272,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:center}
 .pi .nf{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
 .pi .nf input{width:24px;height:24px;min-height:24px;accent-color:var(--acc)}
 .pi input:disabled{background:#eceef1;color:#9aa1aa}
-#expWarn{color:var(--acc);font-weight:700;font-size:15px;margin:8px 0 0}
+#expWarn,#wErr{color:var(--acc);font-weight:700;font-size:15px;margin:8px 0 0}
 input.bad{border:2px solid var(--acc)!important;background:#fff4f2!important}
 .pq{position:fixed;inset:0;z-index:20;background:rgba(20,22,26,.55);display:grid;place-items:center;padding:16px}
 .pqd{background:#fff;border-radius:18px;padding:22px;width:min(380px,100%);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
@@ -357,6 +357,7 @@ input.bad{border:2px solid var(--acc)!important;background:#fff4f2!important}
       <select id="unit"><option>kg</option><option>g</option><option>l</option><option>Port.</option></select>
     </div>
     <div id="wlist"></div>
+    <p id="wErr" hidden></p>
     <p class="lab" style="margin-top:10px" id="t_note">Notiz (optional)</p>
     <input id="note" maxlength="60">
   </section>
@@ -1361,23 +1362,23 @@ const UI = {
       needProd:"Bitte zuerst ein Produkt wählen.",uil:"Sprache App",lbll:"Sprache Etikette",size:"Etikettengrösse",list:"Produkte und Haltbarkeit",
       listh:"Leeres Feld = Standardwert. Gruppe bestimmt, wo das Produkt im Tiefkühler-Bestand erscheint.",dfr:"Kühlschrank Standard, Tage",dfz:"Tiefkühler Standard, Monate",
       th1:"Produkt",th2:"Kühl. Tage",th3:"TK Mon.",add:"+ Produkt",reset:"Liste zurücksetzen",resetQ:"Sicher? Nochmals tippen",help:"Hilfe",
-      helpt:"Drucker nicht gefunden?\n• Handy mit dem Küchen-WLAN verbinden (nicht mobile Daten).\n• Android: App «Brother Print Service Plugin» installieren und unter Einstellungen → Drucken aktivieren.\n• iPhone: funktioniert direkt über AirPrint.\n• Im Druckfenster Drucker QL-820NWB und Papier 62 mm wählen, Skalierung 100 %.\n\nAls App installieren: Chrome-Menü ⋮ → «Zum Startbildschirm hinzufügen».",
+      helpt:"Drucker nicht gefunden?\n• Handy mit dem Küchen-WLAN verbinden (nicht mobile Daten).\n• Android: App «Brother Print Service Plugin» installieren und unter Einstellungen → Drucken aktivieren.\n• iPhone: funktioniert direkt über AirPrint.\n• Im Druckfenster Drucker QL-810Wc und Papier 62 mm wählen, Skalierung 100 %.\n\nAls App installieren: Chrome-Menü ⋮ → «Zum Startbildschirm hinzufügen».",
       inapp:"Bitte im Browser öffnen: Menü ⋮ → «In Chrome öffnen». Aus WhatsApp heraus funktioniert das Drucken oft nicht.",back:"✕",
       wt:"Gewicht / Menge (pro Etikette)",wq:"Gewicht: für alle gleich oder jede Etikette einzeln?",wmSame:"Alle gleich",wmEach:"Jede einzeln",needWm:"Bitte wählen: Gewicht alle gleich oder jede einzeln.",lblN:"Etikette",tabMain:"Etiketten",tabStock:"Tiefkühler-Bestand",sum:"Im Tiefkühler",fIn:"Im Lager",fOut:"Entnommen",
       csv:"CSV exportieren",stockh:"Jede gedruckte Tiefkühler-Etikette wird automatisch erfasst. Beim Herausnehmen «Raus» tippen. Der Bestand ist auf diesem Gerät gespeichert.",stockhCloud:"Jede gedruckte Tiefkühler-Etikette wird automatisch erfasst. Beim Herausnehmen «Raus» tippen. ☁ Bestand und Produktliste sind auf dem Küchen-Server gespeichert und auf allen Geräten gleich.",syncLoad:"Daten werden geladen…",syncSlow:"Daten noch nicht erreichbar – Anzeige evtl. nicht aktuell.",syncErr:"Verbindung zum Server unterbrochen. Seite neu öffnen.",
       take:"Raus",undo:"Zurück",del:"Löschen",delQ:"Sicher?",empty:"Nichts im Tiefkühler.",sq:"Produkt suchen… (oder 🎤 diktieren)",noHit:"Keine Treffer für",emptyOut:"Noch nichts entnommen.",
-      expPast:"Datum liegt in der Vergangenheit.",expBefore:"Verbrauchen bis ist vor dem Herstellungsdatum.",pastFix:"Datum korrigieren",pastGo:"Trotzdem drucken",nf:"Nicht einfrieren",dupName:"Dieses Produkt gibt es schon.",limFr:"Kühlschrank: nur ganze Tage von 0 bis 30.",limFz:"Tiefkühler: nur ganze Monate von 1 bis 24.",limDfr:"Kühlschrank Standard: ganze Tage von 1 bis 30.",limDfz:"Tiefkühler Standard: ganze Monate von 1 bis 24.",pqT:"Etiketten gedruckt?",pqY:"Ja, erfassen",pqN:"Nein",pqNo:"Nicht erfasst – nichts im Bestand.",pcs:"Stk.",wL:"Gewicht",frL:"Eingefroren",outL:"Entnommen",logged:"Im Bestand erfasst",takenOn:"entnommen",frozenOn:"eingefroren",total:"Total",csvDone:"CSV kopiert",outQ:"Sicher?",usedShort:"verw.",pickOut:"Welche Portion nehmen Sie heraus?",allOut:"Alle raus",rm:"Entfernen",clearUsed:"Verwendete entfernen",clearQ:"Wirklich alle verwendeten entfernen? Nochmals tippen",grp:"Produktegruppe",all:"Alle",needGrp:"Bitte Produktegruppe wählen.",invh:"Inventarliste Tiefkühler",hP:"Produkt",hM:"Menge",hE:"Eingefroren am",hH:"Haltbarkeit TK",hV:"Visum",hU:"Datum Verwendung",noGrp:"Ohne Gruppe",pFr:"Kühl. Tage",pFz:"TK Mon.",pG:"Gruppe",fAll:"Alle (mit verwendet)"},
+      expPast:"Datum liegt in der Vergangenheit.",expBefore:"Verbrauchen bis ist vor dem Herstellungsdatum.",pastFix:"Datum korrigieren",pastGo:"Trotzdem drucken",nf:"Nicht einfrieren",dupName:"Dieses Produkt gibt es schon.",limFr:"Kühlschrank: nur ganze Tage von 0 bis 30.",limFz:"Tiefkühler: nur ganze Monate von 1 bis 24.",limDfr:"Kühlschrank Standard: ganze Tage von 1 bis 30.",limDfz:"Tiefkühler Standard: ganze Monate von 1 bis 24.",pqT:"In den Tiefkühler-Bestand aufnehmen?",pqS:"nur wenn die Etiketten gedruckt sind",wBad:"Gewicht nicht erkannt – z. B. 2,5",noWT:"Ohne Gewicht drucken?",noWP:"Dann fehlt das Gewicht auf der Etikette und im Bestand.",noWY:"Ja, ohne Gewicht",noWN:"Gewicht eingeben",csvNone:"Nichts zu exportieren.",csvFail:"CSV konnte nicht gespeichert werden.",pqY:"Ja, aufnehmen",pqN:"Nein",pqNo:"Nicht aufgenommen – nichts im Bestand.",pcs:"Stk.",wL:"Gewicht",frL:"Eingefroren",outL:"Entnommen",logged:"Im Bestand erfasst",takenOn:"entnommen",frozenOn:"eingefroren",total:"Total",csvDone:"CSV kopiert",outQ:"Sicher?",usedShort:"verw.",pickOut:"Welche Portion nehmen Sie heraus?",allOut:"Alle raus",rm:"Entfernen",clearUsed:"Verwendete entfernen",clearQ:"Wirklich alle verwendeten entfernen? Nochmals tippen",grp:"Produktegruppe",all:"Alle",needGrp:"Bitte Produktegruppe wählen.",invh:"Inventarliste Tiefkühler",hP:"Produkt",hM:"Menge",hE:"Eingefroren am",hH:"Haltbarkeit TK",hV:"Visum",hU:"Datum Verwendung",noGrp:"Ohne Gruppe",pFr:"Kühl. Tage",pFz:"TK Mon.",pG:"Gruppe",fAll:"Alle (mit verwendet)"},
   ru:{title:"Этикетки",prod:"Продукт",ph:"например, Rindsbouillon",fr:"Холодильник",fz:"Морозилка",made:"Изготовлено",frozen:"Заморожено",exp:"Годен до",qty:"Количество",vis:"Кто сделал",note:"Примечание (необязательно)",notePh:"напр. Allergene: Milch",
       print:"Печать",d1:"день",d2:"дня",dN:"дней",m1:"месяц",m2:"месяца",mN:"месяцев",auto:"от даты изготовления",manual:"Дата изменена вручную.",until:"Годен до:",
       needProd:"Сначала выбери продукт.",uil:"Язык приложения",lbll:"Язык этикетки",size:"Размер этикетки",list:"Продукты и сроки",
       listh:"Пустое поле = срок по умолчанию. Группа определяет, где продукт появится в журнале морозилки.",dfr:"Холодильник по умолчанию, дней",dfz:"Морозилка по умолчанию, месяцев",
       th1:"Продукт",th2:"Холод., дн.",th3:"Мороз., мес.",add:"+ Продукт",reset:"Вернуть исходный список",resetQ:"Точно? Нажми ещё раз",help:"Помощь",
-      helpt:"Принтер не найден?\n• Подключи телефон к Wi-Fi кухни (не мобильный интернет).\n• Android: установи «Brother Print Service Plugin» и включи его в Настройки → Печать.\n• iPhone: работает сразу через AirPrint.\n• В окне печати выбери принтер QL-820NWB и бумагу 62 мм, масштаб 100 %.\n\nУстановить как приложение: меню Chrome ⋮ → «Добавить на главный экран».",
+      helpt:"Принтер не найден?\n• Подключи телефон к Wi-Fi кухни (не мобильный интернет).\n• Android: установи «Brother Print Service Plugin» и включи его в Настройки → Печать.\n• iPhone: работает сразу через AirPrint.\n• В окне печати выбери принтер QL-810Wc и бумагу 62 мм, масштаб 100 %.\n\nУстановить как приложение: меню Chrome ⋮ → «Добавить на главный экран».",
       inapp:"Открой в браузере: меню ⋮ → «Открыть в Chrome». Из WhatsApp печать часто не работает.",back:"✕",
       wt:"Вес / количество (на одну этикетку)",wq:"Вес: одинаковый для всех или у каждой этикетки свой?",wmSame:"Все одинаковые",wmEach:"Каждая отдельно",needWm:"Выбери: вес одинаковый для всех или у каждой свой.",lblN:"Этикетка",tabMain:"Этикетки",tabStock:"Морозилка: остаток",sum:"Сейчас в морозилке",fIn:"В морозилке",fOut:"Достали",
       csv:"Экспорт CSV",stockh:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». Остаток хранится на этом устройстве.",stockhCloud:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». ☁ Остаток и список продуктов хранятся на сервере кухни и одинаковы на всех устройствах.",syncLoad:"Загружаю данные…",syncSlow:"Данные пока недоступны — показ может быть неактуален.",syncErr:"Связь с сервером прервалась. Открой страницу заново.",
       take:"Достал",undo:"Вернуть",del:"Удалить",delQ:"Точно?",empty:"В морозилке пусто.",sq:"Найти продукт… (или 🎤 голосом)",noHit:"Ничего не найдено по запросу",emptyOut:"Пока ничего не доставали.",
-      expPast:"Дата «годен до» уже прошла.",expBefore:"«Годен до» раньше даты изготовления.",pastFix:"Исправить дату",pastGo:"Всё равно печатать",nf:"Не замораживать",dupName:"Такой продукт уже есть.",limFr:"Холодильник: только целые дни от 0 до 30.",limFz:"Морозилка: только целые месяцы от 1 до 24.",limDfr:"Холодильник по умолчанию: целые дни от 1 до 30.",limDfz:"Морозилка по умолчанию: целые месяцы от 1 до 24.",pqT:"Этикетки напечатаны?",pqY:"Да, записать",pqN:"Нет",pqNo:"Не записано — в остатке ничего нет.",pcs:"шт.",wL:"Вес",frL:"Заморожено",outL:"Достали",logged:"Записано в остаток",takenOn:"достали",frozenOn:"заморожено",total:"Итого",csvDone:"CSV скопирован",outQ:"Точно?",usedShort:"исп.",pickOut:"Какую порцию достаёшь?",allOut:"Достать все",rm:"Убрать",clearUsed:"Убрать использованные",clearQ:"Точно убрать все использованные? Нажми ещё раз",grp:"Группа продуктов",all:"Все",needGrp:"Выбери группу продуктов.",invh:"Inventarliste Tiefkühler",hP:"Продукт",hM:"Кол-во",hE:"Заморожено",hH:"Годен до",hV:"Кто",hU:"Использовано",noGrp:"Без группы",pFr:"Холод., дн.",pFz:"Мороз., мес.",pG:"Группа",fAll:"Все (с использованными)"}
+      expPast:"Дата «годен до» уже прошла.",expBefore:"«Годен до» раньше даты изготовления.",pastFix:"Исправить дату",pastGo:"Всё равно печатать",nf:"Не замораживать",dupName:"Такой продукт уже есть.",limFr:"Холодильник: только целые дни от 0 до 30.",limFz:"Морозилка: только целые месяцы от 1 до 24.",limDfr:"Холодильник по умолчанию: целые дни от 1 до 30.",limDfz:"Морозилка по умолчанию: целые месяцы от 1 до 24.",pqT:"Добавить в журнал морозилки?",pqS:"только если этикетки напечатались",wBad:"Вес не понятен — например 2,5",noWT:"Печатать без веса?",noWP:"Тогда веса не будет на этикетке и в журнале.",noWY:"Да, без веса",noWN:"Вписать вес",csvNone:"Нечего выгружать.",csvFail:"CSV не удалось сохранить.",pqY:"Да, добавить",pqN:"Нет",pqNo:"Не добавлено — в журнале ничего нет.",pcs:"шт.",wL:"Вес",frL:"Заморожено",outL:"Достали",logged:"Записано в остаток",takenOn:"достали",frozenOn:"заморожено",total:"Итого",csvDone:"CSV скопирован",outQ:"Точно?",usedShort:"исп.",pickOut:"Какую порцию достаёшь?",allOut:"Достать все",rm:"Убрать",clearUsed:"Убрать использованные",clearQ:"Точно убрать все использованные? Нажми ещё раз",grp:"Группа продуктов",all:"Все",needGrp:"Выбери группу продуктов.",invh:"Inventarliste Tiefkühler",hP:"Продукт",hM:"Кол-во",hE:"Заморожено",hH:"Годен до",hV:"Кто",hU:"Использовано",noGrp:"Без группы",pFr:"Холод., дн.",pFz:"Мороз., мес.",pG:"Группа",fAll:"Все (с использованными)"}
 };
 
 const $ = id => root.getElementById(id);
@@ -1428,9 +1429,30 @@ function calcExp(){
 const dims = () => st.size==="custom" ? [Math.max(20,+st.cw||62), Math.max(15,+st.ch||29)] : st.size.split("x").map(Number);
 
 let wMode = null, wList = [];   // Gewicht pro Etikette, wenn mehr als eine Etikette
-const parseW = v => { v=String(v||"").trim().replace(",", "."); return v && !isNaN(+v) && +v>0 ? {w:+v,u:$("unit").value} : null; };
+// Nr. 46: Gewicht lesen – '' = leer, null = nicht verstanden, Zahl = ok
+const wNum = v => { let r=String(v??"").trim().replace(/[\s'’\u00a0]/g,""); if(!r) return "";
+  const c=r.lastIndexOf(","), d=r.lastIndexOf(".");
+  if (c>=0 && d>=0){ const dec=c>d?",":"."; r=r.split(dec===","?".":",").join(""); if(r.split(dec).length>2) return null; r=r.replace(dec,"."); }
+  else if (c>=0){ if(r.split(",").length>2) return null; r=r.replace(",","."); }
+  else if (d>=0 && r.split(".").length>2){ if(!/^\d{1,3}(\.\d{3})+$/.test(r)) return null; r=r.split(".").join(""); }
+  if (!/^\d{1,6}(\.\d{1,3})?$/.test(r) || !(+r>0)) return null; return +r; };
+const parseW = v => { const n=wNum(v); return typeof n==="number" ? {w:n,u:$("unit").value} : null; };
 const weightAt = i => wMode==="each" && qty>1 ? parseW(wList[i]) : weight();
-const weight = () => { const v=$("wt").value.trim().replace(",", "."); return v && !isNaN(+v) && +v>0 ? {w:+v,u:$("unit").value} : null; };
+const weight = () => parseW($("wt").value);
+const wInputs = () => wMode==="each" && qty>1 ? [...$("wlist").querySelectorAll("input")] : [$("wt")];
+const wAnyBad = () => wInputs().some(i => wNum(i.value)===null);
+const wAnyEmpty = () => wInputs().some(i => wNum(i.value)==="");
+function showWBad(){ let bad=false; [$("wt"), ...$("wlist").querySelectorAll("input")].forEach(i=>{ const b=wNum(i.value)===null; i.classList.toggle("bad", b); if(b && wInputs().includes(i)) bad=true; });
+  $("wErr").hidden=!bad; $("wErr").textContent=bad?T().wBad:""; return bad; }
+let noWOk = false;
+function askNoW(){
+  const t = T(), ov = document.createElement("div"); let done = false; ov.className = "pq";
+  ov.innerHTML = `<div class="pqd" role="dialog" aria-modal="true"><h2>${esc(t.noWT)}</h2><p>${esc(t.noWP)}</p>
+    <div class="pqb"><button type="button" class="yes">${esc(t.noWN)}</button><button type="button" class="no">${esc(t.noWY)}</button></div></div>`;
+  root.appendChild(ov);
+  ov.querySelector(".yes").onclick = ()=>{ if(done) return; done=true; ov.remove(); const i=wInputs().find(x=>wNum(x.value)==="")||$("wt"); i.scrollIntoView({block:"center"}); i.focus(); };
+  ov.querySelector(".no").onclick = ()=>{ if(done) return; done=true; ov.remove(); noWOk=true; $("go").click(); };
+}
 const wText = o => o ? String(o.w).replace(".", st.ui==="de"?".":",")+" "+o.u : "";
 function labelHTML(nr, wOverride){
   const t = LT[st.lang], [w,h] = dims();
@@ -1533,6 +1555,7 @@ const dbErr = e => { toast((e && e.code==="quota_exceeded") ? "Speicher voll" : 
 const daysLeft = e => Math.round((parse(e) - parse(todayIso)) / 864e5);
 const norm = v => String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").trim();
 const fmtS = v => { if(!v) return "—"; const d=parse(v); return pad(d.getDate())+"."+pad(d.getMonth()+1)+"."+String(d.getFullYear()).slice(2); };
+let csvList = null;   // Nr. 43: CSV exportiert genau die sichtbare Liste
 function renderStock(){
   const t = T();
   const inside = stock.filter(s=>!s.out); KA.setStock(inside.length);
@@ -1556,6 +1579,7 @@ function renderStock(){
   // Liste wie das Blatt: gleiche Charge (Produkt + Gruppe + Datum) = eine Zeile mit Total
   const gi = g => { const i = GROUPS.findIndex(x=>x.id===g); return i<0 ? 99 : i; };
   let list = stock.filter(s => (filt==="in" ? !s.out : true) && inGrp(s));
+  csvList = list;
   if (!list.length){ $("items").innerHTML = `<p class="empty">${q ? esc(t.noHit)+" «"+esc($("sq").value.trim())+"»" : esc(t.empty)}</p>`; batches = {}; return; }
   batches = {};
   list.forEach(s=>{ const k=[s.n.trim().toLowerCase(), s.g||"", s.made, s.exp].join("|");
@@ -1686,7 +1710,7 @@ $("wmode").addEventListener("click", e=>{ const b=e.target.closest("button[data-
   wMode=b.dataset.m;
   if (wMode==="each" && !wList.some(Boolean)) wList = Array(qty).fill($("wt").value.trim());
   render(); if (wMode==="each"){ const f=$("wlist").querySelector("input"); if(f) f.focus(); } });
-$("wlist").addEventListener("input", e=>{ const i=e.target.dataset.wi; if(i===undefined) return; wList[+i]=e.target.value;
+$("wlist").addEventListener("input", e=>{ const i=e.target.dataset.wi; if(i===undefined) return; wList[+i]=e.target.value; showWBad();
   if (+i===0){ $("preview").innerHTML = labelHTML(); fitLabel($("preview").firstElementChild); } });
 $("minus").addEventListener("click", ()=>{ qty=Math.max(1,qty-1); render(); });
 $("plus").addEventListener("click", ()=>{ qty=Math.min(50,qty+1); render(); });
@@ -1699,7 +1723,7 @@ $("ch").addEventListener("input", ()=>{ st.ch=$("ch").value; render(); });
 
 $("btnSet").addEventListener("click", ()=> show($("vSet").hidden ? "vSet" : "vMain"));
 $("tabs").addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) show(b.dataset.v); });
-["wt","unit"].forEach(id=>$(id).addEventListener("input", render));
+["wt","unit"].forEach(id=>$(id).addEventListener("input", ()=>{ render(); showWBad(); }));
 root.querySelector(".filt").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; filt=b.dataset.f; renderStock(); });
 let delArmed=null;
 $("items").addEventListener("click", e=>{
@@ -1744,14 +1768,16 @@ function clearUsed(b){
 }
 const dlP = (async()=>{ try { return (window.claude&&typeof claude.use==="function") ? await claude.use("downloads") : null; } catch(e){ return null; } })();
 $("csv").addEventListener("click", async ()=>{
+  if (!(csvList||stock).length){ toast(T().csvNone); return; }
   const q = v => '"'+String(v??"").replace(/"/g,'""')+'"';
   const rows = [["Produktegruppe","Produkt","Menge","Einheit","Eingefroren am","Haltbarkeits-Datum TK","Visum","Datum Verwendung"]]
-    .concat(stock.map(s=>[G(s.g)?G(s.g).n:"",s.n,s.w??"",s.w?s.u:"",fmt(s.made),fmt(s.exp),s.v||"",s.out?fmt(s.out):""]));
+    .concat((csvList||stock).map(s=>[G(s.g)?G(s.g).n:"",s.n,s.w??"",s.w?s.u:"",fmt(s.made),fmt(s.exp),s.v||"",s.out?fmt(s.out):""]));
   const csv = rows.map(r=>r.map(q).join(";")).join("\n");
   const dl = await dlP;
-  if (dl) { dl.save({filename:"tiefkuehler-"+todayIso+".csv", data:"﻿"+csv}).catch(()=>{}); }
-  else { try { const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"})); a.download="tiefkuehler-"+todayIso+".csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000); } catch(e){} }
-  try { await navigator.clipboard.writeText(csv); toast(T().csvDone); } catch(e){}
+  let saved = false;
+  if (dl) { try { await dl.save({filename:"tiefkuehler-"+todayIso+".csv", data:"﻿"+csv}); saved = true; } catch(e){} }
+  else { try { const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"})); a.download="tiefkuehler-"+todayIso+".csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000); saved = true; } catch(e){} }
+  try { await navigator.clipboard.writeText(csv); toast(T().csvDone); } catch(e){ toast(saved ? "CSV ✓" : T().csvFail); }
 });
 const onEdit = e=>{
   const id=e.target.dataset.id, k=e.target.dataset.k; if(id===undefined) return;
@@ -1798,6 +1824,7 @@ $("reset").addEventListener("click", ()=>{
   el.addEventListener("blur", ()=>{ if (el.classList.contains("bad")){ el.classList.remove("bad"); el.value=data[key]; toast(T()[msg]); } });
 });
 
+const NO_W_ASK = s => s==="fz";   // Nr. 46: Frage «ohne Gewicht?» – für welche Etiketten
 let printing = false;   // Schutz gegen Doppeltippen auf «Drucken»
 $("go").addEventListener("click", ()=>{
   if (printing) return;
@@ -1808,7 +1835,9 @@ $("go").addEventListener("click", ()=>{
   if (st.storage==="fz" && !prodG){ toast(T().needGrp); $("gchips").scrollIntoView({block:"center"}); return; }
   if (qty>1 && !wMode){ $("wmode").classList.add("ask"); $("wmode").scrollIntoView({block:"center"}); toast(T().needWm); return; }
   if (expProblem() && !pastOk){ askPast(); return; }
-  pastOk=false;
+  if (showWBad()){ toast(T().wBad); const b=wInputs().find(x=>wNum(x.value)===null); if(b){ b.scrollIntoView({block:"center"}); b.focus(); } return; }
+  if (NO_W_ASK(st.storage) && wAnyEmpty() && !noWOk){ askNoW(); return; }
+  pastOk=false; noWOk=false;
   printing = true; $("go").disabled = true;
   recent = [name, ...recent.filter(n=>n!==name)].slice(0,6); store.set("recent", recent);
   // jede Etikette mit eigenem Gewicht einzeln einpassen
@@ -1835,7 +1864,7 @@ $("go").addEventListener("click", ()=>{
 function askPrinted(recs, name){
   const t = T(), ov = document.createElement("div"); let done = false;
   ov.className = "pq";
-  ov.innerHTML = `<div class="pqd" role="dialog" aria-modal="true"><h2>${esc(t.pqT)}</h2><p>${recs.length} ${esc(t.pcs)} · ${esc(name)}</p>
+  ov.innerHTML = `<div class="pqd" role="dialog" aria-modal="true"><h2>${esc(t.pqT)}</h2><p>${recs.length} ${esc(t.pcs)} · ${esc(name)}<br><small>${esc(t.pqS)}</small></p>
     <div class="pqb"><button type="button" class="yes">${esc(t.pqY)}</button><button type="button" class="no">${esc(t.pqN)}</button></div></div>`;
   root.appendChild(ov);
   ov.querySelector(".yes").onclick = ()=>{ if (done) return; done = true; ov.remove();
@@ -2099,7 +2128,6 @@ root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeS
 root.addEventListener('change',e=>{
   const el=e.target;
   if(el.dataset.g){const v=Math.round(+el.value);st.n[el.dataset.g]=v>=0?Math.min(v,3000):0;all()}
-  else if(el.dataset.r){const v=+el.value;if(st.raw[el.dataset.r]!==v){st.raw[el.dataset.r]=v;all()}}
   else if(el.dataset.n){const raw=String(el.value).trim(),v=raw===''?0:parseFloat(raw.replace(',','.'));
     if(isNaN(v)||v<0||v>1000||(el.validity&&el.validity.badInput)){const[k,g]=el.dataset.n.split(':'),o=nv(k,g);el.value=o||'';el.classList.add('bad');
       const m=$('#nerr');m.textContent={de:'Norm nur von 0 bis 1000 g pro Person.',ru:'Норма — только от 0 до 1000 г на человека.',fr:'Norme seulement de 0 à 1000 g par personne.'}[st.lang]||'0–1000 g';m.hidden=false;
@@ -2228,7 +2256,6 @@ const URL0='https://claude.ai/artifact/VX6QRJncfeYi1xbamKyyVq';
 const price=c=>{const v=S.prices&&S.prices[c];return typeof v==='number'?v:PRICE0[c]??4};
 const cost=l=>l.reduce((a,e)=>a+(e.g||0)/1000*price(catOf(e)),0);
 const fr=n=>'CHF '+(n>=100?Math.round(n).toLocaleString('de-CH'):n.toFixed(2));
-const openLink=k=>'';
 let winFrom='',winTo='';
 let mode='local',db=null,unsub=null,lastDel=null,statusKey='',statusArg='';
 let view={tab:'day',day:TODAY,month:TODAY.slice(0,7)};
@@ -2359,7 +2386,7 @@ function renderDay(){
 }
 
 let lf={meal:'',cat:'',q:''};
-function navMonth(k){const[y,m]=view.month.split('-').map(Number);return`<div class="nav"><button data-dm="-1" aria-label="${t('prevMonth')}">‹</button><span class="t">${mon(m-1)} ${y}</span><button data-dm="1" aria-label="${t('nextMonth')}">›</button>${openLink(k)}</div>`}
+function navMonth(k){const[y,m]=view.month.split('-').map(Number);return`<div class="nav"><button data-dm="-1" aria-label="${t('prevMonth')}">‹</button><span class="t">${mon(m-1)} ${y}</span><button data-dm="1" aria-label="${t('nextMonth')}">›</button></div>`}
 function renderList(){
   const ym=view.month;
   let h=navMonth('list');
@@ -2407,7 +2434,7 @@ function mstat(ym){const l=ofMonth(ym),nd=daysWith(l),s=tot(l),lu=tot(l.filter(e
 function renderStats(){
   const cur=TODAY.slice(0,7);const ms=[];for(let i=11;i>=0;i--){const s=mstat(shiftMonth(cur,-i));if(s.nd)ms.push(s)}
   const mi=s=>+s.ym.slice(5)-1;
-  let h=`<div class="nav"><span class="t">${t('statsT')}</span>${openLink('stats')}</div>`;
+  let h=`<div class="nav"><span class="t">${t('statsT')}</span></div>`;
   if(!ms.length){$('#v-stats').innerHTML=h+`<p class="empty">${t('noData')}</p>`;return}
   const mx=Math.max(...ms.map(s=>s.avg))||1;
   h+=`<p class="sub">${t('statsSub')}</p>`;
