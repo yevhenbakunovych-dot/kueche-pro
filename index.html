@@ -483,6 +483,7 @@ td small{display:block;color:var(--mut);font-size:12px}
 .foot{padding:14px 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .tip{color:var(--mut);font-size:14px;margin:0;max-width:70ch}
 .ni{width:76px;min-height:38px;padding:4px 8px;text-align:right}
+.rsv{margin-top:14px}.rsv h3{margin:0 0 8px}#rsv button{min-width:64px;min-height:50px;font-size:17px;font-weight:700}
 .ni.bad{border:2px solid #c8371e!important;background:#fff4f2!important}
 .note{font-size:13px;color:var(--mut);margin-top:14px;max-width:80ch}
 .scroll{overflow-x:auto}
@@ -529,7 +530,8 @@ td small{display:block;color:var(--mut);font-size:12px}
     <div class="grp"><label for="nW" data-t="gW"></label><div class="row"><button data-s="W:-1" aria-label="−1">−</button><input class="cnt" id="nW" data-g="W" type="number" min="0" inputmode="numeric"><button data-s="W:1" aria-label="+1">+</button></div></div>
     <div class="grp"><label for="nR" data-t="gR"></label><div class="row"><button data-s="R:-1" aria-label="−1">−</button><input class="cnt" id="nR" data-g="R" type="number" min="0" inputmode="numeric"><button data-s="R:1" aria-label="+1">+</button></div></div>
   </div>
-  <p class="tip" id="dayNote" style="margin:8px 0 0;opacity:.9"></p>
+  <div class="rsv"><h3 id="rsvL"></h3><div class="chips" id="rsv"></div></div>
+  <p class="tip" id="dayNote" style="margin:10px 0 0;color:rgba(255,255,255,.88)"></p>
   <div class="plan">
     <div class="blk"><h3 data-t="lunch"></h3><div class="chips" id="types"></div><h3 data-t="single" style="margin-top:14px"></h3><div class="chips" id="singles"></div><div class="sel" id="sels"></div></div>
     <div class="blk"><h3 data-t="extra"></h3><div class="chips" id="extras"></div></div>
@@ -1900,7 +1902,7 @@ const L={
   empty:'Mittagessen wählen oder Suppe/Salat hinzufügen.',take:'nehmen',make:'zubereiten',gives:x=>'ergibt ≈ '+x+' fertig',
   grpLine:'Bewohner · Wibrandis · Restaurant',finTot:'Total Fertigware laut Menü',
   th:['Komponente','Bewohner','Wibrandis','Restaurant','Total fertig','Rohware'],
-  foot:'Fertiggewicht laut Mengenliste. Rohware ist ein Richtwert nach Ausbeute – für die Bestellung ca. 5 % Reserve einrechnen.',
+  foot:'Fertiggewicht laut Mengenliste. Rohware ist ein Richtwert nach Ausbeute.',
   copy:'Liste kopieren',copied:'Kopiert',copyFail:'Kopieren nicht möglich',fertig:'fertig',
   back:'← Zum Rechner',normsH:'Mengenliste pro Person',normsTip:'Fertiggewicht pro Portion in g. Leeres Feld = für diese Gruppe nicht kochen. Änderungen gelten für die ganze Küche.',
   reset:'Werte aus der Liste wiederherstellen',done:'Fertig – zum Rechner',
@@ -1912,7 +1914,7 @@ const L={
   empty:'Выбери обед или добавь суп/салат.',take:'взять',make:'приготовить',gives:x=>'даст ≈ '+x+' готового',
   grpLine:'Bewohner · Wibrandis · Restaurant',finTot:'всего готовой еды по меню',
   th:['Компонент','Bewohner','Wibrandis','Restaurant','Итого готового','Сырьё'],
-  foot:'Готовый вес — по Mengenliste. Сырьё — ориентир по выходу; в заказ можно добавить 5 % запаса.',
+  foot:'Готовый вес — по Mengenliste. Сырьё — ориентир по выходу.',
   copy:'Скопировать лист',copied:'Скопировано',copyFail:'Не удалось скопировать',fertig:'готового',
   back:'← К калькулятору',normsH:'Mengenliste pro Person',normsTip:'Готовый вес на 1 порцию, г. Пустая ячейка — для группы не готовим. Правки действуют для всей кухни.',
   reset:'Вернуть значения из листа',done:'Готово — к калькулятору',
@@ -1924,7 +1926,7 @@ const L={
   empty:'Choisir un déjeuner ou ajouter une soupe/salade.',take:'à prendre',make:'à préparer',gives:x=>'donne ≈ '+x+' prêt',
   grpLine:'Résidents · Wibrandis · Restaurant',finTot:'total prêt selon le menu',
   th:['Composant','Résidents','Wibrandis','Restaurant','Total prêt','Matière première'],
-  foot:'Poids cuit selon la liste des quantités. La matière première est une valeur indicative selon le rendement – prévoir env. 5 % de réserve pour la commande.',
+  foot:'Poids cuit selon la liste des quantités. La matière première est une valeur indicative selon le rendement.',
   copy:'Copier la liste',copied:'Copié',copyFail:'Copie impossible',fertig:'prêt',
   back:'← Retour au calculateur',normsH:'Quantités par personne',normsTip:'Poids cuit par portion en g. Case vide = pas de production pour ce groupe. Les modifications valent pour toute la cuisine.',
   reset:'Restaurer les valeurs de la liste',done:'Terminé – au calculateur',
@@ -1962,7 +1964,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let st={n:{B:0,W:0,R:0},t:'std',sel:null,x:['sup'],raw:{beil:0,fl:0,gem:0},nv:{},lang:'de',day:''};
 try{const s=JSON.parse(localStorage.getItem('rask2')||'null');if(s)st=Object.assign(st,s)}catch(e){}
 const dayNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-if(st.day!==dayNow()){st.n={B:0,W:0,R:0};st.day=dayNow()}  // Nr. 23: neuer Tag = leerer Rechner
+if(st.day!==dayNow()){st.n={B:0,W:0,R:0};st.res=0;st.day=dayNow()}
+if(![0,5,10,15,20,25,30].includes(st.res))st.res=0;
+const RT={de:['Reserve','mit Reserve'],ru:['Запас','с запасом'],fr:['Réserve','avec réserve']};  // Nr. 23: neuer Tag = leerer Rechner
 if(!L[st.lang])st.lang='de';
 if(!Array.isArray(st.sel))st.sel=[...((T.find(x=>x[0]===st.t)||T[0])[2])];
 st.sel=one(st.sel);
@@ -1989,7 +1993,8 @@ function comps(){
 }
 function rows(){
   return comps().map(k=>{
-    const g={B:nv(k,'B')*st.n.B,W:nv(k,'W')*st.n.W,R:nv(k,'R')*st.n.R};
+    const f=1+(st.res||0)/100;  // Nr. 30: Reserve
+    const g={B:nv(k,'B')*st.n.B*f,W:nv(k,'W')*st.n.W*f,R:nv(k,'R')*st.n.R*f};
     const tot=g.B+g.W+g.R,rk=rawKey(k),opt=RAW[k]?RAW[k][k==='beilTS'?0:(st.raw[rk]||0)]:null;  // Nr. 22
     return{k,g,tot,raw:opt?{name:opt[0][li()],v:tot*opt[1]}:null};
   });
@@ -2005,6 +2010,8 @@ function renderTop(){
   const d=t();
   ['B','W','R'].forEach(g=>{const i=$('#n'+g);i.value=st.n[g]||'';i.placeholder='0'});
   $('#ttl').textContent=d.ttl(st.n.B+st.n.W+st.n.R);
+  $('#rsvL').textContent=(RT[st.lang]||RT.de)[0];
+  $('#rsv').innerHTML=[0,5,10,15,20,25,30].map(v=>`<button type="button" data-res="${v}" aria-pressed="${v===(st.res||0)}">${v===0?'0 %':'+'+v+' %'}</button>`).join('');
   $('#dayNote').textContent={de:'Die Personenzahl bleibt bis Ende des Tages auf diesem Handy. Die Mengenliste gilt für die ganze Küche.',ru:'Число людей сохраняется на этом телефоне до конца дня. Нормы (Mengenliste) общие для всей кухни.',fr:'Le nombre de personnes reste sur ce téléphone jusqu’à la fin de la journée. Les quantités valent pour toute la cuisine.'}[st.lang]||'';
   const same=a=>a.length===st.sel.length&&a.every(k=>st.sel.includes(k));
   $('#types').innerHTML=T.map(x=>`<button data-tp="${x[0]}" aria-pressed="${same(x[2])}">${esc(x[1][li()])}</button>`).join('');
@@ -2048,7 +2055,7 @@ function renderSheet(){
   <div class="head">
     <div><div class="lbl">${main.raw?esc(main.raw.name)+' — '+esc(d.take):esc(cName(main.k))+' — '+esc(d.make)}</div>
       <div class="big flash">${kg(main.raw?main.raw.v:main.tot)}</div>
-      <div class="lbl" style="margin-top:6px">${main.raw?esc(d.gives(kg(main.tot))):''}</div></div>
+      <div class="lbl" style="margin-top:6px">${main.raw?esc(d.gives(kg(main.tot))):''}</div>${st.res?`<div class="lbl" style="margin-top:6px;font-weight:800;color:#c8371e">${esc((RT[st.lang]||RT.de)[1])} +${st.res} %</div>`:''}</div>
     <div class="kpi">
       <div><b>${st.n.B} · ${st.n.W} · ${st.n.R}</b><span>${esc(d.grpLine)}</span></div>
       <div><b>≈ ${kg(fin)}</b><span>${esc(d.finTot)}</span></div>
@@ -2062,7 +2069,7 @@ function renderSheet(){
   ${wasteBlock(rs)}
   <div class="foot"><p class="tip">${esc(d.foot)}</p>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="lbl" id="cmsg"></span><button class="pri" id="copy">${esc(d.copy)}</button></div></div>`;
-  $('#sheet').dataset.txt=`${d.ttl(st.n.B+st.n.W+st.n.R)} (${d.grpLine}: ${st.n.B} · ${st.n.W} · ${st.n.R})\n`+rs.map(r=>`${cName(r.k)}: ${kg(r.tot)} ${d.fertig}`+(r.raw?` (${r.raw.name}: ${kg(r.raw.v)})`:'')).join('\n');
+  $('#sheet').dataset.txt=`${d.ttl(st.n.B+st.n.W+st.n.R)} (${d.grpLine}: ${st.n.B} · ${st.n.W} · ${st.n.R})${st.res?' – '+(RT[st.lang]||RT.de)[1]+' +'+st.res+' %':''}\n`+rs.map(r=>`${cName(r.k)}: ${kg(r.tot)} ${d.fertig}`+(r.raw?` (${r.raw.name}: ${kg(r.raw.v)})`:'')).join('\n');
 }
 function renderNorms(){
   const d=t();
@@ -2078,6 +2085,7 @@ root.addEventListener('click',e=>{
   if(b.id==='gear')openSet();
   else if(b.id==='cls')closeSet();
   else if(b.dataset.lang){st.lang=b.dataset.lang;all();renderNorms();const f=$('#langs button[aria-pressed=true]');if(f)f.focus()}
+  else if(b.dataset.res!==undefined){st.res=+b.dataset.res;all()}
   else if(b.dataset.s){const[g,dd]=b.dataset.s.split(':');st.n[g]=Math.min(3000,Math.max(0,st.n[g]+(+dd)));all()}
   else if(b.dataset.tp){st.t=b.dataset.tp;st.sel=[...T.find(x=>x[0]===st.t)[2]];all()}
   else if(b.dataset.rk){st.raw=Object.assign({},st.raw,{[b.dataset.rk]:+b.dataset.ri});all()}
@@ -2102,7 +2110,7 @@ let normsOn=false;const route=()=>{const n=normsOn;$('#normsView').hidden=!n;$('
 renderNorms();all();route();
 KA.on('waste',()=>renderSheet());
 // Nr. 23: App über Nacht offen? Am Morgen leerer Rechner
-const newDay=()=>{if(st.day===dayNow())return;st.day=dayNow();st.n={B:0,W:0,R:0};all()};
+const newDay=()=>{if(st.day===dayNow())return;st.day=dayNow();st.n={B:0,W:0,R:0};st.res=0;all()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')newDay()});setInterval(newDay,60000);
 (async()=>{pdb=await KA.db;if(!pdb)return;
   pdb.doc('config/portionen').onSnapshot(x=>{if(!x.exists||(x.metadata&&x.metadata.hasPendingWrites))return;const v=x.data()||{};
