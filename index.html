@@ -2020,9 +2020,9 @@ function renderTop(){
   $('#sels').innerHTML=sel.join('');
 }
 
-const WT={de:{h:'Abfall am Mittag – Ø der letzten 14 Tage',no:'In den letzten 14 Tagen keine Abfall-Einträge am Mittag.',of:p=>'≈ '+p+' % der geplanten Menge',day:'/Tag',tip:'Aus dem Abfall-Journal. Ist der Anteil hoch, Grammatur in der Mengenliste senken.',c:{soup:'Suppe',side:'Beilage / Gemüse',main:'Fleisch / Sauce',salad:'Salat'}},
- ru:{h:'Списания в обед — среднее за 14 дней',no:'За последние 14 дней списаний в обед нет.',of:p=>'≈ '+p+' % от плана',day:'/день',tip:'Из журнала списаний. Если доля большая — уменьши граммовку в Mengenliste.',c:{soup:'Суп',side:'Гарнир / овощи',main:'Мясо / соус',salad:'Салат'}},
- fr:{h:'Déchets à midi – moyenne sur 14 jours',no:'Aucun déchet saisi à midi ces 14 derniers jours.',of:p=>'≈ '+p+' % de la quantité prévue',day:'/jour',tip:'D’après le journal des déchets. Si la part est élevée, réduire le grammage dans la liste.',c:{soup:'Soupe',side:'Accompagnement / légumes',main:'Viande / sauce',salad:'Salade'}}};
+const WT={de:{h:'Abfall am Mittag – Ø der letzten 14 Tage',no:'In den letzten 14 Tagen keine Abfall-Einträge am Mittag.',of:p=>'≈ '+p+' % der geplanten Menge',day:'/Tag',tip:'Aus dem Abfall-Journal. Wird viel weggeworfen, Grammatur in der Mengenliste senken.',c:{soup:'Suppe',side:'Beilage / Gemüse',main:'Fleisch / Sauce',salad:'Salat'}},
+ ru:{h:'Списания в обед — среднее за 14 дней',no:'За последние 14 дней списаний в обед нет.',of:p=>'≈ '+p+' % от плана',day:'/день',tip:'Из журнала списаний. Если выбрасывается много — уменьши граммовку в Mengenliste.',c:{soup:'Суп',side:'Гарнир / овощи',main:'Мясо / соус',salad:'Салат'}},
+ fr:{h:'Déchets à midi – moyenne sur 14 jours',no:'Aucun déchet saisi à midi ces 14 derniers jours.',of:p=>'≈ '+p+' % de la quantité prévue',day:'/jour',tip:'D’après le journal des déchets. Si on jette beaucoup, réduire le grammage dans la liste.',c:{soup:'Soupe',side:'Accompagnement / légumes',main:'Viande / sauce',salad:'Salade'}}};
 const WMAP={sup:'soup',beil:'side',beilTS:'side',gem:'side',fl:'main',sau:'main',sauR:'main',sauT:'main',blatt:'salad',gsal:'salad'};
 const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function wasteBlock(rs){
@@ -2035,8 +2035,7 @@ function wasteBlock(rs){
   const days=new Set(L.map(e=>e.date)).size;
   if(!days)return `<div class="wst"><h3>${esc(W.h)}</h3><p>${esc(W.no)}</p></div>`;
   const rows=cats.map(c=>{const g=L.filter(e=>e.cat===c).reduce((a,e)=>a+(e.g||0),0)/days;if(!g)return '';
-    const p=plan[c]?Math.round(g/plan[c]*100):0;
-    return `<div><span>${esc(W.c[c])}</span><b class="${p>=15?'hi':''}">${kg(g)}${esc(W.day)}</b>${p?`<small>${esc(W.of(p))}</small>`:''}</div>`}).join('');
+    return `<div><span>${esc(W.c[c])}</span><b>${kg(g)}${esc(W.day)}</b></div>`}).join('');
   return `<div class="wst"><h3>${esc(W.h)}</h3>${rows||`<p>${esc(W.no)}</p>`}<p>${esc(W.tip)}</p></div>`;
 }
 function renderSheet(){
