@@ -483,6 +483,7 @@ td small{display:block;color:var(--mut);font-size:12px}
 .foot{padding:14px 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .tip{color:var(--mut);font-size:14px;margin:0;max-width:70ch}
 .ni{width:76px;min-height:38px;padding:4px 8px;text-align:right}
+.ni.bad{border:2px solid #c8371e!important;background:#fff4f2!important}
 .note{font-size:13px;color:var(--mut);margin-top:14px;max-width:80ch}
 .scroll{overflow-x:auto}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--fr);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
@@ -540,6 +541,7 @@ td small{display:block;color:var(--mut);font-size:12px}
   <h1 data-t="normsH"></h1>
   <p class="tip" data-t="normsTip"></p>
   <div class="scroll" style="margin-top:12px"><table id="norms"></table></div>
+  <p id="nerr" hidden style="color:#c8371e;font-weight:700;margin:10px 0 0"></p>
   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button id="rst" data-t="reset" hidden></button><button type="button" class="btn" data-route="c" data-t="done"></button></div>
   <p class="note" data-t="note"></p>
 </div></section>
@@ -1943,6 +1945,8 @@ const T=[
  ['hg',['Hörnli, Gehacktes, Apfelmus','Hörnli, фарш, яблочное пюре','Cornettes, viande hachée, compote'],['beil','apf']],
  ['none',['Kein Mittagessen','Без обеда','Pas de déjeuner'],[]]];
 const S=['fl','sau','sauR','beil','beilTS','sauT','gem','apf'];
+const EXCL=[['beil','beilTS'],['sau','sauR','sauT']];  // Nr. 21: nur eine Beilage, nur eine Sauce
+const one=sel=>{let r=[...sel];EXCL.forEach(g=>{const on=r.filter(k=>g.includes(k));on.slice(1).forEach(k=>{r=r.filter(y=>y!==k)})});return r};
 const X=[['sup',['Suppe','Суп','Soupe']],['back',['+ Backerbsen','+ Backerbsen','+ perles de soupe']],['flae',['+ Flädle','+ Flädle','+ crêpes en lanières']],['crou',['+ Croutons','+ крутоны','+ croûtons']],
  ['reib',['Reibkäse','Тёртый сыр','Fromage râpé']],['blatt',['Blattsalat','Листовой салат','Salade verte']],['gsal',['Gemüsesalat','Овощной салат','Salade de légumes']]];
 // fertig -> roh
@@ -1958,6 +1962,7 @@ let st={n:{B:80,W:0,R:12},t:'std',sel:null,x:['sup'],raw:{beil:0,fl:0,gem:0},nv:
 try{const s=JSON.parse(localStorage.getItem('rask2')||'null');if(s)st=Object.assign(st,s)}catch(e){}
 if(!L[st.lang])st.lang='de';
 if(!Array.isArray(st.sel))st.sel=[...((T.find(x=>x[0]===st.t)||T[0])[2])];
+st.sel=one(st.sel);
 // Синхронизация: свои ещё не отправленные/отправленные состояния не перезаписываются «эхом» из облака
 const canon=v=>Array.isArray(v)?'['+v.map(canon).join(',')+']':(v&&typeof v==='object')?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}':JSON.stringify(v);
 let pdb=null,pT,busy=0,dirty=false;const sent=new Set();
@@ -1982,7 +1987,7 @@ function comps(){
 function rows(){
   return comps().map(k=>{
     const g={B:nv(k,'B')*st.n.B,W:nv(k,'W')*st.n.W,R:nv(k,'R')*st.n.R};
-    const tot=g.B+g.W+g.R,rk=rawKey(k),opt=RAW[k]?RAW[k][st.raw[rk]||0]:null;
+    const tot=g.B+g.W+g.R,rk=rawKey(k),opt=RAW[k]?RAW[k][k==='beilTS'?0:(st.raw[rk]||0)]:null;  // Nr. 22
     return{k,g,tot,raw:opt?{name:opt[0][li()],v:tot*opt[1]}:null};
   });
 }
@@ -2004,7 +2009,7 @@ function renderTop(){
   // Вид сырья — кнопками (выпадающие списки не срабатывают в приложении Claude на iPhone)
   const cs=comps(),sel=[];
   ['beil','fl','gem'].forEach(rk=>{
-    if(!cs.some(k=>rawKey(k)===rk))return;
+    if(!cs.includes(rk))return;  // Nr. 22: Teigwaren mit Sauce hat keine Wahl
     const cur=st.raw[rk]||0;
     sel.push(`<div class="rawg"><h3>${esc(d.rawLab[rk])}</h3><div class="chips">${RAW[rk].map((o,i)=>`<button type="button" data-rk="${rk}" data-ri="${i}" aria-pressed="${i===cur}">${esc(o[0][li()])} <small>×${nf(o[1],2)}</small></button>`).join('')}</div></div>`);
   });
@@ -2058,7 +2063,7 @@ function renderSheet(){
 function renderNorms(){
   const d=t();
   $('#norms').innerHTML=`<thead><tr><th>${d.th[0]}</th><th class="r">${d.th[1]}</th><th class="r">${d.th[2]}</th><th class="r">${d.th[3]}</th></tr></thead><tbody>`+
-  Object.keys(C).map(k=>`<tr><td>${esc(cName(k))}${cSub(k)?`<small style="display:block;color:var(--mut);font-size:12px">${esc(cSub(k))}</small>`:''}</td>${['B','W','R'].map(g=>{const v=nv(k,g);return`<td class="r"><input class="ni" type="number" min="0" step="1" data-n="${k}:${g}" value="${v||''}" aria-label="${esc(cName(k))}, ${g}"></td>`}).join('')}</tr>`).join('')+'</tbody>';
+  Object.keys(C).map(k=>`<tr><td>${esc(cName(k))}${cSub(k)?`<small style="display:block;color:var(--mut);font-size:12px">${esc(cSub(k))}</small>`:''}</td>${['B','W','R'].map(g=>{const v=nv(k,g);return`<td class="r"><input class="ni" type="number" min="0" max="1000" step="1" data-n="${k}:${g}" value="${v||''}" aria-label="${esc(cName(k))}, ${g}"></td>`}).join('')}</tr>`).join('')+'</tbody>';
 }
 function all(){renderStatic();renderTop();renderSheet();save()}
 const openSet=()=>{$('#ov').hidden=false;$('#langs button[aria-pressed=true]').focus()};
@@ -2069,10 +2074,10 @@ root.addEventListener('click',e=>{
   if(b.id==='gear')openSet();
   else if(b.id==='cls')closeSet();
   else if(b.dataset.lang){st.lang=b.dataset.lang;all();renderNorms();const f=$('#langs button[aria-pressed=true]');if(f)f.focus()}
-  else if(b.dataset.s){const[g,dd]=b.dataset.s.split(':');st.n[g]=Math.max(0,st.n[g]+(+dd));all()}
+  else if(b.dataset.s){const[g,dd]=b.dataset.s.split(':');st.n[g]=Math.min(3000,Math.max(0,st.n[g]+(+dd)));all()}
   else if(b.dataset.tp){st.t=b.dataset.tp;st.sel=[...T.find(x=>x[0]===st.t)[2]];all()}
   else if(b.dataset.rk){st.raw=Object.assign({},st.raw,{[b.dataset.rk]:+b.dataset.ri});all()}
-  else if(b.dataset.one){const k=b.dataset.one;st.sel=st.sel.includes(k)?st.sel.filter(y=>y!==k):[...st.sel,k];all()}
+  else if(b.dataset.one){const k=b.dataset.one;if(st.sel.includes(k))st.sel=st.sel.filter(y=>y!==k);else{const g=EXCL.find(x=>x.includes(k))||[];st.sel=[...st.sel.filter(y=>!g.includes(y)),k]}all()}
   else if(b.dataset.x){const x=b.dataset.x;st.x=st.x.includes(x)?st.x.filter(y=>y!==x):[...st.x,x];if(['back','flae','crou'].includes(x)&&st.x.includes(x)&&!st.x.includes('sup'))st.x.push('sup');all()}
   else if(b.dataset.route){normsOn=b.dataset.route==='n';route()}
   else if(b.id==='rst'){st.nv={};renderNorms();all()}
@@ -2083,7 +2088,11 @@ root.addEventListener('change',e=>{
   const el=e.target;
   if(el.dataset.g){const v=Math.round(+el.value);st.n[el.dataset.g]=v>=0?Math.min(v,3000):0;all()}
   else if(el.dataset.r){const v=+el.value;if(st.raw[el.dataset.r]!==v){st.raw[el.dataset.r]=v;all()}}
-  else if(el.dataset.n){const v=el.value===''?0:parseFloat(el.value);if(isNaN(v)||v<0)return;st.nv=Object.assign({},st.nv,{[el.dataset.n]:v});renderSheet();save()}
+  else if(el.dataset.n){const raw=String(el.value).trim(),v=raw===''?0:parseFloat(raw.replace(',','.'));
+    if(isNaN(v)||v<0||v>1000||(el.validity&&el.validity.badInput)){const[k,g]=el.dataset.n.split(':'),o=nv(k,g);el.value=o||'';el.classList.add('bad');
+      const m=$('#nerr');m.textContent={de:'Norm nur von 0 bis 1000 g pro Person.',ru:'Норма — только от 0 до 1000 г на человека.',fr:'Norme seulement de 0 à 1000 g par personne.'}[st.lang]||'0–1000 g';m.hidden=false;
+      clearTimeout(el._bt);el._bt=setTimeout(()=>{el.classList.remove('bad');m.hidden=true},4000);return}
+    el.classList.remove('bad');$('#nerr').hidden=true;st.nv=Object.assign({},st.nv,{[el.dataset.n]:v});renderSheet();save()}
 });
 let normsOn=false;const route=()=>{const n=normsOn;$('#normsView').hidden=!n;$('#calcView').hidden=n;if(n)renderNorms();window.scrollTo(0,0)};
 renderNorms();all();route();
@@ -2092,7 +2101,7 @@ KA.on('waste',()=>renderSheet());
   pdb.doc('config/portionen').onSnapshot(x=>{if(!x.exists||(x.metadata&&x.metadata.hasPendingWrites))return;const v=x.data()||{};
     if(dirty||busy>0||sent.has(canon(v)))return;
     if(v.n&&typeof v.n==='object')st.n=Object.assign({B:0,W:0,R:0},v.n);if(typeof v.t==='string')st.t=v.t;
-    if(Array.isArray(v.sel))st.sel=v.sel.map(String);if(Array.isArray(v.x))st.x=v.x.map(String);
+    if(Array.isArray(v.sel))st.sel=one(v.sel.map(String));if(Array.isArray(v.x))st.x=v.x.map(String);
     if(v.raw&&typeof v.raw==='object')st.raw=Object.assign({beil:0,fl:0,gem:0},v.raw);if(v.nv&&typeof v.nv==='object')st.nv=Object.assign({},v.nv);
     try{localStorage.setItem('rask2',JSON.stringify(st))}catch(e){}
     renderStatic();renderTop();renderSheet();if(!$('#normsView').hidden)renderNorms()},()=>{});
