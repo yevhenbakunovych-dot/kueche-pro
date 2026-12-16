@@ -1269,7 +1269,7 @@ async function openCooks(){
 document.addEventListener('DOMContentLoaded', () => {
   $('kpCooksClose').onclick = () => { $('kpCooks').hidden = true; };
 });
-window.KP = { rpc, get me(){ return ME; } };
+window.KP = { rpc, get me(){ return ME; }, get token(){ return TOKEN; } };
 start();
 })();
 
@@ -1529,7 +1529,6 @@ function render(){
   const [w,h] = dims();
   document.getElementById("pagesize").textContent = `@page{size:${w}mm ${h}mm;margin:0}`;
   $("custom").hidden = st.size!=="custom";
-  st.visum = $("visum").value;
   store.set("prefs", st);
 }
 
@@ -1693,7 +1692,7 @@ const refresh = () => { manualExp=false; calcExp(); renderChips(); render(); };
 // ---- события ----
 $("size").innerHTML = SIZES.map(s=>`<option value="${s.id}">${esc(s.t)}</option>`).join("");
 $("size").value = st.size; $("lang").value = st.lang; $("uiLang").value = st.ui;
-$("visum").value = st.visum || ""; $("cw").value = st.cw; $("ch").value = st.ch;
+$("visum").value = ""; $("cw").value = st.cw; $("ch").value = st.ch;
 $("made").value = todayIso;
 
 $("prod").addEventListener("input", ()=>{ wMode=null; wList=[]; refresh(); });
@@ -1716,6 +1715,16 @@ $("wlist").addEventListener("input", e=>{ const i=e.target.dataset.wi; if(i===un
 $("minus").addEventListener("click", ()=>{ qty=Math.max(1,qty-1); render(); });
 $("plus").addEventListener("click", ()=>{ qty=Math.min(50,qty+1); render(); });
 ["visum","note"].forEach(id=>$(id).addEventListener("input", render));
+// Nr. 15: Visum = Kürzel des angemeldeten Kochs; eigene Änderung wird für diesen Koch gespeichert
+const initials = n => { const p=String(n||"").trim().split(/\s+/).filter(Boolean); return (p.length>1 ? p[0][0]+p[p.length-1][0] : (p[0]||"").slice(0,2)).toUpperCase(); };
+let myVis = null;
+(async()=>{ try { await window.KPDB_READY; } catch(e){ return; } const K = window.KP; if (!K || !K.me) return;
+  try { const m = await K.rpc('kp_me', { p_token: K.token }); myVis = (m && m.visum) || initials(K.me.name); }
+  catch(e){ myVis = K.me.visum || initials(K.me.name); }
+  if (!$("visum").value.trim()) { $("visum").value = myVis; render(); } })();
+$("visum").addEventListener("change", async ()=>{ const v = $("visum").value.trim().toUpperCase().slice(0,6); $("visum").value = v; render();
+  const K = window.KP; if (!K || !K.token || !v || v===myVis) return; myVis = v;
+  try { await K.rpc('kp_set_visum', { p_token: K.token, p_visum: v }); } catch(e){} });
 $("size").addEventListener("change", ()=>{ st.size=$("size").value; render(); });
 $("lang").addEventListener("change", ()=>{ st.lang=$("lang").value; render(); });
 $("uiLang").addEventListener("change", ()=>{ st.ui=$("uiLang").value; applyUI(); });
