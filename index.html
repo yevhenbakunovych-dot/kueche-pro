@@ -525,6 +525,26 @@ td small{display:block;color:var(--mut);font-size:12px}
 .langs button[aria-pressed=true]{background:var(--fr);color:#fff;border-color:var(--fr)}
 .dlg .close{margin-top:16px;width:100%;background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
 
+/* Design 2026-12: alles zugeklappt, eine Zeile pro Wahl */
+.top .sub,#dayNote{display:none}
+.grp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 16px}
+.grp label{font-size:18px;color:var(--ink);font-weight:600}
+.grp .row{margin-top:0;flex-wrap:nowrap;gap:6px}
+.grp .row button{width:56px;min-height:56px;padding:0;font-size:26px;font-weight:700;border-radius:12px;border:2px solid var(--line)}
+.grp .cnt{width:72px;min-height:56px;font-size:24px}
+.groups{gap:8px}
+.fh{display:none}
+.fold{width:100%;display:flex;align-items:center;gap:10px;min-height:60px;padding:0 14px 0 16px;border-radius:14px;border:0;background:#fff;color:var(--ink);text-align:left;font-size:17px}
+.fold .k{flex:none;color:var(--mut);font-size:16px}
+.fold .v{flex:1;font-weight:700;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fold svg{flex:none;width:24px;height:24px;color:var(--mut);transition:transform .15s}
+.fold[aria-expanded=true] svg{transform:rotate(180deg)}
+.fbox{margin:8px 0 4px}
+.fbox[hidden]{display:none}
+.top .fbox.chips button,.top .rawg .chips button{min-height:52px;font-size:17px;padding:0 16px}
+.rsv{margin-top:10px}.rsv h3{display:none}#rsv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#rsv button{min-width:0;min-height:56px;border-radius:12px;white-space:nowrap;padding:0 4px}
+.plan{gap:10px;margin-top:10px}.blk{display:grid;gap:10px}.blk h3{display:none}
+.sel{gap:10px;margin-top:0}.rawg h3{display:none}
 .wst{margin:0 22px 6px;padding:14px 16px;background:#e8f3f7;border-radius:12px}
 .wst h3{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--fr)}
 .wst div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:4px 0;border-top:1px solid #cfe3ea}
@@ -547,11 +567,11 @@ td small{display:block;color:var(--mut);font-size:12px}
     <div class="grp"><label for="nW" data-t="gW"></label><div class="row"><button data-s="W:-1" aria-label="−1">−</button><input class="cnt" id="nW" data-g="W" type="number" min="0" inputmode="numeric"><button data-s="W:1" aria-label="+1">+</button></div></div>
     <div class="grp"><label for="nR" data-t="gR"></label><div class="row"><button data-s="R:-1" aria-label="−1">−</button><input class="cnt" id="nR" data-g="R" type="number" min="0" inputmode="numeric"><button data-s="R:1" aria-label="+1">+</button></div></div>
   </div>
-  <div class="rsv"><h3 id="rsvL"></h3><div class="chips" id="rsv"></div></div>
+  <div class="rsv"><h3 id="rsvL"></h3><div class="chips fbox" id="rsv"></div></div>
   <p class="tip" id="dayNote" style="margin:10px 0 0;color:rgba(255,255,255,.88)"></p>
   <div class="plan">
-    <div class="blk"><h3 data-t="lunch"></h3><div class="chips" id="types"></div><h3 data-t="single" style="margin-top:14px"></h3><div class="chips" id="singles"></div><div class="sel" id="sels"></div></div>
-    <div class="blk"><h3 data-t="extra"></h3><div class="chips" id="extras"></div></div>
+    <div class="blk"><h3 data-t="lunch"></h3><div class="chips fbox" id="types"></div><h3 data-t="single" style="margin-top:14px"></h3><div class="chips fbox" id="singles"></div><div class="sel" id="sels"></div></div>
+    <div class="blk"><h3 data-t="extra"></h3><div class="chips fbox" id="extras"></div></div>
   </div>
 </div></header>
 <main class="band"><div class="wrap"><section class="sheet" id="sheet" aria-live="polite"></section></div></main></div>
@@ -2195,6 +2215,27 @@ function renderTop(){
     sel.push(`<div class="rawg"><h3>${esc(d.rawLab[rk])}</h3><div class="chips">${RAW[rk].map((o,i)=>`<button type="button" data-rk="${rk}" data-ri="${i}" aria-pressed="${i===cur}">${esc(o[0][li()])} <small>×${nf(o[1],2)}</small></button>`).join('')}</div></div>`);
   });
   $('#sels').innerHTML=sel.join('');
+  foldUp();
+}
+// Design 2026-12: jede Wahl als eine Zeile; antippen = Liste auf, wählen = zu
+let openFold=null;
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function foldUp(){
+  const d=t(),txt=b=>(b.childNodes[0]?b.childNodes[0].textContent:b.textContent).trim();
+  const one=(key,label,box,multi)=>{
+    if(!box)return;
+    let f=box.previousElementSibling;
+    if(!f||!f.classList||!f.classList.contains('fold')){f=document.createElement('button');f.type='button';f.className='fold';box.parentNode.insertBefore(f,box)}
+    f.dataset.fold=key;
+    const on=[...box.querySelectorAll('button[aria-pressed=true]')].map(txt);
+    f.innerHTML=`<span class="k">${esc(label)}</span><span class="v">${esc(on.length?on.join(', '):'—')}</span>${CHEV}`;
+    const open=openFold===key;f.setAttribute('aria-expanded',String(open));box.hidden=!open;box.classList.add('fbox');
+  };
+  one('rsv',(RT[st.lang]||RT.de)[0],$('#rsv'));
+  one('types',d.lunch,$('#types'));
+  root.querySelectorAll('#sels .rawg').forEach(g=>{const b=g.querySelector('[data-rk]');if(b)one('raw-'+b.dataset.rk,d.rawLab[b.dataset.rk],g.querySelector('.chips'))});
+  one('singles',d.single,$('#singles'),true);
+  one('extras',d.extra,$('#extras'),true);
 }
 
 const WT={de:{h:'Abfall am Mittag – Ø der letzten 14 Tage',no:'In den letzten 14 Tagen keine Abfall-Einträge am Mittag.',of:p=>'≈ '+p+' % der geplanten Menge',day:'/Tag',tip:'Aus dem Abfall-Journal. Wird viel weggeworfen, Grammatur in der Mengenliste senken.',c:{soup:'Suppe',side:'Beilage / Gemüse',main:'Fleisch / Sauce',salad:'Salat'}},
@@ -2252,6 +2293,8 @@ const closeSet=()=>{$('#ov').hidden=true;$('#gear').focus()};
 root.addEventListener('click',e=>{
   if(e.target.id==='ov'){closeSet();return}
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.fold){openFold=openFold===b.dataset.fold?null:b.dataset.fold;foldUp();return}
+  if(b.dataset.res!==undefined||b.dataset.tp||b.dataset.rk)openFold=null;
   if(b.id==='gear')openSet();
   else if(b.id==='cls')closeSet();
   else if(b.dataset.lang){st.lang=b.dataset.lang;all();renderNorms();const f=$('#langs button[aria-pressed=true]');if(f)f.focus()}
