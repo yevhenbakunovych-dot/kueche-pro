@@ -90,7 +90,11 @@ body{background:#f2f3f5;color:#14161a;font:16px/1.45 system-ui,-apple-system,"Se
 .kp-link{margin-top:18px;background:none;border:0;color:#fff;text-decoration:underline;font:600 16px system-ui,sans-serif;min-height:44px;cursor:pointer}
 .kpuser{max-width:720px;margin:14px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:#14161a}
 .kpuser span{flex:1 1 100%}
-.kplang{max-width:720px;margin:16px auto 0;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kplb{position:absolute;z-index:2;top:calc(18px + env(safe-area-inset-top));right:max(5vw,18px);min-width:52px;min-height:44px;padding:0 12px;border-radius:22px;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;font:800 16px system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}
+.kplov{position:fixed;inset:0;z-index:60;background:rgba(20,22,26,.5);display:grid;place-items:start end;padding:calc(70px + env(safe-area-inset-top)) max(5vw,18px) 0 18px}
+.kplov[hidden]{display:none}
+.kpld{background:#fff;border-radius:16px;padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.3);width:220px}
+.kplang{display:grid;gap:8px}
 .kplang button{min-height:52px;border-radius:12px;border:2px solid #d5d8de;background:#fff;font:700 17px system-ui,sans-serif;color:#14161a;cursor:pointer}
 .kplang button.on{background:#0f6e8c;border-color:#0f6e8c;color:#fff}
 .kpuser button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid #d5d8de;background:#fff;font:700 16px system-ui,sans-serif;color:#14161a;cursor:pointer}
@@ -125,13 +129,13 @@ body{background:#f2f3f5;color:#14161a;font:16px/1.45 system-ui,-apple-system,"Se
 <div id="kpCooks" hidden><header><h2>Köche</h2><button type="button" id="kpCooksClose" aria-label="Schliessen">✕</button></header><div id="kpCooksBody"></div></div>
 <div id="splash" role="img" aria-label="Küche Pro"><div><div class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 30c-6 0-10-4.5-10-10s4.5-10 10-10c1.5-4.5 6.5-8 12-8s10.5 3.5 12 8c5.5 0 10 4.5 10 10s-4 10-10 10v6H20z" fill="#0f6e8c"/><rect x="20" y="40" width="24" height="7" rx="2" fill="#0f6e8c"/><path d="M14 54h36" stroke="#0f6e8c" stroke-width="4" stroke-linecap="round"/><path d="M27 22v10M37 22v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><h1>Küche <b>Pro</b></h1><p>Etiketten · Portionen · Abfall</p><div class="bar"><i></i></div></div></div>
 <div class="mod" id="m-home">
-  <header class="hero"><div class="mk"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 30c-6 0-10-4.5-10-10s4.5-10 10-10c1.5-4.5 6.5-8 12-8s10.5 3.5 12 8c5.5 0 10 4.5 10 10s-4 10-10 10v6H20z" fill="#ffffff"/><rect x="20" y="40" width="24" height="7" rx="2" fill="#ffffff"/><path d="M14 54h36" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M27 22v10M37 22v10" stroke="#0f6e8c" stroke-width="3" stroke-linecap="round"/></svg></div><h1>Küche <b>Pro</b></h1><p id="hDate"></p></header>
+  <div class="kplov" id="kpLangOv" hidden><div class="kpld" role="dialog" aria-modal="true"><div class="kplang" id="kpLang"><button type="button" data-l="de">Deutsch</button><button type="button" data-l="ru">Русский</button><button type="button" data-l="fr">Français</button></div></div></div>
+  <header class="hero"><button type="button" class="kplb" id="kpLangBtn" aria-label="Sprache / Язык / Langue">DE</button><div class="mk"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 30c-6 0-10-4.5-10-10s4.5-10 10-10c1.5-4.5 6.5-8 12-8s10.5 3.5 12 8c5.5 0 10 4.5 10 10s-4 10-10 10v6H20z" fill="#ffffff"/><rect x="20" y="40" width="24" height="7" rx="2" fill="#ffffff"/><path d="M14 54h36" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M27 22v10M37 22v10" stroke="#0f6e8c" stroke-width="3" stroke-linecap="round"/></svg></div><h1>Küche <b>Pro</b></h1><p id="hDate"></p></header>
   <div class="tiles">
     <button type="button" class="tile" data-m="et"><span class="ic" style="background:#0f6e8c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span><h2>Etiketten</h2><span class="ds" data-h="dsEt">Kühlschrank und Tiefkühler beschriften</span><span class="lv" id="lvEt">Tiefkühler-Bestand wird geladen…</span></span><span class="ar">›</span></button>
     <button type="button" class="tile" data-m="po"><span class="ic" style="background:#2747a8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 13h-11z"/><path d="M12 7V3M8 3h8"/><path d="M9 12h6M9 16h4"/></svg></span><span><h2>Portionen</h2><span class="ds" data-h="dsPo">Menge für Bewohner, Wibrandis und Restaurant</span><span class="lv" data-h="lvPo">Produktion fürs Mittagessen berechnen</span></span><span class="ar">›</span></button>
     <button type="button" class="tile" data-m="ab"><span class="ic" style="background:#c8371e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 10v6M14 10v6"/></svg></span><span><h2>Abfall</h2><span class="ds" data-h="dsAb">Abfall am Mittag und Abend in Gramm</span><span class="lv" id="lvAb">Heute noch nichts erfasst</span></span><span class="ar">›</span></button>
   </div>
-  <div class="kplang" id="kpLang"><button type="button" data-l="de">Deutsch</button><button type="button" data-l="ru">Русский</button></div>
   <div class="kpuser" id="kpUser"></div>
   <p class="foot" data-h="foot">Alle Daten sind gemeinsam gespeichert und auf jedem Gerät gleich.</p>
 </div>
@@ -395,7 +399,7 @@ input.bad{border:2px solid var(--acc)!important;background:#fff4f2!important}
   <section class="sec">
     <div class="two">
       <div hidden><p class="lab" id="t_uil">Sprache App</p>
-        <select id="uiLang"><option value="de">Deutsch</option><option value="ru">Русский</option></select></div>
+        <select id="uiLang"><option value="de">Deutsch</option><option value="ru">Русский</option><option value="fr">Français</option></select></div>
       <div><p class="lab" id="t_lbll">Sprache Etikette</p>
         <select id="lang"><option value="de">Deutsch</option><option value="fr">Français</option><option value="ru">Русский</option></select></div>
     </div>
@@ -1190,10 +1194,10 @@ async function start(){
 window.addEventListener('kp-lang', () => { if (ME) renderUser(); });
 function renderUser(){
   const u = $('kpUser'); if (!u || !ME) return;
-  const ru = (window.KA && KA.lang) === 'ru';
-  u.innerHTML = `<span>${ru ? 'Вошёл' : 'Angemeldet'}: <b>${esc(ME.name)}</b></span>
-    ${ME.is_admin ? `<button type="button" id="kpCooksBtn">${ru ? 'Повара' : 'Köche'}</button>` : ''}
-    <button type="button" id="kpLogout">${ru ? 'Выйти' : 'Abmelden'}</button>`;
+  const L = { de: ['Angemeldet', 'Köche', 'Abmelden'], ru: ['Вошёл', 'Повара', 'Выйти'], fr: ['Connecté', 'Cuisiniers', 'Déconnexion'] }[(window.KA && KA.lang)] || ['Angemeldet', 'Köche', 'Abmelden'];
+  u.innerHTML = `<span>${L[0]}: <b>${esc(ME.name)}</b></span>
+    ${ME.is_admin ? `<button type="button" id="kpCooksBtn">${L[1]}</button>` : ''}
+    <button type="button" id="kpLogout">${L[2]}</button>`;
   $('kpLogout').onclick = async () => { try { await rpc('kp_logout', { p_token: TOKEN }); } catch (e) {} LS.set('session', null); entered = false; location.reload(); };
   if (ME.is_admin) $('kpCooksBtn').onclick = openCooks;
 }
@@ -1284,8 +1288,8 @@ start();
 {
 const ev=new EventTarget();
 window.KA={products:[],waste:[],
-  lang:(()=>{try{return localStorage.getItem('kp_lang')==='ru'?'ru':'de'}catch(e){return 'de'}})(),
-  setLang(l){this.lang=l==='ru'?'ru':'de';try{localStorage.setItem('kp_lang',this.lang)}catch(e){}ev.dispatchEvent(new Event('lang'));window.dispatchEvent(new Event('kp-lang'))},
+  lang:(()=>{try{const l=localStorage.getItem('kp_lang');return l==='ru'||l==='fr'?l:'de'}catch(e){return 'de'}})(),
+  setLang(l){this.lang=l==='ru'||l==='fr'?l:'de';try{localStorage.setItem('kp_lang',this.lang)}catch(e){}ev.dispatchEvent(new Event('lang'));window.dispatchEvent(new Event('kp-lang'))},
   db:window.KPDB_READY,
   setProducts(p){this.products=Array.isArray(p)?p:[];ev.dispatchEvent(new Event('products'))},
   setWaste(w){this.waste=Array.isArray(w)?w:[];ev.dispatchEvent(new Event('waste'))},
@@ -1309,17 +1313,20 @@ show(cur,false);
 const pad=n=>String(n).padStart(2,'0'),todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const fkg=g=>g>=1000?(g/1000).toFixed(g>=10000?1:2).replace('.',',')+' kg':Math.round(g)+' g';
 const HT={de:{dsEt:'Kühlschrank und Tiefkühler beschriften',dsPo:'Menge für Bewohner, Wibrandis und Restaurant',lvPo:'Produktion fürs Mittagessen berechnen',dsAb:'Abfall am Mittag und Abend in Gramm',foot:'Alle Daten sind gemeinsam gespeichert und auf jedem Gerät gleich.',inTk:n=>'Im Tiefkühler: '+n+' '+(n===1?'Portion':'Portionen'),out:g=>'Heute weggeworfen: '+g,none:'Heute noch nichts erfasst',loc:'de-CH'},
- ru:{dsEt:'Этикетки для холодильника и морозилки',dsPo:'Количество для Bewohner, Wibrandis и ресторана',lvPo:'Рассчитать производство на обед',dsAb:'Списания в обед и ужин, в граммах',foot:'Все данные общие и одинаковые на каждом телефоне.',inTk:n=>'В морозилке: '+n+' порц.',out:g=>'Сегодня выброшено: '+g,none:'Сегодня ещё ничего не записано',loc:'ru-RU'}};
+ ru:{dsEt:'Этикетки для холодильника и морозилки',dsPo:'Количество для Bewohner, Wibrandis и ресторана',lvPo:'Рассчитать производство на обед',dsAb:'Списания в обед и ужин, в граммах',foot:'Все данные общие и одинаковые на каждом телефоне.',inTk:n=>'В морозилке: '+n+' порц.',out:g=>'Сегодня выброшено: '+g,none:'Сегодня ещё ничего не записано',loc:'ru-RU'},
+ fr:{dsEt:'Étiquettes pour frigo et congélateur',dsPo:'Quantités pour Bewohner, Wibrandis et restaurant',lvPo:'Calculer la production du midi',dsAb:'Déchets midi et soir, en grammes',foot:'Toutes les données sont partagées et identiques sur chaque appareil.',inTk:n=>'Au congélateur : '+n+' '+(n===1?'portion':'portions'),out:g=>'Jeté aujourd’hui : '+g,none:'Rien saisi aujourd’hui',loc:'fr-CH'}};
 function live(){
   const h=HT[KA.lang]||HT.de;
   document.querySelectorAll('#m-home [data-h]').forEach(el=>{el.textContent=h[el.dataset.h]});
   document.querySelectorAll('#kpLang button').forEach(b=>b.classList.toggle('on',b.dataset.l===KA.lang));
+  document.getElementById('kpLangBtn').textContent=KA.lang.toUpperCase();
   document.getElementById('hDate').textContent=new Date().toLocaleDateString(h.loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   if(typeof KA.stockN==='number')document.getElementById('lvEt').textContent=h.inTk(KA.stockN);
   const t=todayIso(),L=KA.waste.filter(e=>e.date===t),g=L.reduce((a,e)=>a+(e.g||0),0);
   document.getElementById('lvAb').textContent=g?h.out(fkg(g)):h.none;
 }
-document.getElementById('kpLang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)KA.setLang(b.dataset.l)});
+document.getElementById('kpLangBtn').addEventListener('click',()=>{document.getElementById('kpLangOv').hidden=false});
+document.getElementById('kpLangOv').addEventListener('click',e=>{const b=e.target.closest('button');if(b)KA.setLang(b.dataset.l);document.getElementById('kpLangOv').hidden=true});
 KA.on('lang',live);
 KA.on('stock',live);KA.on('waste',live);live();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')live()});
@@ -1394,7 +1401,18 @@ const UI = {
       wt:"Вес / количество (на одну этикетку)",wq:"Вес: одинаковый для всех или у каждой этикетки свой?",wmSame:"Все одинаковые",wmEach:"Каждая отдельно",needWm:"Выбери: вес одинаковый для всех или у каждой свой.",lblN:"Этикетка",tabMain:"Этикетки",tabStock:"Морозилка: остаток",sum:"Сейчас в морозилке",fIn:"В морозилке",fOut:"Достали",
       csv:"Экспорт CSV",stockh:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». Остаток хранится на этом устройстве.",stockhCloud:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». ☁ Остаток и список продуктов хранятся на сервере кухни и одинаковы на всех устройствах.",syncLoad:"Загружаю данные…",syncSlow:"Данные пока недоступны — показ может быть неактуален.",syncErr:"Связь с сервером прервалась. Открой страницу заново.",
       take:"Достал",undo:"Вернуть",del:"Удалить",delQ:"Точно?",empty:"В морозилке пусто.",sq:"Найти продукт… (или 🎤 голосом)",noHit:"Ничего не найдено по запросу",emptyOut:"Пока ничего не доставали.",
-      expPast:"Дата «годен до» уже прошла.",expBefore:"«Годен до» раньше даты изготовления.",pastFix:"Исправить дату",pastGo:"Всё равно печатать",nf:"Не замораживать",dupName:"Такой продукт уже есть.",limFr:"Холодильник: только целые дни от 0 до 30.",limFz:"Морозилка: только целые месяцы от 1 до 24.",limDfr:"Холодильник по умолчанию: целые дни от 1 до 30.",limDfz:"Морозилка по умолчанию: целые месяцы от 1 до 24.",pqT:"Добавить в журнал морозилки?",pqS:"только если этикетки напечатались",wBad:"Вес не понятен — например 2,5",noWT:"Печатать без веса?",noWP:"Тогда веса не будет на этикетке и в журнале.",noWY:"Да, без веса",noWN:"Вписать вес",csvNone:"Нечего выгружать.",csvFail:"CSV не удалось сохранить.",pqY:"Да, добавить",renSt:"порц. в морозилке переименовано",pqN:"Нет",pqNo:"Не добавлено — в журнале ничего нет.",pcs:"шт.",wL:"Вес",frL:"Заморожено",outL:"Достали",logged:"Записано в остаток",takenOn:"достали",frozenOn:"заморожено",total:"Итого",csvDone:"CSV скопирован",outQ:"Точно?",usedShort:"исп.",pickOut:"Какую порцию достаёшь?",allOut:"Достать все",rm:"Убрать",clearUsed:"Убрать использованные",clearQ:"Точно убрать все использованные? Нажми ещё раз",grp:"Группа продуктов",all:"Все",needGrp:"Выбери группу продуктов.",invh:"Inventarliste Tiefkühler",hP:"Продукт",hM:"Кол-во",hE:"Заморожено",hH:"Годен до",hV:"Кто",hU:"Использовано",noGrp:"Без группы",pFr:"Холод., дн.",pFz:"Мороз., мес.",pG:"Группа",fAll:"Все (с использованными)"}
+      expPast:"Дата «годен до» уже прошла.",expBefore:"«Годен до» раньше даты изготовления.",pastFix:"Исправить дату",pastGo:"Всё равно печатать",nf:"Не замораживать",dupName:"Такой продукт уже есть.",limFr:"Холодильник: только целые дни от 0 до 30.",limFz:"Морозилка: только целые месяцы от 1 до 24.",limDfr:"Холодильник по умолчанию: целые дни от 1 до 30.",limDfz:"Морозилка по умолчанию: целые месяцы от 1 до 24.",pqT:"Добавить в журнал морозилки?",pqS:"только если этикетки напечатались",wBad:"Вес не понятен — например 2,5",noWT:"Печатать без веса?",noWP:"Тогда веса не будет на этикетке и в журнале.",noWY:"Да, без веса",noWN:"Вписать вес",csvNone:"Нечего выгружать.",csvFail:"CSV не удалось сохранить.",pqY:"Да, добавить",renSt:"порц. в морозилке переименовано",pqN:"Нет",pqNo:"Не добавлено — в журнале ничего нет.",pcs:"шт.",wL:"Вес",frL:"Заморожено",outL:"Достали",logged:"Записано в остаток",takenOn:"достали",frozenOn:"заморожено",total:"Итого",csvDone:"CSV скопирован",outQ:"Точно?",usedShort:"исп.",pickOut:"Какую порцию достаёшь?",allOut:"Достать все",rm:"Убрать",clearUsed:"Убрать использованные",clearQ:"Точно убрать все использованные? Нажми ещё раз",grp:"Группа продуктов",all:"Все",needGrp:"Выбери группу продуктов.",invh:"Inventarliste Tiefkühler",hP:"Продукт",hM:"Кол-во",hE:"Заморожено",hH:"Годен до",hV:"Кто",hU:"Использовано",noGrp:"Без группы",pFr:"Холод., дн.",pFz:"Мороз., мес.",pG:"Группа",fAll:"Все (с использованными)"},
+   fr:{title:"Étiquettes",prod:"Produit",ph:"p. ex. bouillon de bœuf",fr:"Frigo",fz:"Congélateur",made:"Préparé le",frozen:"Congelé le",exp:"À consommer jusqu’au",qty:"Nombre",vis:"Visa",note:"Remarque (facultatif)",notePh:"p. ex. allergènes : lait",
+      print:"Imprimer",d1:"jour",dN:"jours",m1:"mois",mN:"mois",auto:"dès la préparation",manual:"Date modifiée à la main.",until:"À consommer jusqu’au :",
+      needProd:"Choisissez d’abord un produit.",uil:"Langue de l’app",lbll:"Langue de l’étiquette",size:"Taille d’étiquette",list:"Produits et conservation",
+      listh:"Champ vide = valeur standard. Le groupe détermine où le produit apparaît dans le stock du congélateur.",dfr:"Frigo standard, jours",dfz:"Congélateur standard, mois",
+      th1:"Produit",th2:"Frigo jours",th3:"Cong. mois",add:"+ Produit",reset:"Réinitialiser la liste",resetQ:"Sûr ? Touchez encore",help:"Aide",
+      helpt:"Imprimante introuvable ?\n• Connectez le téléphone au Wi-Fi de la cuisine (pas aux données mobiles).\n• Android : installez l’app «Brother Print Service Plugin» et activez-la sous Paramètres → Impression.\n• iPhone : fonctionne directement avec AirPrint.\n• Dans la fenêtre d’impression, choisissez l’imprimante QL-810Wc, papier 62 mm, échelle 100 %.\n\nInstaller comme app : menu Chrome ⋮ → «Ajouter à l’écran d’accueil».",
+      inapp:"Ouvrez dans le navigateur : menu ⋮ → «Ouvrir dans Chrome». Depuis WhatsApp, l’impression ne fonctionne souvent pas.",back:"✕",
+      wt:"Poids / quantité (par étiquette)",wq:"Poids : le même pour toutes ou chaque étiquette séparément ?",wmSame:"Toutes pareilles",wmEach:"Chacune séparément",needWm:"Choisissez : même poids pour toutes ou chacune séparément.",lblN:"Étiquette",tabMain:"Étiquettes",tabStock:"Stock congélateur",sum:"Au congélateur",fIn:"En stock",fOut:"Sorties",
+      csv:"Exporter CSV",stockh:"Chaque étiquette congélateur imprimée est enregistrée. En sortant une portion, touchez «Sortir».",stockhCloud:"Chaque étiquette congélateur imprimée est enregistrée. En sortant une portion, touchez «Sortir». ☁ Le stock et la liste des produits sont sur le serveur de la cuisine, identiques sur tous les appareils.",syncLoad:"Chargement des données…",syncSlow:"Données pas encore disponibles – l’affichage n’est peut-être pas à jour.",syncErr:"Connexion au serveur interrompue. Rouvrez la page.",
+      take:"Sortir",undo:"Annuler",del:"Supprimer",delQ:"Sûr ?",empty:"Rien au congélateur.",sq:"Chercher un produit… (ou 🎤 dicter)",noHit:"Aucun résultat pour",emptyOut:"Rien n’est encore sorti.",
+      expPast:"La date est dans le passé.",expBefore:"La date limite est avant la date de préparation.",pastFix:"Corriger la date",pastGo:"Imprimer quand même",nf:"Ne pas congeler",dupName:"Ce produit existe déjà.",limFr:"Frigo : jours entiers de 0 à 30 seulement.",limFz:"Congélateur : mois entiers de 1 à 24 seulement.",limDfr:"Frigo standard : jours entiers de 1 à 30.",limDfz:"Congélateur standard : mois entiers de 1 à 24.",pqT:"Ajouter au stock du congélateur ?",pqS:"seulement si les étiquettes sont imprimées",wBad:"Poids non reconnu – p. ex. 2,5",noWT:"Imprimer sans poids ?",noWP:"Le poids manquera alors sur l’étiquette et dans le stock.",noWY:"Oui, sans poids",noWN:"Saisir le poids",csvNone:"Rien à exporter.",csvFail:"Le CSV n’a pas pu être enregistré.",pqY:"Oui, ajouter",renSt:"portions renommées au congélateur",pqN:"Non",pqNo:"Pas ajouté – rien dans le stock.",pcs:"pce",wL:"Poids",frL:"Congelé",outL:"Sorti",logged:"Enregistré dans le stock",takenOn:"sorti",frozenOn:"congelé",total:"Total",csvDone:"CSV copié",outQ:"Sûr ?",usedShort:"util.",pickOut:"Quelle portion sortez-vous ?",allOut:"Tout sortir",rm:"Retirer",clearUsed:"Retirer les utilisées",clearQ:"Vraiment retirer toutes les utilisées ? Touchez encore",grp:"Groupe de produits",all:"Tous",needGrp:"Choisissez un groupe de produits.",invh:"Inventaire congélateur",hP:"Produit",hM:"Quantité",hE:"Congelé le",hH:"Conservation cong.",hV:"Visa",hU:"Date d’utilisation",noGrp:"Sans groupe",pFr:"Frigo jours",pFz:"Cong. mois",pG:"Groupe",fAll:"Tous (avec utilisés)"},
 };
 
 const $ = id => root.getElementById(id);
@@ -1552,7 +1570,7 @@ function applyUI(){
   const t = T();
   KA._lang = st.ui;
   $("t_title").firstChild.textContent = t.title;
-  $("today").textContent = new Date().toLocaleDateString(st.ui==="ru"?"ru-RU":"de-CH",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("today").textContent = new Date().toLocaleDateString({ru:"ru-RU",fr:"fr-CH"}[st.ui]||"de-CH",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   const map = {t_prod:"prod",t_fr:"fr",t_fz:"fz",t_exp:"exp",t_qty:"qty",t_vis:"vis",t_note:"note",t_uil:"uil",t_lbll:"lbll",t_size:"size",
     t_list:"list",t_listh:"listh",t_dfr:"dfr",t_dfz:"dfz",t_help:"help",t_helpt:"helpt",add:"add",reset:"reset",go:"print",inapp:"inapp",
     t_wt:"wt",t_wq:"wq",wmSame:"wmSame",wmEach:"wmEach",tabMain:"tabMain",tabStock:"tabStock",t_sum:"sum",fIn:"fIn",fOut:"fAll",csv:"csv",t_grp:"grp",t_invh:"invh"};
