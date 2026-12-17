@@ -64,7 +64,7 @@ body{background:#f2f3f5;color:#14161a;font:16px/1.45 system-ui,-apple-system,"Se
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 @keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes load{to{transform:scaleX(1)}}
-@media print{#splash{display:none!important}#nav{display:none!important}body{background:#fff}.mod:not(#m-et){display:none!important}}
+@media print{#splash{display:none!important}#nav{display:none!important}#kpNet,#kpAuth,.kplov{display:none!important}body{background:#fff}.mod:not(#m-et){display:none!important}}
 </style>
 <style id="pagesize"></style>
 <style>
@@ -308,7 +308,7 @@ input.bad{border:2px solid var(--acc)!important;background:#fff4f2!important}
 #print{display:none}
 @media print{
   :host{background:#fff;padding:0}
-  header,main,.bar{display:none!important}
+  header,main,.bar,.tabs,.toast,.pq,#vStock,#vSet{display:none!important}
   #print{display:block}
   #print .lbl{box-shadow:none;page-break-after:always;break-after:page}
   #print .lbl:last-child{page-break-after:auto;break-after:auto}
@@ -1391,7 +1391,7 @@ const UI = {
       needProd:"Bitte zuerst ein Produkt wählen.",uil:"Sprache App",lbll:"Sprache Etikette",size:"Etikettengrösse",list:"Produkte und Haltbarkeit",
       listh:"Leeres Feld = Standardwert. Gruppe bestimmt, wo das Produkt im Tiefkühler-Bestand erscheint.",dfr:"Kühlschrank Standard, Tage",dfz:"Tiefkühler Standard, Monate",
       th1:"Produkt",th2:"Kühl. Tage",th3:"TK Mon.",add:"+ Produkt",reset:"Liste zurücksetzen",resetQ:"Sicher? Nochmals tippen",help:"Hilfe",
-      helpt:"Drucker nicht gefunden?\n• Handy mit dem Küchen-WLAN verbinden (nicht mobile Daten).\n• Android: App «Brother Print Service Plugin» installieren und unter Einstellungen → Drucken aktivieren.\n• iPhone: funktioniert direkt über AirPrint.\n• Im Druckfenster Drucker QL-810Wc und Papier 62 mm wählen, Skalierung 100 %.\n\nAls App installieren: Chrome-Menü ⋮ → «Zum Startbildschirm hinzufügen».",
+      helpt:"Drucker nicht gefunden?\n• Handy mit dem Küchen-WLAN verbinden (nicht mobile Daten).\n• Android: App «Brother Print Service Plugin» installieren und unter Einstellungen → Drucken aktivieren.\n• iPhone: «Drucken» → im Fenster «Teilen» «Drucken» wählen → QL-810Wc.\n• Im Druckfenster Drucker QL-810Wc und Papier 62 mm wählen, Skalierung 100 %.\n\nAls App installieren: Chrome-Menü ⋮ → «Zum Startbildschirm hinzufügen».",
       inapp:"Bitte im Browser öffnen: Menü ⋮ → «In Chrome öffnen». Aus WhatsApp heraus funktioniert das Drucken oft nicht.",back:"✕",
       wt:"Gewicht / Menge (pro Etikette)",wq:"Gewicht: für alle gleich oder jede Etikette einzeln?",wmSame:"Alle gleich",wmEach:"Jede einzeln",needWm:"Bitte wählen: Gewicht alle gleich oder jede einzeln.",lblN:"Etikette",tabMain:"Etiketten",tabStock:"Tiefkühler-Bestand",sum:"Im Tiefkühler",fIn:"Im Lager",fOut:"Entnommen",
       csv:"CSV exportieren",stockh:"Jede gedruckte Tiefkühler-Etikette wird automatisch erfasst. Beim Herausnehmen «Raus» tippen. Der Bestand ist auf diesem Gerät gespeichert.",stockhCloud:"Jede gedruckte Tiefkühler-Etikette wird automatisch erfasst. Beim Herausnehmen «Raus» tippen. ☁ Bestand und Produktliste sind auf dem Küchen-Server gespeichert und auf allen Geräten gleich.",syncLoad:"Daten werden geladen…",syncSlow:"Daten noch nicht erreichbar – Anzeige evtl. nicht aktuell.",syncErr:"Verbindung zum Server unterbrochen. Seite neu öffnen.",
@@ -1402,7 +1402,7 @@ const UI = {
       needProd:"Сначала выбери продукт.",uil:"Язык приложения",lbll:"Язык этикетки",size:"Размер этикетки",list:"Продукты и сроки",
       listh:"Пустое поле = срок по умолчанию. Группа определяет, где продукт появится в журнале морозилки.",dfr:"Холодильник по умолчанию, дней",dfz:"Морозилка по умолчанию, месяцев",
       th1:"Продукт",th2:"Холод., дн.",th3:"Мороз., мес.",add:"+ Продукт",reset:"Вернуть исходный список",resetQ:"Точно? Нажми ещё раз",help:"Помощь",
-      helpt:"Принтер не найден?\n• Подключи телефон к Wi-Fi кухни (не мобильный интернет).\n• Android: установи «Brother Print Service Plugin» и включи его в Настройки → Печать.\n• iPhone: работает сразу через AirPrint.\n• В окне печати выбери принтер QL-810Wc и бумагу 62 мм, масштаб 100 %.\n\nУстановить как приложение: меню Chrome ⋮ → «Добавить на главный экран».",
+      helpt:"Принтер не найден?\n• Подключи телефон к Wi-Fi кухни (не мобильный интернет).\n• Android: установи «Brother Print Service Plugin» и включи его в Настройки → Печать.\n• iPhone: «Drucken» → в окне «Поделиться» выбрать «Напечатать» → QL-810Wc.\n• В окне печати выбери принтер QL-810Wc и бумагу 62 мм, масштаб 100 %.\n\nУстановить как приложение: меню Chrome ⋮ → «Добавить на главный экран».",
       inapp:"Открой в браузере: меню ⋮ → «Открыть в Chrome». Из WhatsApp печать часто не работает.",back:"✕",
       wt:"Вес / количество (на одну этикетку)",wq:"Вес: одинаковый для всех или у каждой этикетки свой?",wmSame:"Все одинаковые",wmEach:"Каждая отдельно",needWm:"Выбери: вес одинаковый для всех или у каждой свой.",lblN:"Этикетка",tabMain:"Этикетки",tabStock:"Морозилка: остаток",sum:"Сейчас в морозилке",fIn:"В морозилке",fOut:"Достали",
       csv:"Экспорт CSV",stockh:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». Остаток хранится на этом устройстве.",stockhCloud:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». ☁ Остаток и список продуктов хранятся на сервере кухни и одинаковы на всех устройствах.",syncLoad:"Загружаю данные…",syncSlow:"Данные пока недоступны — показ может быть неактуален.",syncErr:"Связь с сервером прервалась. Открой страницу заново.",
@@ -1413,7 +1413,7 @@ const UI = {
       needProd:"Choisissez d’abord un produit.",uil:"Langue de l’app",lbll:"Langue de l’étiquette",size:"Taille d’étiquette",list:"Produits et conservation",
       listh:"Champ vide = valeur standard. Le groupe détermine où le produit apparaît dans le stock du congélateur.",dfr:"Frigo standard, jours",dfz:"Congélateur standard, mois",
       th1:"Produit",th2:"Frigo jours",th3:"Cong. mois",add:"+ Produit",reset:"Réinitialiser la liste",resetQ:"Sûr ? Touchez encore",help:"Aide",
-      helpt:"Imprimante introuvable ?\n• Connectez le téléphone au Wi-Fi de la cuisine (pas aux données mobiles).\n• Android : installez l’app «Brother Print Service Plugin» et activez-la sous Paramètres → Impression.\n• iPhone : fonctionne directement avec AirPrint.\n• Dans la fenêtre d’impression, choisissez l’imprimante QL-810Wc, papier 62 mm, échelle 100 %.\n\nInstaller comme app : menu Chrome ⋮ → «Ajouter à l’écran d’accueil».",
+      helpt:"Imprimante introuvable ?\n• Connectez le téléphone au Wi-Fi de la cuisine (pas aux données mobiles).\n• Android : installez l’app «Brother Print Service Plugin» et activez-la sous Paramètres → Impression.\n• iPhone : «Imprimer» → dans «Partager», choisir «Imprimer» → QL-810Wc.\n• Dans la fenêtre d’impression, choisissez l’imprimante QL-810Wc, papier 62 mm, échelle 100 %.\n\nInstaller comme app : menu Chrome ⋮ → «Ajouter à l’écran d’accueil».",
       inapp:"Ouvrez dans le navigateur : menu ⋮ → «Ouvrir dans Chrome». Depuis WhatsApp, l’impression ne fonctionne souvent pas.",back:"✕",
       wt:"Poids / quantité (par étiquette)",wq:"Poids : le même pour toutes ou chaque étiquette séparément ?",wmSame:"Toutes pareilles",wmEach:"Chacune séparément",needWm:"Choisissez : même poids pour toutes ou chacune séparément.",lblN:"Étiquette",tabMain:"Étiquettes",tabStock:"Stock congélateur",sum:"Au congélateur",fIn:"En stock",fOut:"Sorties",
       csv:"Exporter CSV",stockh:"Chaque étiquette congélateur imprimée est enregistrée. En sortant une portion, touchez «Sortir».",stockhCloud:"Chaque étiquette congélateur imprimée est enregistrée. En sortant une portion, touchez «Sortir». ☁ Le stock et la liste des produits sont sur le serveur de la cuisine, identiques sur tous les appareils.",syncLoad:"Chargement des données…",syncSlow:"Données pas encore disponibles – l’affichage n’est peut-être pas à jour.",syncErr:"Connexion au serveur interrompue. Rouvrez la page.",
@@ -1514,6 +1514,61 @@ function labelHTML(nr, wOverride){
     </div></div>`;
 }
 
+// iPhone/iPad: Safari fügt beim Drucken Ränder, Datum und Adresse hinzu und schneidet die Etikette ab.
+// Deshalb: Etikette als Bild zeichnen → PDF genau in Etikettengrösse → Fenster «Teilen» → «Drucken».
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+function lblToJpeg(l){
+  const [wmm, hmm] = dims(), DPMM = 300/25.4;
+  const W = Math.round(wmm*DPMM), H = Math.round(hmm*DPMM);
+  const r0 = l.getBoundingClientRect(), k = W / r0.width, sc = r0.width / l.offsetWidth;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0,0,W,H);
+  const X = v => (v - r0.left) * k, Y = v => (v - r0.top) * k;
+  l.querySelectorAll(".tag").forEach(t => { const r = t.getBoundingClientRect(), cs = getComputedStyle(t), bw = parseFloat(cs.borderTopWidth)*sc*k;
+    if (t.classList.contains("fz")) { x.fillStyle = "#000"; x.fillRect(X(r.left), Y(r.top), r.width*k, r.height*k); }
+    else { x.strokeStyle = "#000"; x.lineWidth = bw; x.strokeRect(X(r.left)+bw/2, Y(r.top)+bw/2, r.width*k-bw, r.height*k-bw); } });
+  l.querySelectorAll(".exp").forEach(e => { const r = e.getBoundingClientRect(), bw = parseFloat(getComputedStyle(e).borderTopWidth)*sc*k;
+    x.fillStyle = "#000"; x.fillRect(X(r.left), Y(r.top), r.width*k, bw); });
+  const tw = document.createTreeWalker(l, NodeFilter.SHOW_TEXT); let n;
+  while ((n = tw.nextNode())) {
+    const txt = n.nodeValue; if (!txt.trim()) continue;
+    const cs = getComputedStyle(n.parentElement);
+    x.font = `${cs.fontWeight} ${parseFloat(cs.fontSize)*sc*k}px Arial, Helvetica, sans-serif`;
+    x.fillStyle = cs.color; x.textBaseline = "middle";
+    const rg = document.createRange();
+    for (let i=0;i<txt.length;i++){ const ch = txt[i]; if (!ch.trim()) continue;
+      rg.setStart(n,i); rg.setEnd(n,i+1); const rr = rg.getClientRects()[0]; if (!rr) continue;
+      x.fillText(ch, X(rr.left), Y(rr.top + rr.height/2)); }
+  }
+  return {data: c.toDataURL("image/jpeg", 0.95), W, H, wmm, hmm};
+}
+function makePdf(pics){
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const add = b => { if (typeof b === "string") b = enc.encode(b); parts.push(b); len += b.length; };
+  const pt = mm => (mm*72/25.4).toFixed(2), n = pics.length, ids = pics.map((_,i)=>({page:3+i*3, img:4+i*3, cnt:5+i*3}));
+  const obj = (id, body) => { offs[id] = len; add(id+" 0 obj\n"); add(body); add("\nendobj\n"); };
+  add("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, `<< /Type /Pages /Kids [${ids.map(o=>o.page+" 0 R").join(" ")}] /Count ${n} >>`);
+  pics.forEach((p,i) => { const o = ids[i], w = pt(p.wmm), h = pt(p.hmm);
+    const bin = atob(p.data.split(",")[1]), jpg = new Uint8Array(bin.length); for (let j=0;j<bin.length;j++) jpg[j] = bin.charCodeAt(j);
+    obj(o.page, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Resources << /XObject << /Im0 ${o.img} 0 R >> >> /Contents ${o.cnt} 0 R >>`);
+    offs[o.img] = len; add(`${o.img} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.W} /Height ${p.H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); add(jpg); add("\nendstream\nendobj\n");
+    const cs = `q ${w} 0 0 ${h} 0 0 cm /Im0 Do Q`; obj(o.cnt, `<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`); });
+  const xref = len, total = 3 + n*3;
+  let xr = `xref\n0 ${total}\n0000000000 65535 f \n`; for (let i=1;i<total;i++) xr += String(offs[i]).padStart(10,"0")+" 00000 n \n";
+  add(xr); add(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, {type:"application/pdf"});
+}
+function printPdf(pics, name){
+  let blob; try { blob = makePdf(pics); } catch(e){ try { window.print(); } catch(_){} return; }
+  const fn = "etikette-" + (String(name).replace(/[^\wäöüÄÖÜ-]+/g,"-").slice(0,30) || "kp") + ".pdf";
+  const file = new File([blob], fn, {type:"application/pdf"});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    navigator.share({files:[file]}).catch(e => { if (e && e.name !== "AbortError") openPdf(blob); });
+  } else openPdf(blob);
+}
+function openPdf(blob){ const u = URL.createObjectURL(blob); const w = window.open(u, "_blank"); if (!w) location.href = u; setTimeout(()=>URL.revokeObjectURL(u), 60000); }
 // Alles muss in den Rahmen passen: Schrift verkleinern, bis nichts übersteht
 function fitLabel(l){
   if (!l || !l.offsetWidth) return;
@@ -1910,7 +1965,8 @@ $("go").addEventListener("click", ()=>{
   printing = true; $("go").disabled = true;
   recent = [name, ...recent.filter(n=>n!==name)].slice(0,6); store.set("recent", recent);
   // jede Etikette mit eigenem Gewicht einzeln einpassen
-  const fitted = i => { $("preview").innerHTML = labelHTML(undefined, weightAt(i)); fitLabel($("preview").firstElementChild); return $("preview").innerHTML; };
+  const IOS = isIOS(), pics = [];
+  const fitted = i => { $("preview").innerHTML = labelHTML(undefined, weightAt(i)); fitLabel($("preview").firstElementChild); if (IOS) pics.push(lblToJpeg($("preview").firstElementChild)); return $("preview").innerHTML; };
   const labels = [], recs = [];
   if (st.storage==="fz"){
     // каждая этикетка морозилки = отдельная порция; в остаток — только после «Gedruckt? Ja»
@@ -1923,7 +1979,8 @@ $("go").addEventListener("click", ()=>{
     for (let i=0;i<qty;i++) labels.push(fitted(i));
   }
   $("print").innerHTML = labels.join("");
-  try { window.print(); } catch(e) { $("inapp").hidden=false; }
+  if (IOS) printPdf(pics, name);
+  else { try { window.print(); } catch(e) { $("inapp").hidden=false; } }
   setTimeout(()=>{ printing = false; $("go").disabled = false; }, 3000);
   if (st.storage==="fz") askPrinted(recs, name);
   wMode=null; wList=[];   // beim nächsten Mal wieder fragen
