@@ -26,27 +26,23 @@ body{background:#f2f3f5;color:#14161a;font:16px/1.45 system-ui,-apple-system,"Se
 #nav button.on{color:var(--k-pri)}
 #nav button.on::before{content:"";position:absolute;top:0;left:14%;right:14%;height:4px;border-radius:0 0 4px 4px;background:var(--k-pri)}
 #nav button:focus-visible{outline:3px solid var(--k-focus);outline-offset:-3px}
-/* Startseite */
+/* Startseite (Variante 2: sofort zur Arbeit) */
 #m-home{padding-bottom:calc(var(--navh) + 20px)}
-.hero{background:var(--k-pri);color:#fff;padding:calc(28px + env(safe-area-inset-top)) max(5vw,18px) 64px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-60px;top:-40px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07)}
-.hero .mk{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.hero .mk svg{width:44px;height:44px;flex:none}
-.hero h1{font-size:clamp(36px,9vw,52px);line-height:1.02;margin:0;font-weight:800;letter-spacing:-.5px}
-.hero h1 b{font-weight:800;color:#bcd7f5}
-.hero p{margin:8px 0 0;font-size:18px;opacity:.92}
-.tiles{max-width:720px;margin:-44px auto 0;padding:0 14px;display:grid;gap:12px;position:relative}
-.tile{display:grid;grid-template-columns:64px minmax(0,1fr) 28px;gap:14px;align-items:center;width:100%;min-height:104px;text-align:left;background:#fff;border:1px solid var(--k-line);border-radius:16px;padding:16px;font:inherit;color:var(--k-ink);cursor:pointer;box-shadow:0 4px 14px rgba(11,92,173,.08)}
-.tile:active{transform:scale(.985)}
-.tile:focus-visible{outline:3px solid var(--k-focus);outline-offset:2px}
-.tile .ic{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--k-pri-t);color:var(--k-pri)}
-.tile .ic.dng{background:var(--k-dng-t);color:var(--k-dng)}
-.tile .ic svg{width:34px;height:34px}
-.tile h2{margin:0;font-size:22px;line-height:1.15;font-weight:800}
-.tile .ds{display:block;color:var(--k-mut);font-size:16px;line-height:1.3;margin-top:2px}
-.tile .lv{display:block;font-size:16px;font-weight:700;color:var(--k-pri);margin-top:6px}
-.tile .ar{color:var(--k-mut);display:grid;place-items:center}
-.tile .ar svg{width:28px;height:28px}
+.hero{background:var(--k-pri);color:#fff;padding:calc(22px + env(safe-area-inset-top)) max(5vw,18px) 24px;position:relative}
+.hero h1{font-size:28px;line-height:1.15;margin:0;padding-right:84px;font-weight:800}
+.hero p{margin:6px 0 0;font-size:18px;opacity:.92}
+.tiles{max-width:720px;margin:0 auto;padding:16px 14px 0;display:grid;gap:12px}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:4px}
+.stat{min-height:88px;text-align:left;background:#fff;border:1px solid var(--k-line);border-radius:16px;padding:12px 14px;font:inherit;color:var(--k-ink);cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.stat .k{font-size:16px;color:var(--k-mut);line-height:1.2}
+.stat .v{font-size:24px;font-weight:800;line-height:1.15}
+.stat .v.dng{color:var(--k-dng)}
+.act{min-height:72px;width:100%;display:flex;align-items:center;gap:14px;padding:0 18px;border-radius:16px;border:2px solid var(--k-line);background:#fff;color:var(--k-ink);font:800 20px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;cursor:pointer}
+.act svg{width:32px;height:32px;flex:none}
+.act.pri{background:var(--k-pri);border-color:var(--k-pri);color:#fff}
+.act.dng{background:var(--k-dng);border-color:var(--k-dng);color:#fff}
+.stat:active,.act:active{transform:scale(.985)}
+.stat:focus-visible,.act:focus-visible{outline:3px solid var(--k-focus);outline-offset:2px}
 .foot{max-width:720px;margin:18px auto 0;padding:0 18px;color:var(--k-mut);font-size:16px}
 /* Startbild */
 #splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 38%,#1673cc 0,#0b5cad 45%,#08417c 100%);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .45s ease}
@@ -131,11 +127,15 @@ body{background:#f2f3f5;color:#14161a;font:16px/1.45 system-ui,-apple-system,"Se
 <div id="splash" role="img" aria-label="Küche Pro"><div><div class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 30c-6 0-10-4.5-10-10s4.5-10 10-10c1.5-4.5 6.5-8 12-8s10.5 3.5 12 8c5.5 0 10 4.5 10 10s-4 10-10 10v6H20z" fill="#0b5cad"/><rect x="20" y="40" width="24" height="7" rx="2" fill="#0b5cad"/><path d="M14 54h36" stroke="#0b5cad" stroke-width="4" stroke-linecap="round"/><path d="M27 22v10M37 22v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><h1>Küche <b>Pro</b></h1><div class="bar"><i></i></div></div></div>
 <div class="mod" id="m-home">
   <div class="kplov" id="kpLangOv" hidden><div class="kpld" role="dialog" aria-modal="true"><div class="kplang" id="kpLang"><button type="button" data-l="de">Deutsch</button><button type="button" data-l="ru">Русский</button><button type="button" data-l="fr">Français</button></div></div></div>
-  <header class="hero"><button type="button" class="kplb" id="kpLangBtn" aria-label="Sprache / Язык / Langue">DE</button><div class="mk"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 30c-6 0-10-4.5-10-10s4.5-10 10-10c1.5-4.5 6.5-8 12-8s10.5 3.5 12 8c5.5 0 10 4.5 10 10s-4 10-10 10v6H20z" fill="#ffffff"/><rect x="20" y="40" width="24" height="7" rx="2" fill="#ffffff"/><path d="M14 54h36" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M27 22v10M37 22v10" stroke="#0b5cad" stroke-width="3" stroke-linecap="round"/></svg></div><h1>Küche <b>Pro</b></h1><p id="hDate"></p></header>
+  <header class="hero"><button type="button" class="kplb" id="kpLangBtn" aria-label="Sprache / Язык / Langue">DE</button><h1 id="hHi">Guten Tag</h1><p id="hDate"></p></header>
   <div class="tiles">
-    <button type="button" class="tile" data-m="et"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><span><h2>Etiketten</h2><span class="ds" data-h="dsEt">Kühlschrank und Tiefkühler beschriften</span><span class="lv" id="lvEt">Tiefkühler-Bestand wird geladen…</span></span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
-    <button type="button" class="tile" data-m="po"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span><span><h2>Portionen</h2><span class="ds" data-h="dsPo">Menge für Bewohner, Wibrandis und Restaurant</span><span class="lv" data-h="lvPo">Produktion fürs Mittagessen berechnen</span></span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
-    <button type="button" class="tile" data-m="ab"><span class="ic dng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span><span><h2>Abfall</h2><span class="ds" data-h="dsAb">Abfall am Mittag und Abend in Gramm</span><span class="lv" id="lvAb">Heute noch nichts erfasst</span></span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
+    <div class="stats">
+      <button type="button" class="stat" data-m="et" data-go="stock"><span class="k" data-h="kTk">Tiefkühler</span><span class="v" id="lvEt">…</span></button>
+      <button type="button" class="stat" data-m="ab" data-go="day"><span class="k" data-h="kAb">Heute Abfall</span><span class="v dng" id="lvAb">…</span></button>
+    </div>
+    <button type="button" class="act pri" data-m="et" data-go="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><span data-h="aEt">Etikette drucken</span></button>
+    <button type="button" class="act" data-m="po"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg><span data-h="aPo">Mittag berechnen</span></button>
+    <button type="button" class="act dng" data-m="ab" data-go="day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg><span data-h="aAb">Abfall erfassen</span></button>
   </div>
   <div class="kpuser" id="kpUser"></div>
   <p class="foot" data-h="foot">Alle Daten sind gemeinsam gespeichert und auf jedem Gerät gleich.</p>
@@ -1201,6 +1201,7 @@ async function start(){
 window.addEventListener('kp-lang', () => { if (ME) renderUser(); });
 function renderUser(){
   const u = $('kpUser'); if (!u || !ME) return;
+  window.KP_ME_NAME = ME.name || ''; window.dispatchEvent(new Event('kp-me'));
   const L = { de: ['Angemeldet', 'Köche', 'Abmelden'], ru: ['Вошёл', 'Повара', 'Выйти'], fr: ['Connecté', 'Cuisiniers', 'Déconnexion'] }[(window.KA && KA.lang)] || ['Angemeldet', 'Köche', 'Abmelden'];
   u.innerHTML = `<span>${L[0]}: <b>${esc(ME.name)}</b></span>
     ${ME.is_admin ? `<button type="button" id="kpCooksBtn">${L[1]}</button>` : ''}
@@ -1315,27 +1316,30 @@ function show(m,scroll){cur=m;MODS.forEach(x=>{document.getElementById('m-'+x).h
   document.querySelectorAll('#nav button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});
   if(scroll)window.scrollTo(0,0)}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.m!==cur)show(b.dataset.m,true)});
-document.querySelector('#m-home .tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)show(b.dataset.m,true)});
+document.querySelector('#m-home .tiles').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;show(b.dataset.m,true);
+  const go={main:['et','#tabMain'],stock:['et','#tabStock'],day:['ab','[data-tab="day"]']}[b.dataset.go];
+  if(go){try{const r=document.getElementById('m-'+go[0]).shadowRoot,t=r&&r.querySelector(go[1]);if(t&&!t.classList.contains('on'))t.click()}catch(x){}}});
 show(cur,false);
 const pad=n=>String(n).padStart(2,'0'),todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const fkg=g=>g>=1000?(g/1000).toFixed(g>=10000?1:2).replace('.',',')+' kg':Math.round(g)+' g';
-const HT={de:{dsEt:'Kühlschrank und Tiefkühler beschriften',dsPo:'Menge für Bewohner, Wibrandis und Restaurant',lvPo:'Produktion fürs Mittagessen berechnen',dsAb:'Abfall am Mittag und Abend in Gramm',foot:'Alle Daten sind gemeinsam gespeichert und auf jedem Gerät gleich.',inTk:n=>'Im Tiefkühler: '+n+' '+(n===1?'Portion':'Portionen'),out:g=>'Heute weggeworfen: '+g,none:'Heute noch nichts erfasst',loc:'de-CH'},
- ru:{dsEt:'Этикетки для холодильника и морозилки',dsPo:'Количество для Bewohner, Wibrandis и ресторана',lvPo:'Рассчитать производство на обед',dsAb:'Списания в обед и ужин, в граммах',foot:'Все данные общие и одинаковые на каждом телефоне.',inTk:n=>'В морозилке: '+n+' порц.',out:g=>'Сегодня выброшено: '+g,none:'Сегодня ещё ничего не записано',loc:'ru-RU'},
- fr:{dsEt:'Étiquettes pour frigo et congélateur',dsPo:'Quantités pour Bewohner, Wibrandis et restaurant',lvPo:'Calculer la production du midi',dsAb:'Déchets midi et soir, en grammes',foot:'Toutes les données sont partagées et identiques sur chaque appareil.',inTk:n=>'Au congélateur : '+n+' '+(n===1?'portion':'portions'),out:g=>'Jeté aujourd’hui : '+g,none:'Rien saisi aujourd’hui',loc:'fr-CH'}};
+const HT={de:{hi:'Guten Tag',kTk:'Tiefkühler',kAb:'Heute Abfall',aEt:'Etikette drucken',aPo:'Mittag berechnen',aAb:'Abfall erfassen',tkN:n=>n+' Port.',dsEt:'Kühlschrank und Tiefkühler beschriften',dsPo:'Menge für Bewohner, Wibrandis und Restaurant',lvPo:'Produktion fürs Mittagessen berechnen',dsAb:'Abfall am Mittag und Abend in Gramm',foot:'Alle Daten sind gemeinsam gespeichert und auf jedem Gerät gleich.',inTk:n=>'Im Tiefkühler: '+n+' '+(n===1?'Portion':'Portionen'),out:g=>'Heute weggeworfen: '+g,none:'Heute noch nichts erfasst',loc:'de-CH'},
+ ru:{hi:'Добрый день',kTk:'Морозилка',kAb:'Списано сегодня',aEt:'Печать этикетки',aPo:'Рассчитать обед',aAb:'Записать списание',tkN:n=>n+' порц.',dsEt:'Этикетки для холодильника и морозилки',dsPo:'Количество для Bewohner, Wibrandis и ресторана',lvPo:'Рассчитать производство на обед',dsAb:'Списания в обед и ужин, в граммах',foot:'Все данные общие и одинаковые на каждом телефоне.',inTk:n=>'В морозилке: '+n+' порц.',out:g=>'Сегодня выброшено: '+g,none:'Сегодня ещё ничего не записано',loc:'ru-RU'},
+ fr:{hi:'Bonjour',kTk:'Congélateur',kAb:'Déchets du jour',aEt:'Imprimer étiquette',aPo:'Calculer le midi',aAb:'Saisir déchets',tkN:n=>n+' port.',dsEt:'Étiquettes pour frigo et congélateur',dsPo:'Quantités pour Bewohner, Wibrandis et restaurant',lvPo:'Calculer la production du midi',dsAb:'Déchets midi et soir, en grammes',foot:'Toutes les données sont partagées et identiques sur chaque appareil.',inTk:n=>'Au congélateur : '+n+' '+(n===1?'portion':'portions'),out:g=>'Jeté aujourd’hui : '+g,none:'Rien saisi aujourd’hui',loc:'fr-CH'}};
 function live(){
   const h=HT[KA.lang]||HT.de;
   document.querySelectorAll('#m-home [data-h]').forEach(el=>{el.textContent=h[el.dataset.h]});
   document.querySelectorAll('#kpLang button').forEach(b=>b.classList.toggle('on',b.dataset.l===KA.lang));
   document.getElementById('kpLangBtn').textContent=KA.lang.toUpperCase();
   document.getElementById('hDate').textContent=new Date().toLocaleDateString(h.loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  if(typeof KA.stockN==='number')document.getElementById('lvEt').textContent=h.inTk(KA.stockN);
+  document.getElementById('hHi').textContent=h.hi+(window.KP_ME_NAME?', '+window.KP_ME_NAME:'');
+  if(typeof KA.stockN==='number')document.getElementById('lvEt').textContent=h.tkN(KA.stockN);
   const t=todayIso(),L=KA.waste.filter(e=>e.date===t),g=L.reduce((a,e)=>a+(e.g||0),0);
-  document.getElementById('lvAb').textContent=g?h.out(fkg(g)):h.none;
+  document.getElementById('lvAb').textContent=fkg(g);
 }
 document.getElementById('kpLangBtn').addEventListener('click',()=>{document.getElementById('kpLangOv').hidden=false});
 document.getElementById('kpLangOv').addEventListener('click',e=>{const b=e.target.closest('button');if(b)KA.setLang(b.dataset.l);document.getElementById('kpLangOv').hidden=true});
 KA.on('lang',live);
-KA.on('stock',live);KA.on('waste',live);live();
+KA.on('stock',live);KA.on('waste',live);window.addEventListener('kp-me',live);live();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')live()});
 // Startbild
 const sp=document.getElementById('splash'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
