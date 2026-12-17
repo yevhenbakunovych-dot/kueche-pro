@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f6e8c">
+<meta name="theme-color" content="#0b5cad">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,53 +12,54 @@
 /* VOICE: ein Küchen-Werkzeug, schnell mit nassen Händen am Handy
    IDEA: drei Werkzeuge an einem Brett: Etiketten, Portionen, Abfall
    PICTURE: das aktive Werkzeug füllt den Bildschirm, unten die Leiste zum Wechseln
-   COLOUR and TYPE: wie die Module: Petrol #0f6e8c, grauer Grund, weisse Leiste; Systemschrift
+   COLOUR and TYPE: Designsystem 2026-12: Blau #0b5cad (Hauptfarbe), Rot #b42318 (Löschen/Abfall), Grautöne; Text 28/20/18/16; Knöpfe ab 56 px; Icons Lucide
    LAYOUT: Module übereinander, nur eines sichtbar; feste Leiste unten */
-:root{--navh:calc(62px + env(safe-area-inset-bottom));color-scheme:light}
+:root{--navh:calc(72px + env(safe-area-inset-bottom));color-scheme:light;--k-pri:#0b5cad;--k-pri-d:#08417c;--k-pri-t:#e7f0fa;--k-dng:#b42318;--k-dng-t:#fdecea;--k-ink:#111418;--k-mut:#4a525c;--k-line:#c9ced6;--k-line2:#e1e4e8;--k-bg:#f1f3f5;--k-focus:#7aa7ff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:#f2f3f5;color:#14161a;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 .mod[hidden]{display:none!important}
 .mod{display:block}
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #d5d8de;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 6px env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(0,0,0,.06)}
-#nav button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#5b636d;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;position:relative}
-#nav button svg{width:26px;height:26px}
-#nav button.on{color:#0f6e8c}
-#nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:#0f6e8c}
-#nav button:focus-visible{outline:3px solid #7aa7ff;outline-offset:-3px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--k-line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 6px env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(0,0,0,.06)}
+#nav button{border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--k-mut);min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;position:relative}
+#nav button svg{width:28px;height:28px}
+#nav button.on{color:var(--k-pri)}
+#nav button.on::before{content:"";position:absolute;top:0;left:14%;right:14%;height:4px;border-radius:0 0 4px 4px;background:var(--k-pri)}
+#nav button:focus-visible{outline:3px solid var(--k-focus);outline-offset:-3px}
 /* Startseite */
 #m-home{padding-bottom:calc(var(--navh) + 20px)}
-.hero{background:#0f6e8c;color:#fff;padding:calc(28px + env(safe-area-inset-top)) max(5vw,18px) 64px;position:relative;overflow:hidden}
+.hero{background:var(--k-pri);color:#fff;padding:calc(28px + env(safe-area-inset-top)) max(5vw,18px) 64px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-60px;top:-40px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07)}
 .hero .mk{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .hero .mk svg{width:44px;height:44px;flex:none}
 .hero h1{font-size:clamp(36px,9vw,52px);line-height:1.02;margin:0;font-weight:800;letter-spacing:-.5px}
-.hero h1 b{font-weight:800;color:#9fe3f2}
-.hero p{margin:8px 0 0;font-size:16px;opacity:.88}
+.hero h1 b{font-weight:800;color:#bcd7f5}
+.hero p{margin:8px 0 0;font-size:18px;opacity:.92}
 .tiles{max-width:720px;margin:-44px auto 0;padding:0 14px;display:grid;gap:12px;position:relative}
-.tile{display:grid;grid-template-columns:64px minmax(0,1fr) 24px;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid #d5d8de;border-radius:18px;padding:16px;font:inherit;color:#14161a;cursor:pointer;box-shadow:0 4px 14px rgba(15,110,140,.08)}
+.tile{display:grid;grid-template-columns:64px minmax(0,1fr) 28px;gap:14px;align-items:center;width:100%;min-height:104px;text-align:left;background:#fff;border:1px solid var(--k-line);border-radius:16px;padding:16px;font:inherit;color:var(--k-ink);cursor:pointer;box-shadow:0 4px 14px rgba(11,92,173,.08)}
 .tile:active{transform:scale(.985)}
-.tile:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
-.tile .ic{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.tile:focus-visible{outline:3px solid var(--k-focus);outline-offset:2px}
+.tile .ic{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--k-pri-t);color:var(--k-pri)}
+.tile .ic.dng{background:var(--k-dng-t);color:var(--k-dng)}
 .tile .ic svg{width:34px;height:34px}
-.tile h2{margin:0;font-size:21px;line-height:1.15;font-weight:800}
-.tile .ds{display:block;color:#5b636d;font-size:14px;margin-top:2px}
-.tile .lv{display:block;font-size:15px;font-weight:700;color:#0f6e8c;margin-top:6px}
-.tile .ar{color:#9aa1aa;font-size:26px;font-weight:700}
-.foot{max-width:720px;margin:18px auto 0;padding:0 18px;color:#5b636d;font-size:13px}
+.tile h2{margin:0;font-size:22px;line-height:1.15;font-weight:800}
+.tile .ds{display:block;color:var(--k-mut);font-size:16px;line-height:1.3;margin-top:2px}
+.tile .lv{display:block;font-size:16px;font-weight:700;color:var(--k-pri);margin-top:6px}
+.tile .ar{color:var(--k-mut);display:grid;place-items:center}
+.tile .ar svg{width:28px;height:28px}
+.foot{max-width:720px;margin:18px auto 0;padding:0 18px;color:var(--k-mut);font-size:16px}
 /* Startbild */
-#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 38%,#168aaf 0,#0f6e8c 45%,#0a4f66 100%);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .45s ease}
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 38%,#1673cc 0,#0b5cad 45%,#08417c 100%);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .45s ease}
 #splash.out{opacity:0;pointer-events:none}
 #splash .lg{width:112px;height:112px;margin:0 auto 22px;border-radius:30px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 40px rgba(0,0,0,.25)}
 #splash .lg svg{width:70px;height:70px}
 #splash h1{margin:0;font-size:44px;font-weight:800;letter-spacing:-.5px;line-height:1}
-#splash h1 b{color:#9fe3f2}
-#splash p{margin:12px 0 0;font-size:15px;opacity:.85}
+#splash h1 b{color:#bcd7f5}
 #splash .bar{width:120px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:28px auto 0;overflow:hidden}
 #splash .bar i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
 @media(prefers-reduced-motion:no-preference){
  #splash .lg{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
- #splash h1,#splash p{animation:up .5s ease .25s both}
+ #splash h1{animation:up .5s ease .25s both}
  #splash .bar i{animation:load 1.3s ease .2s forwards}
 }
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
@@ -69,13 +70,13 @@ body{background:#f2f3f5;color:#14161a;font:16px/1.45 system-ui,-apple-system,"Se
 <style id="pagesize"></style>
 <style>
 /* ---- Anmeldung, Köche, Netz-Hinweis ---- */
-#kpNet{position:fixed;left:0;right:0;top:0;z-index:120;background:#c8371e;color:#fff;font:600 15px/1.3 system-ui,sans-serif;text-align:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
-#kpAuth{position:fixed;inset:0;z-index:90;background:#0f6e8c;color:#fff;overflow:auto;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+#kpNet{position:fixed;left:0;right:0;top:0;z-index:120;background:var(--k-dng);color:#fff;font:600 16px/1.3 system-ui,sans-serif;text-align:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+#kpAuth{position:fixed;inset:0;z-index:90;background:var(--k-pri);color:#fff;overflow:auto;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
 #kpAuth[hidden],#kpCooks[hidden],#kpNet[hidden]{display:none!important}
 #kpAuthBox{width:min(360px,100%);text-align:center;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#kpAuthBox h2{font-size:26px;margin:4px 0 6px;font-weight:800}
-.kp-k{font-size:15px;opacity:.8;font-weight:600}
-.kp-sub{font-size:15px;opacity:.85;margin:0 0 12px}
+#kpAuthBox h2{font-size:28px;margin:4px 0 6px;font-weight:800}
+.kp-k{font-size:16px;opacity:.9;font-weight:600}
+.kp-sub{font-size:16px;opacity:.92;margin:0 0 12px}
 .kp-err{min-height:22px;margin:10px 0;font-weight:700;color:#ffd9a8}
 .kp-dots{display:flex;justify-content:center;gap:18px;margin:18px 0 4px}
 .kp-dots i{width:18px;height:18px;border-radius:50%;border:2px solid #fff}
@@ -84,57 +85,57 @@ body{background:#f2f3f5;color:#14161a;font:16px/1.45 system-ui,-apple-system,"Se
 .kp-pad button{min-height:72px;border-radius:18px;border:0;background:rgba(255,255,255,.16);color:#fff;font:700 30px system-ui,sans-serif;cursor:pointer}
 .kp-pad button:active{background:rgba(255,255,255,.35)}
 .kp-pad.busy{opacity:.5;pointer-events:none}
-.kp-in{width:100%;box-sizing:border-box;min-height:56px;border-radius:12px;border:2px solid #fff;padding:10px 14px;font:700 22px system-ui,sans-serif;text-align:center;letter-spacing:2px;color:#14161a;background:#fff}
-.kp-go{width:100%;min-height:60px;border:0;border-radius:14px;background:#14161a;color:#fff;font:800 20px system-ui,sans-serif;cursor:pointer;margin-top:6px}
+.kp-in{width:100%;box-sizing:border-box;min-height:64px;border-radius:12px;border:2px solid #fff;padding:10px 14px;font:700 24px system-ui,sans-serif;text-align:center;letter-spacing:2px;color:var(--k-ink);background:#fff}
+.kp-go{width:100%;min-height:64px;border:0;border-radius:12px;background:var(--k-ink);color:#fff;font:800 20px system-ui,sans-serif;cursor:pointer;margin-top:6px}
 .kp-go:disabled{opacity:.5}
-.kp-link{margin-top:18px;background:none;border:0;color:#fff;text-decoration:underline;font:600 16px system-ui,sans-serif;min-height:44px;cursor:pointer}
-.kpuser{max-width:720px;margin:14px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:#14161a}
+.kp-link{margin-top:18px;background:none;border:0;color:#fff;text-decoration:underline;font:600 18px system-ui,sans-serif;min-height:56px;padding:0 16px;cursor:pointer}
+.kpuser{max-width:720px;margin:14px auto 0;padding:0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;color:var(--k-ink)}
 .kpuser span{flex:1 1 100%}
-.kplb{position:absolute;z-index:2;top:calc(18px + env(safe-area-inset-top));right:max(5vw,18px);min-width:52px;min-height:44px;padding:0 12px;border-radius:22px;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;font:800 16px system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}
+.kplb{position:absolute;z-index:2;top:calc(16px + env(safe-area-inset-top));right:max(5vw,18px);min-width:64px;min-height:56px;padding:0 14px;border-radius:28px;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;font:800 16px system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}
 .kplov{position:fixed;inset:0;z-index:60;background:rgba(20,22,26,.5);display:grid;place-items:start end;padding:calc(70px + env(safe-area-inset-top)) max(5vw,18px) 0 18px}
 .kplov[hidden]{display:none}
 .kpld{background:#fff;border-radius:16px;padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.3);width:220px}
 .kplang{display:grid;gap:8px}
-.kplang button{min-height:52px;border-radius:12px;border:2px solid #d5d8de;background:#fff;font:700 17px system-ui,sans-serif;color:#14161a;cursor:pointer}
-.kplang button.on{background:#0f6e8c;border-color:#0f6e8c;color:#fff}
-.kpuser button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid #d5d8de;background:#fff;font:700 16px system-ui,sans-serif;color:#14161a;cursor:pointer}
-#kpCooks{position:fixed;inset:0;z-index:80;background:#f2f3f5;overflow:auto;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14161a}
-#kpCooks header{position:sticky;top:0;background:#0f6e8c;color:#fff;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
-#kpCooks header h2{flex:1;margin:0;font-size:20px}
-#kpCooks header button{min-width:48px;min-height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+.kplang button{min-height:56px;border-radius:12px;border:2px solid var(--k-line);background:#fff;font:700 18px system-ui,sans-serif;color:var(--k-ink);cursor:pointer}
+.kplang button.on{background:var(--k-pri);border-color:var(--k-pri);color:#fff}
+.kpuser button{min-height:56px;padding:0 18px;border-radius:12px;border:2px solid var(--k-line);background:#fff;font:700 18px system-ui,sans-serif;color:var(--k-ink);cursor:pointer}
+#kpCooks{position:fixed;inset:0;z-index:80;background:var(--k-bg);overflow:auto;font:18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--k-ink)}
+#kpCooks header{position:sticky;top:0;background:var(--k-pri);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+#kpCooks header h2{flex:1;margin:0;font-size:22px}
+#kpCooks header button{min-width:56px;min-height:56px;border:0;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
 #kpCooksBody{max-width:640px;margin:0 auto;padding:12px 14px 40px}
-#kpCooksBody h3{margin:22px 0 8px;font-size:17px}
-#kpCooksBody .kp-sub{color:#5b636d;opacity:1;font-size:13px;margin:6px 0 0}
-.kp-msg{min-height:20px;font-weight:700;color:#0f6e8c;margin:0 0 8px}
+#kpCooksBody h3{margin:22px 0 8px;font-size:20px}
+#kpCooksBody .kp-sub{color:var(--k-mut);opacity:1;font-size:16px;margin:6px 0 0}
+.kp-msg{min-height:20px;font-weight:700;color:var(--k-pri);margin:0 0 8px}
 .kp-list{display:grid;gap:10px}
-.kp-cook{background:#fff;border:1px solid #d5d8de;border-radius:14px;padding:12px}
+.kp-cook{background:#fff;border:1px solid var(--k-line);border-radius:14px;padding:12px}
 .kp-cook.off{opacity:.6}
-.kp-cn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:18px}
-.kp-tag{font-size:12px;font-weight:700;background:#0f6e8c;color:#fff;border-radius:6px;padding:2px 6px}
-.kp-tag.gray{background:#9aa1aa}
+.kp-cn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:20px;font-weight:600}
+.kp-tag{font-size:15px;font-weight:700;background:var(--k-pri-t);color:var(--k-pri-d);border-radius:6px;padding:2px 8px}
+.kp-tag.gray{background:var(--k-line2);color:var(--k-mut)}
 .kp-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.kp-row button,.kp-form button:not(.kp-go){min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #d5d8de;background:#fff;font:600 15px system-ui,sans-serif;color:#14161a;cursor:pointer}
-.kp-row button.arm{background:#c8371e;color:#fff;border-color:#c8371e}
-.kp-in.sm{font-size:17px;letter-spacing:0;min-height:48px;text-align:left;border:1px solid #d5d8de}
+.kp-row button,.kp-form button:not(.kp-go){min-height:56px;padding:0 16px;border-radius:12px;border:2px solid var(--k-line);background:#fff;font:700 17px system-ui,sans-serif;color:var(--k-ink);cursor:pointer}
+.kp-row button.arm{background:var(--k-dng);color:#fff;border-color:var(--k-dng)}
+.kp-in.sm{font-size:18px;letter-spacing:0;min-height:56px;text-align:left;border:2px solid var(--k-line)}
 .kp-pinrow[hidden]{display:none}
 .kp-pinrow .kp-in{flex:1;width:auto}
-.kp-form{display:grid;gap:8px;background:#fff;border:1px solid #d5d8de;border-radius:14px;padding:12px}
-.kp-chk{display:flex;align-items:center;gap:8px;font-weight:600;min-height:40px}
-.kp-chk input{width:22px;height:22px}
+.kp-form{display:grid;gap:8px;background:#fff;border:1px solid var(--k-line);border-radius:14px;padding:12px}
+.kp-chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:56px}
+.kp-chk input{width:28px;height:28px}
 </style>
 </head>
 <body>
 <div id="kpNet" hidden>Keine Verbindung zum Server – Änderungen werden nicht gespeichert</div>
 <div id="kpAuth"><div id="kpAuthBox"><p class="kp-sub">Wird geladen…</p></div></div>
 <div id="kpCooks" hidden><header><h2>Köche</h2><button type="button" id="kpCooksClose" aria-label="Schliessen">✕</button></header><div id="kpCooksBody"></div></div>
-<div id="splash" role="img" aria-label="Küche Pro"><div><div class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 30c-6 0-10-4.5-10-10s4.5-10 10-10c1.5-4.5 6.5-8 12-8s10.5 3.5 12 8c5.5 0 10 4.5 10 10s-4 10-10 10v6H20z" fill="#0f6e8c"/><rect x="20" y="40" width="24" height="7" rx="2" fill="#0f6e8c"/><path d="M14 54h36" stroke="#0f6e8c" stroke-width="4" stroke-linecap="round"/><path d="M27 22v10M37 22v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><h1>Küche <b>Pro</b></h1><p>Etiketten · Portionen · Abfall</p><div class="bar"><i></i></div></div></div>
+<div id="splash" role="img" aria-label="Küche Pro"><div><div class="lg"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 30c-6 0-10-4.5-10-10s4.5-10 10-10c1.5-4.5 6.5-8 12-8s10.5 3.5 12 8c5.5 0 10 4.5 10 10s-4 10-10 10v6H20z" fill="#0b5cad"/><rect x="20" y="40" width="24" height="7" rx="2" fill="#0b5cad"/><path d="M14 54h36" stroke="#0b5cad" stroke-width="4" stroke-linecap="round"/><path d="M27 22v10M37 22v10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><h1>Küche <b>Pro</b></h1><div class="bar"><i></i></div></div></div>
 <div class="mod" id="m-home">
   <div class="kplov" id="kpLangOv" hidden><div class="kpld" role="dialog" aria-modal="true"><div class="kplang" id="kpLang"><button type="button" data-l="de">Deutsch</button><button type="button" data-l="ru">Русский</button><button type="button" data-l="fr">Français</button></div></div></div>
-  <header class="hero"><button type="button" class="kplb" id="kpLangBtn" aria-label="Sprache / Язык / Langue">DE</button><div class="mk"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 30c-6 0-10-4.5-10-10s4.5-10 10-10c1.5-4.5 6.5-8 12-8s10.5 3.5 12 8c5.5 0 10 4.5 10 10s-4 10-10 10v6H20z" fill="#ffffff"/><rect x="20" y="40" width="24" height="7" rx="2" fill="#ffffff"/><path d="M14 54h36" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M27 22v10M37 22v10" stroke="#0f6e8c" stroke-width="3" stroke-linecap="round"/></svg></div><h1>Küche <b>Pro</b></h1><p id="hDate"></p></header>
+  <header class="hero"><button type="button" class="kplb" id="kpLangBtn" aria-label="Sprache / Язык / Langue">DE</button><div class="mk"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 30c-6 0-10-4.5-10-10s4.5-10 10-10c1.5-4.5 6.5-8 12-8s10.5 3.5 12 8c5.5 0 10 4.5 10 10s-4 10-10 10v6H20z" fill="#ffffff"/><rect x="20" y="40" width="24" height="7" rx="2" fill="#ffffff"/><path d="M14 54h36" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M27 22v10M37 22v10" stroke="#0b5cad" stroke-width="3" stroke-linecap="round"/></svg></div><h1>Küche <b>Pro</b></h1><p id="hDate"></p></header>
   <div class="tiles">
-    <button type="button" class="tile" data-m="et"><span class="ic" style="background:#0f6e8c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span><h2>Etiketten</h2><span class="ds" data-h="dsEt">Kühlschrank und Tiefkühler beschriften</span><span class="lv" id="lvEt">Tiefkühler-Bestand wird geladen…</span></span><span class="ar">›</span></button>
-    <button type="button" class="tile" data-m="po"><span class="ic" style="background:#2747a8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 13h-11z"/><path d="M12 7V3M8 3h8"/><path d="M9 12h6M9 16h4"/></svg></span><span><h2>Portionen</h2><span class="ds" data-h="dsPo">Menge für Bewohner, Wibrandis und Restaurant</span><span class="lv" data-h="lvPo">Produktion fürs Mittagessen berechnen</span></span><span class="ar">›</span></button>
-    <button type="button" class="tile" data-m="ab"><span class="ic" style="background:#c8371e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 10v6M14 10v6"/></svg></span><span><h2>Abfall</h2><span class="ds" data-h="dsAb">Abfall am Mittag und Abend in Gramm</span><span class="lv" id="lvAb">Heute noch nichts erfasst</span></span><span class="ar">›</span></button>
+    <button type="button" class="tile" data-m="et"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><span><h2>Etiketten</h2><span class="ds" data-h="dsEt">Kühlschrank und Tiefkühler beschriften</span><span class="lv" id="lvEt">Tiefkühler-Bestand wird geladen…</span></span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
+    <button type="button" class="tile" data-m="po"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span><span><h2>Portionen</h2><span class="ds" data-h="dsPo">Menge für Bewohner, Wibrandis und Restaurant</span><span class="lv" data-h="lvPo">Produktion fürs Mittagessen berechnen</span></span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
+    <button type="button" class="tile" data-m="ab"><span class="ic dng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span><span><h2>Abfall</h2><span class="ds" data-h="dsAb">Abfall am Mittag und Abend in Gramm</span><span class="lv" id="lvAb">Heute noch nichts erfasst</span></span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
   </div>
   <div class="kpuser" id="kpUser"></div>
   <p class="foot" data-h="foot">Alle Daten sind gemeinsam gespeichert und auf jedem Gerät gleich.</p>
@@ -143,10 +144,10 @@ body{background:#f2f3f5;color:#14161a;font:16px/1.45 system-ui,-apple-system,"Se
 <div class="mod" id="m-po" hidden></div>
 <div class="mod" id="m-ab" hidden></div>
 <nav id="nav" aria-label="Module">
-  <button type="button" data-m="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Start</button>
-  <button type="button" data-m="et"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Etiketten</button>
-  <button type="button" data-m="po"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 13h-11z"/><path d="M12 7V3M8 3h8"/><path d="M9 12h6M9 16h4"/></svg>Portionen</button>
-  <button type="button" data-m="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 10v6M14 10v6"/></svg>Abfall</button>
+  <button type="button" data-m="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Start</button>
+  <button type="button" data-m="et"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>Etiketten</button>
+  <button type="button" data-m="po"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>Portionen</button>
+  <button type="button" data-m="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>Abfall</button>
 </nav>
 <template id="t-et"><style>
 :host{display:block}
