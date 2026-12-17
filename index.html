@@ -280,6 +280,10 @@ input[type=date]::-webkit-date-and-time-value{text-align:center}
 .pi .nf{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
 .pi .nf input{width:24px;height:24px;min-height:24px;accent-color:var(--acc)}
 .pi input:disabled{background:#eceef1;color:#9aa1aa}
+.npadd{display:block;width:100%;min-height:64px;margin:0 0 12px;border-radius:14px;border:2px solid var(--acc);background:#fff;color:var(--acc);font:800 18px system-ui,sans-serif;cursor:pointer}
+.npbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fff4e5;border:2px solid #e8a33d;font-weight:700;font-size:16px}
+.npbar[hidden]{display:none}.npbar span{flex:1}
+.npbar button{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #d5d8de;background:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
 .inv .nt{display:block;font-size:13px;font-style:italic;color:var(--mut);margin-top:2px}
 #expWarn,#wErr{color:var(--acc);font-weight:700;font-size:15px;margin:8px 0 0}
 input.bad{border:2px solid var(--acc)!important;background:#fff4f2!important}
@@ -324,6 +328,7 @@ input.bad{border:2px solid var(--acc)!important;background:#fff4f2!important}
 </nav>
 
 <main id="vMain">
+  <div class="npbar" id="npBar" hidden><span id="npBarT"></span><button type="button" id="npX">Abbrechen</button></div>
   <div class="warn" id="inapp" hidden></div>
 
   <section class="sec">
@@ -389,6 +394,7 @@ input.bad{border:2px solid var(--acc)!important;background:#fff4f2!important}
     <button type="button" data-f="all" id="fOut">Alle (mit verwendet)</button>
   </div>
   <section class="sec" style="padding:10px"><p class="lab" id="t_invh" style="margin:2px 2px 8px">Inventarliste Tiefkühler</p><div id="items"></div></section>
+  <button type="button" class="npadd" id="npAdd">+ Ohne Etikette erfassen</button>
   <div class="row" style="margin:0 0 12px">
     <button class="btn2" id="csv">CSV exportieren</button>
   </div>
@@ -1390,7 +1396,7 @@ const UI = {
       wt:"Gewicht / Menge (pro Etikette)",wq:"Gewicht: für alle gleich oder jede Etikette einzeln?",wmSame:"Alle gleich",wmEach:"Jede einzeln",needWm:"Bitte wählen: Gewicht alle gleich oder jede einzeln.",lblN:"Etikette",tabMain:"Etiketten",tabStock:"Tiefkühler-Bestand",sum:"Im Tiefkühler",fIn:"Im Lager",fOut:"Entnommen",
       csv:"CSV exportieren",stockh:"Jede gedruckte Tiefkühler-Etikette wird automatisch erfasst. Beim Herausnehmen «Raus» tippen. Der Bestand ist auf diesem Gerät gespeichert.",stockhCloud:"Jede gedruckte Tiefkühler-Etikette wird automatisch erfasst. Beim Herausnehmen «Raus» tippen. ☁ Bestand und Produktliste sind auf dem Küchen-Server gespeichert und auf allen Geräten gleich.",syncLoad:"Daten werden geladen…",syncSlow:"Daten noch nicht erreichbar – Anzeige evtl. nicht aktuell.",syncErr:"Verbindung zum Server unterbrochen. Seite neu öffnen.",
       take:"Raus",undo:"Zurück",del:"Löschen",delQ:"Sicher?",empty:"Nichts im Tiefkühler.",sq:"Produkt suchen… (oder 🎤 diktieren)",noHit:"Keine Treffer für",emptyOut:"Noch nichts entnommen.",
-      expPast:"Datum liegt in der Vergangenheit.",expBefore:"Verbrauchen bis ist vor dem Herstellungsdatum.",pastFix:"Datum korrigieren",pastGo:"Trotzdem drucken",nf:"Nicht einfrieren",dupName:"Dieses Produkt gibt es schon.",limFr:"Kühlschrank: nur ganze Tage von 0 bis 30.",limFz:"Tiefkühler: nur ganze Monate von 1 bis 24.",limDfr:"Kühlschrank Standard: ganze Tage von 1 bis 30.",limDfz:"Tiefkühler Standard: ganze Monate von 1 bis 24.",pqT:"In den Tiefkühler-Bestand aufnehmen?",pqS:"nur wenn die Etiketten gedruckt sind",wBad:"Gewicht nicht erkannt – z. B. 2,5",noWT:"Ohne Gewicht drucken?",noWP:"Dann fehlt das Gewicht auf der Etikette und im Bestand.",noWY:"Ja, ohne Gewicht",noWN:"Gewicht eingeben",csvNone:"Nichts zu exportieren.",csvFail:"CSV konnte nicht gespeichert werden.",pqY:"Ja, aufnehmen",renSt:"Portionen im Tiefkühler umbenannt",pqN:"Nein",pqNo:"Nicht aufgenommen – nichts im Bestand.",pcs:"Stk.",wL:"Gewicht",frL:"Eingefroren",outL:"Entnommen",logged:"Im Bestand erfasst",takenOn:"entnommen",frozenOn:"eingefroren",total:"Total",csvDone:"CSV kopiert",outQ:"Sicher?",usedShort:"verw.",pickOut:"Welche Portion nehmen Sie heraus?",allOut:"Alle raus",rm:"Entfernen",clearUsed:"Verwendete entfernen",clearQ:"Wirklich alle verwendeten entfernen? Nochmals tippen",grp:"Produktegruppe",all:"Alle",needGrp:"Bitte Produktegruppe wählen.",invh:"Inventarliste Tiefkühler",hP:"Produkt",hM:"Menge",hE:"Eingefroren am",hH:"Haltbarkeit TK",hV:"Visum",hU:"Datum Verwendung",noGrp:"Ohne Gruppe",pFr:"Kühl. Tage",pFz:"TK Mon.",pG:"Gruppe",fAll:"Alle (mit verwendet)"},
+      expPast:"Datum liegt in der Vergangenheit.",expBefore:"Verbrauchen bis ist vor dem Herstellungsdatum.",pastFix:"Datum korrigieren",pastGo:"Trotzdem drucken",nf:"Nicht einfrieren",dupName:"Dieses Produkt gibt es schon.",limFr:"Kühlschrank: nur ganze Tage von 0 bis 30.",limFz:"Tiefkühler: nur ganze Monate von 1 bis 24.",limDfr:"Kühlschrank Standard: ganze Tage von 1 bis 30.",limDfz:"Tiefkühler Standard: ganze Monate von 1 bis 24.",pqT:"In den Tiefkühler-Bestand aufnehmen?",pqS:"nur wenn die Etiketten gedruckt sind",wBad:"Gewicht nicht erkannt – z. B. 2,5",noWT:"Ohne Gewicht drucken?",noWP:"Dann fehlt das Gewicht auf der Etikette und im Bestand.",noWY:"Ja, ohne Gewicht",noWN:"Gewicht eingeben",csvNone:"Nichts zu exportieren.",csvFail:"CSV konnte nicht gespeichert werden.",pqY:"Ja, aufnehmen",renSt:"Portionen im Tiefkühler umbenannt",npBtn:"+ Ohne Etikette erfassen",npBar:"Erfassen ohne Etikette – es wird nichts gedruckt.",npGo:"Ohne Etikette erfassen",npDone:"erfasst – ohne Etikette",npX:"Abbrechen",pqN:"Nein",pqNo:"Nicht aufgenommen – nichts im Bestand.",pcs:"Stk.",wL:"Gewicht",frL:"Eingefroren",outL:"Entnommen",logged:"Im Bestand erfasst",takenOn:"entnommen",frozenOn:"eingefroren",total:"Total",csvDone:"CSV kopiert",outQ:"Sicher?",usedShort:"verw.",pickOut:"Welche Portion nehmen Sie heraus?",allOut:"Alle raus",rm:"Entfernen",clearUsed:"Verwendete entfernen",clearQ:"Wirklich alle verwendeten entfernen? Nochmals tippen",grp:"Produktegruppe",all:"Alle",needGrp:"Bitte Produktegruppe wählen.",invh:"Inventarliste Tiefkühler",hP:"Produkt",hM:"Menge",hE:"Eingefroren am",hH:"Haltbarkeit TK",hV:"Visum",hU:"Datum Verwendung",noGrp:"Ohne Gruppe",pFr:"Kühl. Tage",pFz:"TK Mon.",pG:"Gruppe",fAll:"Alle (mit verwendet)"},
   ru:{title:"Этикетки",prod:"Продукт",ph:"например, Rindsbouillon",fr:"Холодильник",fz:"Морозилка",made:"Изготовлено",frozen:"Заморожено",exp:"Годен до",qty:"Количество",vis:"Кто сделал",note:"Примечание (необязательно)",notePh:"напр. Allergene: Milch",
       print:"Печать",d1:"день",d2:"дня",dN:"дней",m1:"месяц",m2:"месяца",mN:"месяцев",auto:"от даты изготовления",manual:"Дата изменена вручную.",until:"Годен до:",
       needProd:"Сначала выбери продукт.",uil:"Язык приложения",lbll:"Язык этикетки",size:"Размер этикетки",list:"Продукты и сроки",
@@ -1401,7 +1407,7 @@ const UI = {
       wt:"Вес / количество (на одну этикетку)",wq:"Вес: одинаковый для всех или у каждой этикетки свой?",wmSame:"Все одинаковые",wmEach:"Каждая отдельно",needWm:"Выбери: вес одинаковый для всех или у каждой свой.",lblN:"Этикетка",tabMain:"Этикетки",tabStock:"Морозилка: остаток",sum:"Сейчас в морозилке",fIn:"В морозилке",fOut:"Достали",
       csv:"Экспорт CSV",stockh:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». Остаток хранится на этом устройстве.",stockhCloud:"Каждая напечатанная этикетка «Морозилка» записывается автоматически. Когда достаёшь продукт — нажми «Достал». ☁ Остаток и список продуктов хранятся на сервере кухни и одинаковы на всех устройствах.",syncLoad:"Загружаю данные…",syncSlow:"Данные пока недоступны — показ может быть неактуален.",syncErr:"Связь с сервером прервалась. Открой страницу заново.",
       take:"Достал",undo:"Вернуть",del:"Удалить",delQ:"Точно?",empty:"В морозилке пусто.",sq:"Найти продукт… (или 🎤 голосом)",noHit:"Ничего не найдено по запросу",emptyOut:"Пока ничего не доставали.",
-      expPast:"Дата «годен до» уже прошла.",expBefore:"«Годен до» раньше даты изготовления.",pastFix:"Исправить дату",pastGo:"Всё равно печатать",nf:"Не замораживать",dupName:"Такой продукт уже есть.",limFr:"Холодильник: только целые дни от 0 до 30.",limFz:"Морозилка: только целые месяцы от 1 до 24.",limDfr:"Холодильник по умолчанию: целые дни от 1 до 30.",limDfz:"Морозилка по умолчанию: целые месяцы от 1 до 24.",pqT:"Добавить в журнал морозилки?",pqS:"только если этикетки напечатались",wBad:"Вес не понятен — например 2,5",noWT:"Печатать без веса?",noWP:"Тогда веса не будет на этикетке и в журнале.",noWY:"Да, без веса",noWN:"Вписать вес",csvNone:"Нечего выгружать.",csvFail:"CSV не удалось сохранить.",pqY:"Да, добавить",renSt:"порц. в морозилке переименовано",pqN:"Нет",pqNo:"Не добавлено — в журнале ничего нет.",pcs:"шт.",wL:"Вес",frL:"Заморожено",outL:"Достали",logged:"Записано в остаток",takenOn:"достали",frozenOn:"заморожено",total:"Итого",csvDone:"CSV скопирован",outQ:"Точно?",usedShort:"исп.",pickOut:"Какую порцию достаёшь?",allOut:"Достать все",rm:"Убрать",clearUsed:"Убрать использованные",clearQ:"Точно убрать все использованные? Нажми ещё раз",grp:"Группа продуктов",all:"Все",needGrp:"Выбери группу продуктов.",invh:"Inventarliste Tiefkühler",hP:"Продукт",hM:"Кол-во",hE:"Заморожено",hH:"Годен до",hV:"Кто",hU:"Использовано",noGrp:"Без группы",pFr:"Холод., дн.",pFz:"Мороз., мес.",pG:"Группа",fAll:"Все (с использованными)"},
+      expPast:"Дата «годен до» уже прошла.",expBefore:"«Годен до» раньше даты изготовления.",pastFix:"Исправить дату",pastGo:"Всё равно печатать",nf:"Не замораживать",dupName:"Такой продукт уже есть.",limFr:"Холодильник: только целые дни от 0 до 30.",limFz:"Морозилка: только целые месяцы от 1 до 24.",limDfr:"Холодильник по умолчанию: целые дни от 1 до 30.",limDfz:"Морозилка по умолчанию: целые месяцы от 1 до 24.",pqT:"Добавить в журнал морозилки?",pqS:"только если этикетки напечатались",wBad:"Вес не понятен — например 2,5",noWT:"Печатать без веса?",noWP:"Тогда веса не будет на этикетке и в журнале.",noWY:"Да, без веса",noWN:"Вписать вес",csvNone:"Нечего выгружать.",csvFail:"CSV не удалось сохранить.",pqY:"Да, добавить",renSt:"порц. в морозилке переименовано",npBtn:"+ Добавить без этикетки",npBar:"Добавление без этикетки — ничего не печатается.",npGo:"Добавить без этикетки",npDone:"добавлено — без этикетки",npX:"Отмена",pqN:"Нет",pqNo:"Не добавлено — в журнале ничего нет.",pcs:"шт.",wL:"Вес",frL:"Заморожено",outL:"Достали",logged:"Записано в остаток",takenOn:"достали",frozenOn:"заморожено",total:"Итого",csvDone:"CSV скопирован",outQ:"Точно?",usedShort:"исп.",pickOut:"Какую порцию достаёшь?",allOut:"Достать все",rm:"Убрать",clearUsed:"Убрать использованные",clearQ:"Точно убрать все использованные? Нажми ещё раз",grp:"Группа продуктов",all:"Все",needGrp:"Выбери группу продуктов.",invh:"Inventarliste Tiefkühler",hP:"Продукт",hM:"Кол-во",hE:"Заморожено",hH:"Годен до",hV:"Кто",hU:"Использовано",noGrp:"Без группы",pFr:"Холод., дн.",pFz:"Мороз., мес.",pG:"Группа",fAll:"Все (с использованными)"},
    fr:{title:"Étiquettes",prod:"Produit",ph:"p. ex. bouillon de bœuf",fr:"Frigo",fz:"Congélateur",made:"Préparé le",frozen:"Congelé le",exp:"À consommer jusqu’au",qty:"Nombre",vis:"Visa",note:"Remarque (facultatif)",notePh:"p. ex. allergènes : lait",
       print:"Imprimer",d1:"jour",dN:"jours",m1:"mois",mN:"mois",auto:"dès la préparation",manual:"Date modifiée à la main.",until:"À consommer jusqu’au :",
       needProd:"Choisissez d’abord un produit.",uil:"Langue de l’app",lbll:"Langue de l’étiquette",size:"Taille d’étiquette",list:"Produits et conservation",
@@ -1412,7 +1418,7 @@ const UI = {
       wt:"Poids / quantité (par étiquette)",wq:"Poids : le même pour toutes ou chaque étiquette séparément ?",wmSame:"Toutes pareilles",wmEach:"Chacune séparément",needWm:"Choisissez : même poids pour toutes ou chacune séparément.",lblN:"Étiquette",tabMain:"Étiquettes",tabStock:"Stock congélateur",sum:"Au congélateur",fIn:"En stock",fOut:"Sorties",
       csv:"Exporter CSV",stockh:"Chaque étiquette congélateur imprimée est enregistrée. En sortant une portion, touchez «Sortir».",stockhCloud:"Chaque étiquette congélateur imprimée est enregistrée. En sortant une portion, touchez «Sortir». ☁ Le stock et la liste des produits sont sur le serveur de la cuisine, identiques sur tous les appareils.",syncLoad:"Chargement des données…",syncSlow:"Données pas encore disponibles – l’affichage n’est peut-être pas à jour.",syncErr:"Connexion au serveur interrompue. Rouvrez la page.",
       take:"Sortir",undo:"Annuler",del:"Supprimer",delQ:"Sûr ?",empty:"Rien au congélateur.",sq:"Chercher un produit… (ou 🎤 dicter)",noHit:"Aucun résultat pour",emptyOut:"Rien n’est encore sorti.",
-      expPast:"La date est dans le passé.",expBefore:"La date limite est avant la date de préparation.",pastFix:"Corriger la date",pastGo:"Imprimer quand même",nf:"Ne pas congeler",dupName:"Ce produit existe déjà.",limFr:"Frigo : jours entiers de 0 à 30 seulement.",limFz:"Congélateur : mois entiers de 1 à 24 seulement.",limDfr:"Frigo standard : jours entiers de 1 à 30.",limDfz:"Congélateur standard : mois entiers de 1 à 24.",pqT:"Ajouter au stock du congélateur ?",pqS:"seulement si les étiquettes sont imprimées",wBad:"Poids non reconnu – p. ex. 2,5",noWT:"Imprimer sans poids ?",noWP:"Le poids manquera alors sur l’étiquette et dans le stock.",noWY:"Oui, sans poids",noWN:"Saisir le poids",csvNone:"Rien à exporter.",csvFail:"Le CSV n’a pas pu être enregistré.",pqY:"Oui, ajouter",renSt:"portions renommées au congélateur",pqN:"Non",pqNo:"Pas ajouté – rien dans le stock.",pcs:"pce",wL:"Poids",frL:"Congelé",outL:"Sorti",logged:"Enregistré dans le stock",takenOn:"sorti",frozenOn:"congelé",total:"Total",csvDone:"CSV copié",outQ:"Sûr ?",usedShort:"util.",pickOut:"Quelle portion sortez-vous ?",allOut:"Tout sortir",rm:"Retirer",clearUsed:"Retirer les utilisées",clearQ:"Vraiment retirer toutes les utilisées ? Touchez encore",grp:"Groupe de produits",all:"Tous",needGrp:"Choisissez un groupe de produits.",invh:"Inventaire congélateur",hP:"Produit",hM:"Quantité",hE:"Congelé le",hH:"Conservation cong.",hV:"Visa",hU:"Date d’utilisation",noGrp:"Sans groupe",pFr:"Frigo jours",pFz:"Cong. mois",pG:"Groupe",fAll:"Tous (avec utilisés)"},
+      expPast:"La date est dans le passé.",expBefore:"La date limite est avant la date de préparation.",pastFix:"Corriger la date",pastGo:"Imprimer quand même",nf:"Ne pas congeler",dupName:"Ce produit existe déjà.",limFr:"Frigo : jours entiers de 0 à 30 seulement.",limFz:"Congélateur : mois entiers de 1 à 24 seulement.",limDfr:"Frigo standard : jours entiers de 1 à 30.",limDfz:"Congélateur standard : mois entiers de 1 à 24.",pqT:"Ajouter au stock du congélateur ?",pqS:"seulement si les étiquettes sont imprimées",wBad:"Poids non reconnu – p. ex. 2,5",noWT:"Imprimer sans poids ?",noWP:"Le poids manquera alors sur l’étiquette et dans le stock.",noWY:"Oui, sans poids",noWN:"Saisir le poids",csvNone:"Rien à exporter.",csvFail:"Le CSV n’a pas pu être enregistré.",pqY:"Oui, ajouter",renSt:"portions renommées au congélateur",npBtn:"+ Ajouter sans étiquette",npBar:"Ajout sans étiquette – rien n’est imprimé.",npGo:"Ajouter sans étiquette",npDone:"ajouté – sans étiquette",npX:"Annuler",pqN:"Non",pqNo:"Pas ajouté – rien dans le stock.",pcs:"pce",wL:"Poids",frL:"Congelé",outL:"Sorti",logged:"Enregistré dans le stock",takenOn:"sorti",frozenOn:"congelé",total:"Total",csvDone:"CSV copié",outQ:"Sûr ?",usedShort:"util.",pickOut:"Quelle portion sortez-vous ?",allOut:"Tout sortir",rm:"Retirer",clearUsed:"Retirer les utilisées",clearQ:"Vraiment retirer toutes les utilisées ? Touchez encore",grp:"Groupe de produits",all:"Tous",needGrp:"Choisissez un groupe de produits.",invh:"Inventaire congélateur",hP:"Produit",hM:"Quantité",hE:"Congelé le",hH:"Conservation cong.",hV:"Visa",hU:"Date d’utilisation",noGrp:"Sans groupe",pFr:"Frigo jours",pFz:"Cong. mois",pG:"Groupe",fAll:"Tous (avec utilisés)"},
 };
 
 const $ = id => root.getElementById(id);
@@ -1550,6 +1556,7 @@ function render(){
     fzB.disabled = nf; fzB.title = nf ? T().nf : "";
     if (nf && st.storage==="fz"){ st.storage="fr"; manualExp=false; calcExp(); } }
   const t = T(), fzMode = st.storage==="fz";
+  $("go").textContent = noPrint ? t.npGo : t.print; $("npBarT").textContent = t.npBar; $("npX").textContent = t.npX; $("npAdd").textContent = t.npBtn;
   root.querySelectorAll(".seg button[data-s]").forEach(b=>b.classList.toggle("on", b.dataset.s===st.storage));
   $("frinfo").textContent = ruleText(ruleFor("fr"));
   { const cp = findProd($("prod").value); $("fzinfo").textContent = (cp && cp.nf) ? t.nf : ruleText(ruleFor("fz")); }
@@ -1890,6 +1897,16 @@ $("go").addEventListener("click", ()=>{
   if (showWBad()){ toast(T().wBad); const b=wInputs().find(x=>wNum(x.value)===null); if(b){ b.scrollIntoView({block:"center"}); b.focus(); } return; }
   if (NO_W_ASK(st.storage) && wAnyEmpty() && !noWOk){ askNoW(); return; }
   pastOk=false; noWOk=false;
+  if (noPrint){
+    if ((findProd(name)||{}).nf){ toast(T().nf); return; }
+    if (!prodG){ toast(T().needGrp); $("gchips").scrollIntoView({block:"center"}); return; }
+    const recs = [];
+    for (let i=0;i<qty;i++){ const wo = weightAt(i);
+      recs.push({n:name, g:prodG, v:$("visum").value.trim(), w:wo?wo.w:null, u:wo?wo.u:"", nt:$("note").value.trim(), made:$("made").value||todayIso, exp:$("exp").value, out:null, at:new Date().toISOString()}); }
+    logRecs(recs); toast(recs.length+" "+T().pcs+" "+name+" "+T().npDone);
+    recent = [name, ...recent.filter(n=>n!==name)].slice(0,6); store.set("recent", recent);
+    wMode=null; wList=[]; setNoPrint(false); show("vStock"); return;
+  }
   printing = true; $("go").disabled = true;
   recent = [name, ...recent.filter(n=>n!==name)].slice(0,6); store.set("recent", recent);
   // jede Etikette mit eigenem Gewicht einzeln einpassen
@@ -1912,6 +1929,19 @@ $("go").addEventListener("click", ()=>{
   wMode=null; wList=[];   // beim nächsten Mal wieder fragen
   render();
 });
+function logRecs(recs){
+  for (const rec of recs){ const id = newId();
+    if (db) db.collection("stock").doc(id).set(rec).catch(dbErr);
+    else stock.push({id, ...rec}); }
+  saveStock(); renderStock();
+}
+// Ohne Etikette erfassen: gleiches Formular, nur Tiefkühler, kein Druck
+let noPrint = false;
+function setNoPrint(on){ noPrint = on; $("npBar").hidden = !on;
+  if (on){ st.storage = "fz"; manualExp = false; calcExp(); }
+  root.querySelector('.seg button[data-s="fr"]').disabled = on; render(); }
+$("npAdd").addEventListener("click", ()=>{ show("vMain"); setNoPrint(true); });
+$("npX").addEventListener("click", ()=>setNoPrint(false));
 // Frage nach dem Drucken: nur bei «Ja» kommen die Portionen in den Tiefkühler-Bestand
 function askPrinted(recs, name){
   const t = T(), ov = document.createElement("div"); let done = false;
@@ -1919,11 +1949,7 @@ function askPrinted(recs, name){
   ov.innerHTML = `<div class="pqd" role="dialog" aria-modal="true"><h2>${esc(t.pqT)}</h2><p>${recs.length} ${esc(t.pcs)} · ${esc(name)}<br><small>${esc(t.pqS)}</small></p>
     <div class="pqb"><button type="button" class="yes">${esc(t.pqY)}</button><button type="button" class="no">${esc(t.pqN)}</button></div></div>`;
   root.appendChild(ov);
-  ov.querySelector(".yes").onclick = ()=>{ if (done) return; done = true; ov.remove();
-    for (const rec of recs){ const id = newId();
-      if (db) db.collection("stock").doc(id).set(rec).catch(dbErr);
-      else stock.push({id, ...rec}); }
-    saveStock(); renderStock(); toast(t.logged+": "+recs.length+" "+t.pcs); };
+  ov.querySelector(".yes").onclick = ()=>{ if (done) return; done = true; ov.remove(); logRecs(recs); toast(t.logged+": "+recs.length+" "+t.pcs); };
   ov.querySelector(".no").onclick = ()=>{ if (done) return; done = true; ov.remove(); toast(t.pqNo); };
 }
 
