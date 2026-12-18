@@ -710,7 +710,14 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 #cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 #cats button{line-height:1.15}
 #quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-#quick button{padding:6px 4px;white-space:nowrap}
+#quick button{padding:6px 4px;white-space:nowrap;min-height:56px;font-size:17px}
+#quick[hidden]{display:none}
+/* Design 2026-12: nur Suppe / Brot / Tellerrücklauf, grosse Knöpfe; Schnellgewichte zugeklappt */
+#cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#cats button{min-height:64px;font-size:17px;font-weight:700;border-radius:14px;padding:6px 8px;hyphens:manual}
+.qfold{width:100%;margin-top:8px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;font-size:17px;font-weight:700;color:inherit;cursor:pointer}
+.qfold svg{width:24px;height:24px;transition:transform .15s}
+.qfold[aria-expanded=true] svg{transform:rotate(180deg)}
 .row>div{display:flex;flex-direction:column;justify-content:flex-end}
 .nav .t{min-width:0}
 .live .tdl{display:grid;gap:6px;margin-top:14px;font-size:14px}
@@ -730,6 +737,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
  #cats{grid-template-columns:repeat(3,minmax(0,1fr))}
  #cats button{padding:6px 4px;font-size:14px}
  #quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #quick button{min-height:56px;font-size:17px}
  .filt{display:grid;grid-template-columns:minmax(0,1fr)}
  .filt .chips,.lcat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  .filt input{max-width:none}
@@ -796,7 +804,8 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
         <div><label for="name" data-t="nameL"></label><input id="name" list="names" data-tp="namePh"><datalist id="names"></datalist></div>
         <div><label for="g" data-t="weightL"></label><input id="g" inputmode="decimal" autocomplete="off"><div class="seg unit" id="unit"><button type="button" data-u="g" class="on">g</button><button type="button" data-u="kg">kg</button></div><p class="gerr" id="gerr" hidden></p></div>
       </div>
-      <div class="chips" id="quick" style="margin-top:8px"></div>
+      <button type="button" class="qfold" id="qfold" aria-expanded="false" aria-controls="quick"><span id="qfoldL">+ Menge</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="chips" id="quick" style="margin-top:8px" hidden></div>
       <div class="row">
         <div><label for="date" data-t="date"></label><input id="date" type="date"><p class="gerr" id="derr" hidden></p></div>
         <div><label for="note" data-t="note"></label><input id="note" data-tp="optional"></div>
@@ -2495,8 +2504,12 @@ function askBig(g){const ov=document.createElement('div');ov.className='bq';
   root.appendChild(ov);let done=false;
   ov.querySelector('.yes').onclick=()=>{if(done)return;done=true;ov.remove();bigOk=true;$('#f').requestSubmit()};
   ov.querySelector('.fix').onclick=()=>{if(done)return;done=true;ov.remove();$('#g').focus();$('#g').select()}}
+const FORMCAT=['soup','bread','plate'];  // Design 2026-12: im Formular nur diese drei; alte Einträge mit anderen Kategorien bleiben
+const QM={de:'+ Menge',ru:'+ Добавить вес',fr:'+ Ajouter du poids'};
 function paintForm(){
-  $('#cats').innerHTML=CATS().map(([k,n])=>`<button type="button" data-c="${k}" class="${form.cat===k?'on':''}">${esc(n)}</button>`).join('');
+  if(!FORMCAT.includes(form.cat))form.cat='soup';
+  $('#qfoldL').textContent=QM[lang]||QM.de;
+  $('#cats').innerHTML=CATS().filter(([k])=>FORMCAT.includes(k)).map(([k,n])=>`<button type="button" data-c="${k}" class="${form.cat===k?'on':''}">${esc(n)}</button>`).join('');
   $('#quick').innerHTML=[50,100,250,500].map(v=>`<button type="button" data-add="${v}">+${v} ${t('g')}</button>`).join('')+`<button type="button" data-add="1000">+1 ${t('kg')}</button><button type="button" data-add="0">${t('reset')}</button>`;
   root.querySelectorAll('#meal button').forEach(b=>b.classList.toggle('on',b.dataset.meal===form.meal));
   $('#ll').textContent=MEAL(form.meal)+' · '+($('#name').value.trim()||CN(form.cat));
@@ -2508,7 +2521,8 @@ $('#unit').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.u===f
 function fillNames(){const set=new Set([...(KA.products||[]).map(p=>String(p.n||'').trim()),...S.entries.map(e=>e.name)].filter(n=>n&&!ALLCAT.has(n)));$('#names').innerHTML=[...set].map(n=>`<option value="${esc(n)}">`).join('')}
 $('#meal').onclick=e=>{const b=e.target.closest('button');if(b){form.meal=b.dataset.meal;paintForm()}};
 $('#cats').onclick=e=>{const b=e.target.closest('button');if(b){form.cat=b.dataset.c;paintForm()}};
-$('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=+b.dataset.add;const cur=parseW()||0;form.unit='g';$('#g').value=a?Math.round(cur+a):'';paintForm()};
+$('#qfold').onclick=()=>{const q=$('#quick');q.hidden=!q.hidden;$('#qfold').setAttribute('aria-expanded',String(!q.hidden))};
+$('#quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#quick').hidden=true;$('#qfold').setAttribute('aria-expanded','false');const a=+b.dataset.add;const cur=parseW()||0;form.unit='g';$('#g').value=a?Math.round(cur+a):'';paintForm()};
 ['#g','#name'].forEach(s=>$(s).addEventListener('input',()=>{$('#ll').textContent=MEAL(form.meal)+' · '+($('#name').value.trim()||CN(form.cat));showW()}));
 $('#name').addEventListener('change',()=>{const n=$('#name').value.trim();const last=[...S.entries].reverse().find(e=>e.name===n);if(last&&last.cat){form.cat=catOf(last);paintForm()}});
 
