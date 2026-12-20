@@ -1,7 +1,7 @@
 // Küche Pro – Offline-Hülle (Audit Nr. 25)
 // Immer zuerst das Netz: neue Versionen kommen sofort. Nur ohne Internet wird die zuletzt geladene Seite gezeigt.
-const CACHE = 'kp-shell-v1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'kp-shell-v2';
+const FILES = ['./', './index.html', './manifest.webmanifest?v=2', './icon-v2-192.png', './icon-v2-512.png', './apple-touch-icon-v2.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).catch(() => {}).then(() => self.skipWaiting()));
