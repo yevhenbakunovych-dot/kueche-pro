@@ -1129,6 +1129,7 @@ function showCode(err){
     $('kpCodeGo').disabled = true; setErr('');
     try {
       const r = await rpc('kp_kitchen_check', { p_code: code });
+      if (r.error === 'locked') { setErr('Zu viele falsche Versuche. Bitte 15 Minuten warten.'); return; }
       if (r.error) { setErr('Falscher Küchencode.'); return; }
       LS.set('kitchen', { id: r.kitchen_id, name: r.kitchen_name });
       showPin();
